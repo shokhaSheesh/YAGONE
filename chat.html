@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Chat</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  .page-content { padding: 0; flex: 1; display: flex; flex-direction: column; }
+  .chat-outer { padding: 20px 24px; flex: 1; display: flex; flex-direction: column; }
+  .chat-layout { flex: 1; min-height: 0; height: calc(100vh - 64px - 48px); }
+  .chat-list { overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item active" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Chat</div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Conversation</button>
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div style="padding:20px 24px;flex:1;display:flex;flex-direction:column;min-height:0">
+        <div class="chat-layout">
+
+          <!-- CONVERSATION LIST -->
+          <div class="chat-list">
+            <div class="chat-list-header">
+              <input type="text" placeholder="Search conversations…" />
+            </div>
+            <div style="padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px">Pinned</div>
+            <div class="chat-item active">
+              <div class="ci-avatar" style="background:var(--primary)">JW</div>
+              <div class="ci-info">
+                <div class="ci-name">James Wilson <span class="ci-time">9:07 AM</span></div>
+                <div class="ci-last">Great, thanks for the update!</div>
+              </div>
+            </div>
+            <div style="padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px">Trip Chats</div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:var(--success)">RC</div>
+              <div class="ci-info">
+                <div class="ci-name">Robert Chen — #TRP-2841 <span class="ci-time">8:45 AM</span></div>
+                <div class="ci-last">Picked up at 6:45 AM, on schedule</div>
+              </div>
+              <span class="ci-unread">3</span>
+            </div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:var(--warning);color:#fff">MG</div>
+              <div class="ci-info">
+                <div class="ci-name">Maria Garcia — #TRP-2840 <span class="ci-time">Yesterday</span></div>
+                <div class="ci-last">Delivery confirmed, POD uploaded</div>
+              </div>
+            </div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:#7c3aed">AK</div>
+              <div class="ci-info">
+                <div class="ci-name">Alex Kim — #TRP-2839 <span class="ci-time">Yesterday</span></div>
+                <div class="ci-last">Unloading complete, need signature</div>
+              </div>
+              <span class="ci-unread">1</span>
+            </div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:var(--info)">SP</div>
+              <div class="ci-info">
+                <div class="ci-name">Sarah Patel — #TRP-2836 <span class="ci-time">May 1</span></div>
+                <div class="ci-last">All good, arriving in 30 mins</div>
+              </div>
+            </div>
+            <div style="padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px">Support</div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:var(--danger)">TC</div>
+              <div class="ci-info">
+                <div class="ci-name">Target Corp (Dispute #DSP-201) <span class="ci-time">Apr 30</span></div>
+                <div class="ci-last">We have uploaded the damage photos</div>
+              </div>
+              <span class="ci-unread">2</span>
+            </div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:var(--text-sm)">WM</div>
+              <div class="ci-info">
+                <div class="ci-name">Walmart Supply <span class="ci-time">Apr 29</span></div>
+                <div class="ci-last">Can we rebook the cancelled load?</div>
+              </div>
+            </div>
+            <div class="chat-item">
+              <div class="ci-avatar" style="background:var(--success)">KS</div>
+              <div class="ci-info">
+                <div class="ci-name">Knight-Swift (Dispute #DSP-201) <span class="ci-time">May 1</span></div>
+                <div class="ci-last">ELD data attached for review</div>
+              </div>
+              <span class="ci-unread">1</span>
+            </div>
+          </div>
+
+          <!-- CHAT WINDOW -->
+          <div class="chat-window">
+            <div class="chat-win-header">
+              <div class="ci-avatar" style="width:36px;height:36px;background:var(--primary);border-radius:50%;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">JW</div>
+              <div style="flex:1">
+                <div style="font-weight:600;font-size:14px">James Wilson</div>
+                <div style="font-size:12px;color:var(--success);display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;background:var(--success);border-radius:50%;display:inline-block"></span> Online</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn-icon" title="View Trip"><i class="fa-solid fa-truck-fast"></i></button>
+                <button class="btn-icon" title="View User"><i class="fa-solid fa-user"></i></button>
+                <button class="btn-icon"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+              </div>
+            </div>
+
+            <div class="chat-messages">
+              <!-- Day divider -->
+              <div style="text-align:center;font-size:11px;color:var(--text-sm);margin:4px 0"><span style="background:#e2e8f0;padding:3px 10px;border-radius:20px">May 2, 2026</span></div>
+
+              <div class="msg">
+                <div class="msg-av" style="background:var(--primary)">JW</div>
+                <div><div class="msg-bubble">Hi, just checking on the load status for trip #TRP-2841?</div><div class="msg-time">9:00 AM</div></div>
+              </div>
+              <div class="msg own">
+                <div class="msg-av" style="background:#475569">AD</div>
+                <div><div class="msg-bubble">Hi James! The driver Robert Chen picked up at 6:45 AM. Currently in transit, estimated delivery May 4th by 2 PM.</div><div class="msg-time">9:02 AM · Seen</div></div>
+              </div>
+              <div class="msg">
+                <div class="msg-av" style="background:var(--primary)">JW</div>
+                <div><div class="msg-bubble">Perfect, thank you! Is there a tracking link I can share with our warehouse team?</div><div class="msg-time">9:04 AM</div></div>
+              </div>
+              <div class="msg own">
+                <div class="msg-av" style="background:#475569">AD</div>
+                <div><div class="msg-bubble">Yes, here's the live tracking link: track.novacore.io/TRP-2841 — it updates every 15 minutes via the driver's ELD.</div><div class="msg-time">9:06 AM · Seen</div></div>
+              </div>
+              <div class="msg">
+                <div class="msg-av" style="background:var(--primary)">JW</div>
+                <div><div class="msg-bubble">Great, thanks for the update!</div><div class="msg-time">9:07 AM</div></div>
+              </div>
+
+              <div style="text-align:center;font-size:11px;color:var(--text-sm);margin:8px 0"><span style="background:#e2e8f0;padding:3px 10px;border-radius:20px">Today — 10:22 AM</span></div>
+
+              <div class="msg">
+                <div class="msg-av" style="background:var(--primary)">JW</div>
+                <div><div class="msg-bubble">One more thing — can we adjust the delivery window to 10 AM–2 PM instead?</div><div class="msg-time">10:22 AM</div></div>
+              </div>
+            </div>
+
+            <div class="chat-input-area">
+              <button class="btn-icon"><i class="fa-solid fa-paperclip"></i></button>
+              <textarea rows="1" placeholder="Type a message… (Enter to send)">Sure, let me check with the carrier and driver. I'll confirm shortly.</textarea>
+              <button class="btn btn-primary" style="flex-shrink:0"><i class="fa-solid fa-paper-plane"></i> Send</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Disputes</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item active" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Disputes</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search disputes…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Disputes</h1><p>Manage and resolve platform disputes</p></div>
+        <div class="page-header-right">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-scale-balanced"></i></div><div class="stat-info"><div class="stat-value">186</div><div class="stat-label">Total Disputes</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="stat-value">14</div><div class="stat-label">Open</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange" style="background:#fff7ed;color:#c2410c"><i class="fa-solid fa-magnifying-glass"></i></div><div class="stat-info"><div class="stat-value">8</div><div class="stat-label">Under Review</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="stat-info"><div class="stat-value">4</div><div class="stat-label">Escalated</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">160</div><div class="stat-label">Resolved</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="padding-bottom:0;border-bottom:none">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this)">All <span style="background:#e2e8f0;color:#475569;padding:1px 7px;border-radius:12px;font-size:11px;margin-left:4px">186</span></button>
+            <button class="tab-btn" onclick="switchTab(this)">Open <span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:12px;font-size:11px;margin-left:4px">14</span></button>
+            <button class="tab-btn" onclick="switchTab(this)">Under Review <span style="background:#fff7ed;color:#c2410c;padding:1px 7px;border-radius:12px;font-size:11px;margin-left:4px">8</span></button>
+            <button class="tab-btn" onclick="switchTab(this)">Escalated <span style="background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:12px;font-size:11px;margin-left:4px">4</span></button>
+            <button class="tab-btn" onclick="switchTab(this)">Resolved</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" placeholder="Search by ID, trip, party…" style="flex:1;max-width:280px" />
+          <select><option>All Types</option><option>Damage Claim</option><option>Late Delivery</option><option>Payment Issue</option><option>Missing Items</option><option>Fraud</option><option>Other</option></select>
+          <select><option>All Priority</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+          <select><option>Sort: Newest</option><option>Sort: Oldest</option><option>Sort: Priority</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dispute ID</th>
+                <th>Trip</th>
+                <th>Type</th>
+                <th>Filed By</th>
+                <th>Against</th>
+                <th>Amount</th>
+                <th>Priority</th>
+                <th>Filed On</th>
+                <th>Assigned To</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-201</a></td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2838</a></td>
+                <td>Damage Claim</td>
+                <td><div class="table-avatar"><div class="av">TC</div><div><div class="name">Target Corp</div><div class="sub">Shipper</div></div></div></td>
+                <td><div class="table-avatar"><div class="av purple">KS</div><div><div class="name">Knight-Swift</div><div class="sub">Carrier</div></div></div></td>
+                <td class="fw-600">$8,400</td>
+                <td><span class="badge badge-danger">High</span></td>
+                <td>Apr 30, 2026</td>
+                <td>Sarah M.</td>
+                <td><span class="badge badge-warning">Under Review</span></td>
+                <td><a href="dispute-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></td>
+              </tr>
+              <tr>
+                <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-200</a></td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2821</a></td>
+                <td>Late Delivery</td>
+                <td><div class="table-avatar"><div class="av orange">HD</div><div><div class="name">Home Depot</div><div class="sub">Shipper</div></div></div></td>
+                <td><div class="table-avatar"><div class="av green">JH</div><div><div class="name">JB Hunt</div><div class="sub">Carrier</div></div></div></td>
+                <td class="fw-600">$1,200</td>
+                <td><span class="badge badge-warning">Medium</span></td>
+                <td>Apr 28, 2026</td>
+                <td>Mike T.</td>
+                <td><span class="badge badge-warning">Under Review</span></td>
+                <td><a href="dispute-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></td>
+              </tr>
+              <tr>
+                <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-199</a></td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2810</a></td>
+                <td>Payment Issue</td>
+                <td><div class="table-avatar"><div class="av green">ST</div><div><div class="name">Swift Transport</div><div class="sub">Carrier</div></div></div></td>
+                <td><div class="table-avatar"><div class="av">WM</div><div><div class="name">Walmart Supply</div><div class="sub">Shipper</div></div></div></td>
+                <td class="fw-600">$3,200</td>
+                <td><span class="badge badge-danger">High</span></td>
+                <td>Apr 25, 2026</td>
+                <td>Sarah M.</td>
+                <td><span class="badge badge-primary">Escalated</span></td>
+                <td><a href="dispute-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></td>
+              </tr>
+              <tr>
+                <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-198</a></td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2802</a></td>
+                <td>Missing Items</td>
+                <td><div class="table-avatar"><div class="av">AM</div><div><div class="name">Amazon Logistics</div><div class="sub">Shipper</div></div></div></td>
+                <td><div class="table-avatar"><div class="av orange">WE</div><div><div class="name">Werner Ent.</div><div class="sub">Carrier</div></div></div></td>
+                <td class="fw-600">$2,100</td>
+                <td><span class="badge badge-danger">Critical</span></td>
+                <td>Apr 20, 2026</td>
+                <td>Mike T.</td>
+                <td><span class="badge badge-primary">Escalated</span></td>
+                <td><a href="dispute-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></td>
+              </tr>
+              <tr>
+                <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-197</a></td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2790</a></td>
+                <td>Damage Claim</td>
+                <td><div class="table-avatar"><div class="av purple">CC</div><div><div class="name">Costco Corp</div><div class="sub">Shipper</div></div></div></td>
+                <td><div class="table-avatar"><div class="av green">OD</div><div><div class="name">Old Dominion</div><div class="sub">Carrier</div></div></div></td>
+                <td class="fw-600">$560</td>
+                <td><span class="badge badge-secondary">Low</span></td>
+                <td>Apr 14, 2026</td>
+                <td>Jane K.</td>
+                <td><span class="badge badge-active">Resolved</span></td>
+                <td><a href="dispute-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="page-info">Showing 1–5 of 186 disputes</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">38</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

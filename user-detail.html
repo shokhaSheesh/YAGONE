@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – User Detail</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item active" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title"><a href="users.html" style="color:var(--text-sm);text-decoration:none">Users</a> <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text-sm);margin:0 4px"></i> James Wilson</div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- Detail Header -->
+      <div class="detail-header">
+        <div class="detail-avatar">JW</div>
+        <div class="detail-info">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="detail-name">James Wilson</div>
+            <span class="badge badge-active">Active</span>
+            <span class="badge badge-primary">Shipper</span>
+          </div>
+          <div class="detail-sub">Member since January 12, 2024 · Last active 2 hours ago</div>
+          <div class="detail-meta">
+            <div class="detail-meta-item"><i class="fa-solid fa-envelope"></i> james.wilson@email.com</div>
+            <div class="detail-meta-item"><i class="fa-solid fa-phone"></i> +1 312-555-0101</div>
+            <div class="detail-meta-item"><i class="fa-solid fa-building"></i> Amazon Logistics</div>
+            <div class="detail-meta-item"><i class="fa-solid fa-location-dot"></i> Chicago, IL</div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-secondary"><i class="fa-solid fa-comments"></i> Message</button>
+          <button class="btn btn-secondary"><i class="fa-solid fa-pen"></i> Edit</button>
+          <button class="btn btn-danger"><i class="fa-solid fa-ban"></i> Suspend</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="card">
+        <div class="card-header" style="border-bottom:none;padding-bottom:0">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this,'profile')"><i class="fa-solid fa-user"></i> Profile</button>
+            <button class="tab-btn" onclick="switchTab(this,'companies')"><i class="fa-solid fa-building"></i> Companies</button>
+            <button class="tab-btn" onclick="switchTab(this,'trips')"><i class="fa-solid fa-truck-fast"></i> Trips</button>
+            <button class="tab-btn" onclick="switchTab(this,'documents')"><i class="fa-solid fa-file-lines"></i> Documents</button>
+            <button class="tab-btn" onclick="switchTab(this,'transactions')"><i class="fa-solid fa-money-bill-transfer"></i> Transactions</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- PROFILE TAB -->
+          <div id="tab-profile" class="tab-pane active">
+            <div class="grid-2 mb-24">
+              <div>
+                <h3 style="font-size:14px;font-weight:600;margin-bottom:16px;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px">Personal Information</h3>
+                <div class="info-grid" style="grid-template-columns:1fr 1fr">
+                  <div class="info-item"><label>Full Name</label><div class="value">James Wilson</div></div>
+                  <div class="info-item"><label>Username</label><div class="value">jwilson_shipper</div></div>
+                  <div class="info-item"><label>Email</label><div class="value">james.wilson@email.com</div></div>
+                  <div class="info-item"><label>Phone</label><div class="value">+1 312-555-0101</div></div>
+                  <div class="info-item"><label>Date of Birth</label><div class="value">March 15, 1985</div></div>
+                  <div class="info-item"><label>Role</label><div class="value"><span class="badge badge-primary">Shipper</span></div></div>
+                  <div class="info-item"><label>Address</label><div class="value">742 Evergreen Ter, Chicago, IL 60601</div></div>
+                  <div class="info-item"><label>Time Zone</label><div class="value">America/Chicago (CST)</div></div>
+                </div>
+              </div>
+              <div>
+                <h3 style="font-size:14px;font-weight:600;margin-bottom:16px;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px">Account Stats</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                  <div style="background:var(--main-bg);border-radius:8px;padding:14px">
+                    <div style="font-size:22px;font-weight:700;color:var(--primary)">84</div>
+                    <div style="font-size:12px;color:var(--text-sm);margin-top:2px">Total Trips</div>
+                  </div>
+                  <div style="background:var(--main-bg);border-radius:8px;padding:14px">
+                    <div style="font-size:22px;font-weight:700;color:var(--success)">$142K</div>
+                    <div style="font-size:12px;color:var(--text-sm);margin-top:2px">Total Spend</div>
+                  </div>
+                  <div style="background:var(--main-bg);border-radius:8px;padding:14px">
+                    <div style="font-size:22px;font-weight:700;color:var(--warning)">4.8 <span style="font-size:14px;color:var(--text-sm)">★</span></div>
+                    <div style="font-size:12px;color:var(--text-sm);margin-top:2px">Avg Rating</div>
+                  </div>
+                  <div style="background:var(--main-bg);border-radius:8px;padding:14px">
+                    <div style="font-size:22px;font-weight:700;color:var(--danger)">1</div>
+                    <div style="font-size:12px;color:var(--text-sm);margin-top:2px">Open Disputes</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPANIES TAB -->
+          <div id="tab-companies" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Company</th><th>Role</th><th>MC/DOT</th><th>Status</th><th>Since</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><div class="table-avatar"><div class="av">A</div><div><div class="name"><a href="company-detail.html" style="color:var(--text)">Amazon Logistics</a></div><div class="sub">amazon.com</div></div></div></td>
+                    <td>Owner</td><td>MC-482910</td><td><span class="badge badge-active">Active</span></td><td>Jan 2024</td>
+                    <td><a href="company-detail.html" class="btn btn-secondary btn-xs">View</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TRIPS TAB -->
+          <div id="tab-trips" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Trip ID</th><th>Origin → Destination</th><th>Carrier</th><th>Date</th><th>Rate</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2841</a></td><td>Chicago, IL → Dallas, TX</td><td>Swift Transport</td><td>May 2, 2026</td><td class="fw-600">$2,450</td><td><span class="badge badge-in-transit">In Transit</span></td></tr>
+                  <tr><td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2819</a></td><td>Chicago, IL → Memphis, TN</td><td>JB Hunt</td><td>Apr 18, 2026</td><td class="fw-600">$1,200</td><td><span class="badge badge-delivered">Delivered</span></td></tr>
+                  <tr><td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2801</a></td><td>Chicago, IL → Columbus, OH</td><td>Werner</td><td>Apr 5, 2026</td><td class="fw-600">$890</td><td><span class="badge badge-delivered">Delivered</span></td></tr>
+                  <tr><td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2785</a></td><td>Chicago, IL → Detroit, MI</td><td>Knight-Swift</td><td>Mar 22, 2026</td><td class="fw-600">$650</td><td><span class="badge badge-cancelled">Cancelled</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- DOCUMENTS TAB -->
+          <div id="tab-documents" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Document</th><th>Type</th><th>Uploaded</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><i class="fa-solid fa-file-pdf" style="color:var(--danger);margin-right:8px"></i>W9_JamesWilson.pdf</td><td>W-9 Form</td><td>Jan 12, 2024</td><td>—</td><td><span class="badge badge-active">Verified</span></td><td><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></td></tr>
+                  <tr><td><i class="fa-solid fa-file-pdf" style="color:var(--danger);margin-right:8px"></i>DriversLicense.pdf</td><td>ID Verification</td><td>Jan 12, 2024</td><td>Mar 2028</td><td><span class="badge badge-active">Verified</span></td><td><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></td></tr>
+                  <tr><td><i class="fa-solid fa-file-pdf" style="color:var(--danger);margin-right:8px"></i>BusinessLicense.pdf</td><td>Business License</td><td>Feb 1, 2024</td><td>Dec 2026</td><td><span class="badge badge-pending">Pending Review</span></td><td><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TRANSACTIONS TAB -->
+          <div id="tab-transactions" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Transaction ID</th><th>Trip</th><th>Type</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-weight:600;color:var(--primary)">#TXN-9021</td><td>#TRP-2841</td><td>Load Payment</td><td class="fw-600">$2,450</td><td>May 2, 2026</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                  <tr><td style="font-weight:600;color:var(--primary)">#TXN-8914</td><td>#TRP-2819</td><td>Load Payment</td><td class="fw-600">$1,200</td><td>Apr 18, 2026</td><td><span class="badge badge-active">Paid</span></td></tr>
+                  <tr><td style="font-weight:600;color:var(--primary)">#TXN-8752</td><td>#TRP-2801</td><td>Load Payment</td><td class="fw-600">$890</td><td>Apr 5, 2026</td><td><span class="badge badge-active">Paid</span></td></tr>
+                  <tr><td style="font-weight:600;color:var(--primary)">#TXN-8600</td><td>#TRP-2785</td><td>Cancellation Fee</td><td class="fw-600">$120</td><td>Mar 22, 2026</td><td><span class="badge badge-active">Paid</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+</script>
+</body>
+</html>

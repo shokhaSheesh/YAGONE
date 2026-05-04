@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Drivers</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item active" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Drivers</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search drivers…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Drivers</h1><p>All CDL drivers registered on the platform</p></div>
+        <div class="page-header-right">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+          <a href="driver-detail.html?mode=create" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Driver</a>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-id-badge"></i></div><div class="stat-info"><div class="stat-value">892</div><div class="stat-label">Total Drivers</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">641</div><div class="stat-label">Active</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-route"></i></div><div class="stat-info"><div class="stat-value">247</div><div class="stat-label">On Trip</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="stat-value">394</div><div class="stat-label">Available</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-ban"></i></div><div class="stat-info"><div class="stat-value">51</div><div class="stat-label">Inactive</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="text" placeholder="Search name, CDL, phone…" style="flex:1;max-width:280px" />
+          <select><option>All Status</option><option>Active</option><option>On Trip</option><option>Available</option><option>Inactive</option></select>
+          <select><option>All CDL Class</option><option>Class A</option><option>Class B</option><option>Class C</option></select>
+          <select><option>All Carriers</option><option>Swift Transport</option><option>JB Hunt</option><option>Werner Enterprises</option><option>Knight-Swift</option><option>Old Dominion</option></select>
+          <select><option>Sort: Rating ↓</option><option>Sort: Name A-Z</option><option>Sort: Trips ↓</option><option>Sort: Newest</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Driver</th>
+                <th>CDL Class</th>
+                <th>CDL #</th>
+                <th>CDL State</th>
+                <th>Carrier</th>
+                <th>Phone</th>
+                <th>Total Trips</th>
+                <th>Rating</th>
+                <th>HOS Status</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av" style="background:#f59e0b">RC</div><div><div class="name"><a href="driver-detail.html?id=7" style="color:var(--text);text-decoration:none">Robert Chen</a></div><div class="sub">r.chen@swifttransport.com</div></div></div></td>
+                <td>Class A</td><td>IL-2847-CDL</td><td>IL</td>
+                <td>Swift Transport Inc.</td><td>(312) 555-0142</td>
+                <td>347</td><td><span class="rating-stars">★★★★★</span> 4.8</td>
+                <td><span class="badge badge-success">In Transit</span></td>
+                <td><span class="badge badge-in-transit">On Trip</span></td>
+                <td><div class="actions-col"><a href="driver-detail.html?id=7" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="driver-detail.html?id=7&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av green" style="background:#10b981">MG</div><div><div class="name"><a href="driver-detail.html?id=10" style="color:var(--text);text-decoration:none">Maria Garcia</a></div><div class="sub">m.garcia@werner.com</div></div></div></td>
+                <td>Class A</td><td>TN-5512-CDL</td><td>TN</td>
+                <td>Werner Enterprises</td><td>(901) 555-0194</td>
+                <td>402</td><td><span class="rating-stars">★★★★★</span> 4.7</td>
+                <td><span class="badge badge-success">Available</span></td>
+                <td><span class="badge badge-active">Available</span></td>
+                <td><div class="actions-col"><a href="driver-detail.html?id=10" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="driver-detail.html?id=10&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av" style="background:#7c3aed">JM</div><div><div class="name"><a href="driver-detail.html?id=11" style="color:var(--text);text-decoration:none">James Miller</a></div><div class="sub">j.miller@jbhunt.com</div></div></div></td>
+                <td>Class A</td><td>TX-1128-CDL</td><td>TX</td>
+                <td>J.B. Hunt Transport</td><td>(214) 555-0088</td>
+                <td>511</td><td><span class="rating-stars">★★★★☆</span> 4.6</td>
+                <td><span class="badge badge-in-transit">In Transit</span></td>
+                <td><span class="badge badge-in-transit">On Trip</span></td>
+                <td><div class="actions-col"><a href="driver-detail.html?id=11" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="driver-detail.html?id=11&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av" style="background:#06b6d4">AK</div><div><div class="name"><a href="driver-detail.html?mode=create" style="color:var(--text);text-decoration:none">Alex Kim</a></div><div class="sub">akim@jbhunt.com</div></div></div></td>
+                <td>Class A</td><td>AR-K4412089</td><td>AR</td>
+                <td>JB Hunt</td><td>+1 501-555-0707</td>
+                <td>98</td><td><span class="rating-stars">★★★★☆</span> 4.6</td>
+                <td><span class="badge badge-success">8h available</span></td>
+                <td><span class="badge badge-in-transit">On Trip</span></td>
+                <td><div class="actions-col"><a href="driver-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="driver-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av orange" style="background:#8b5cf6">SP</div><div><div class="name"><a href="driver-detail.html?mode=create" style="color:var(--text);text-decoration:none">Sarah Patel</a></div><div class="sub">spatel@swift.com</div></div></div></td>
+                <td>Class B</td><td>AZ-P7710234</td><td>AZ</td>
+                <td>Swift Transport</td><td>+1 602-555-0808</td>
+                <td>67</td><td><span class="rating-stars">★★★★★</span> 5.0</td>
+                <td><span class="badge badge-active">Available</span></td>
+                <td><span class="badge badge-active">Available</span></td>
+                <td><div class="actions-col"><a href="driver-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="driver-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av green" style="background:#14b8a6">LJ</div><div><div class="name"><a href="driver-detail.html?mode=create" style="color:var(--text);text-decoration:none">Lisa Johnson</a></div><div class="sub">ljohnson@olddom.com</div></div></div></td>
+                <td>Class A</td><td>WA-J9912004</td><td>WA</td>
+                <td>Old Dominion</td><td>+1 206-555-0505</td>
+                <td>54</td><td><span class="rating-stars">★★★★☆</span> 4.4</td>
+                <td><span class="badge badge-danger">Off Duty</span></td>
+                <td><span class="badge badge-inactive">Inactive</span></td>
+                <td><div class="actions-col"><a href="driver-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="driver-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="page-info">Showing 1–6 of 892 drivers</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">149</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

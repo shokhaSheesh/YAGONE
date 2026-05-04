@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Company Detail</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item active" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title"><a href="companies.html" style="color:var(--text-sm);text-decoration:none">Companies</a> <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text-sm);margin:0 4px"></i> Swift Transport</div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="detail-header">
+        <div class="detail-avatar green" style="border-radius:14px;font-size:28px">S</div>
+        <div class="detail-info">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="detail-name">Swift Transport Inc.</div>
+            <span class="badge badge-active">Active</span>
+            <span class="badge badge-success">Carrier</span>
+          </div>
+          <div class="detail-sub">MC-711230 &nbsp;·&nbsp; DOT-1234567 &nbsp;·&nbsp; Established 1990</div>
+          <div class="detail-meta">
+            <div class="detail-meta-item"><i class="fa-solid fa-globe"></i> swifttrans.com</div>
+            <div class="detail-meta-item"><i class="fa-solid fa-phone"></i> +1 800-555-7890</div>
+            <div class="detail-meta-item"><i class="fa-solid fa-location-dot"></i> Phoenix, AZ</div>
+            <div class="detail-meta-item"><i class="fa-solid fa-star" style="color:var(--warning)"></i> 4.9 (284 reviews)</div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-secondary"><i class="fa-solid fa-pen"></i> Edit</button>
+          <button class="btn btn-danger"><i class="fa-solid fa-ban"></i> Suspend</button>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:20px">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-truck-fast"></i></div><div class="stat-info"><div class="stat-value">892</div><div class="stat-label">Total Trips</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-id-badge"></i></div><div class="stat-info"><div class="stat-value">284</div><div class="stat-label">Drivers</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-trailer"></i></div><div class="stat-info"><div class="stat-value">312</div><div class="stat-label">Equipment</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-dollar-sign"></i></div><div class="stat-info"><div class="stat-value">$2.1M</div><div class="stat-label">Total Revenue</div></div></div>
+        <div class="stat-card"><div class="stat-icon cyan"><i class="fa-solid fa-star"></i></div><div class="stat-info"><div class="stat-value">4.9</div><div class="stat-label">Rating</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="padding-bottom:0;border-bottom:none">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this,'info')"><i class="fa-solid fa-circle-info"></i> Info</button>
+            <button class="tab-btn" onclick="switchTab(this,'drivers')"><i class="fa-solid fa-id-badge"></i> Drivers</button>
+            <button class="tab-btn" onclick="switchTab(this,'equipment')"><i class="fa-solid fa-trailer"></i> Equipment</button>
+            <button class="tab-btn" onclick="switchTab(this,'trips')"><i class="fa-solid fa-truck-fast"></i> Trips</button>
+            <button class="tab-btn" onclick="switchTab(this,'documents')"><i class="fa-solid fa-file-lines"></i> Documents</button>
+            <button class="tab-btn" onclick="switchTab(this,'transactions')"><i class="fa-solid fa-money-bill-transfer"></i> Transactions</button>
+          </div>
+        </div>
+        <div class="card-body">
+
+          <!-- INFO -->
+          <div id="tab-info" class="tab-pane active">
+            <div class="grid-2">
+              <div>
+                <h3 style="font-size:13px;font-weight:600;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">Company Details</h3>
+                <div class="info-grid" style="grid-template-columns:1fr 1fr">
+                  <div class="info-item"><label>Legal Name</label><div class="value">Swift Transport Inc.</div></div>
+                  <div class="info-item"><label>DBA</label><div class="value">Swift Transport</div></div>
+                  <div class="info-item"><label>MC Number</label><div class="value">MC-711230</div></div>
+                  <div class="info-item"><label>DOT Number</label><div class="value">DOT-1234567</div></div>
+                  <div class="info-item"><label>EIN</label><div class="value">86-1234567</div></div>
+                  <div class="info-item"><label>Founded</label><div class="value">1990</div></div>
+                  <div class="info-item"><label>Address</label><div class="value">2200 S 75th Ave, Phoenix, AZ 85043</div></div>
+                  <div class="info-item"><label>Insurance Exp.</label><div class="value">Dec 31, 2026</div></div>
+                </div>
+              </div>
+              <div>
+                <h3 style="font-size:13px;font-weight:600;color:var(--text-sm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">Primary Contact</h3>
+                <div class="info-grid" style="grid-template-columns:1fr 1fr">
+                  <div class="info-item"><label>Contact Name</label><div class="value">Maria Garcia</div></div>
+                  <div class="info-item"><label>Title</label><div class="value">Operations Manager</div></div>
+                  <div class="info-item"><label>Email</label><div class="value">m.garcia@swifttrans.com</div></div>
+                  <div class="info-item"><label>Phone</label><div class="value">+1 800-555-7890</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DRIVERS -->
+          <div id="tab-drivers" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Driver</th><th>CDL Class</th><th>Phone</th><th>Trips</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="table-avatar"><div class="av">RC</div><div><div class="name"><a href="driver-detail.html" style="color:var(--text)">Robert Chen</a></div><div class="sub">CDL-A</div></div></div></td><td>Class A</td><td>+1 602-555-0303</td><td>142</td><td><span class="rating-stars">★★★★★</span></td><td><span class="badge badge-active">Active</span></td><td><a href="driver-detail.html" class="btn btn-secondary btn-xs">View</a></td></tr>
+                  <tr><td><div class="table-avatar"><div class="av green">AK</div><div><div class="name"><a href="driver-detail.html" style="color:var(--text)">Alex Kim</a></div><div class="sub">CDL-A</div></div></div></td><td>Class A</td><td>+1 602-555-0707</td><td>98</td><td><span class="rating-stars">★★★★☆</span></td><td><span class="badge badge-active">Active</span></td><td><a href="driver-detail.html" class="btn btn-secondary btn-xs">View</a></td></tr>
+                  <tr><td><div class="table-avatar"><div class="av orange">SP</div><div><div class="name"><a href="driver-detail.html" style="color:var(--text)">Sarah Patel</a></div><div class="sub">CDL-B</div></div></div></td><td>Class B</td><td>+1 602-555-0808</td><td>67</td><td><span class="rating-stars">★★★★★</span></td><td><span class="badge badge-active">Active</span></td><td><a href="driver-detail.html" class="btn btn-secondary btn-xs">View</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- EQUIPMENT -->
+          <div id="tab-equipment" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Unit #</th><th>Type</th><th>Year/Make/Model</th><th>VIN</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td class="fw-600">TRK-0421</td><td>Tractor</td><td>2022 Freightliner Cascadia</td><td>1FUJGEDV5CLBP8421</td><td><span class="badge badge-active">In Service</span></td><td><a href="equipment-detail.html" class="btn btn-secondary btn-xs">View</a></td></tr>
+                  <tr><td class="fw-600">TRL-1082</td><td>Trailer (Dry Van)</td><td>2021 Great Dane 53'</td><td>1GRAA0629KB106742</td><td><span class="badge badge-active">In Service</span></td><td><a href="equipment-detail.html" class="btn btn-secondary btn-xs">View</a></td></tr>
+                  <tr><td class="fw-600">TRK-0398</td><td>Tractor</td><td>2020 Kenworth T680</td><td>2NKHHM0X7LM398012</td><td><span class="badge badge-warning">Maintenance</span></td><td><a href="equipment-detail.html" class="btn btn-secondary btn-xs">View</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TRIPS -->
+          <div id="tab-trips" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Trip ID</th><th>Shipper</th><th>Origin → Destination</th><th>Driver</th><th>Date</th><th>Rate</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2841</a></td><td>Amazon Logistics</td><td>Chicago, IL → Dallas, TX</td><td>Robert Chen</td><td>May 2, 2026</td><td class="fw-600">$2,450</td><td><span class="badge badge-in-transit">In Transit</span></td></tr>
+                  <tr><td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2829</a></td><td>Target Corp</td><td>Phoenix, AZ → Denver, CO</td><td>Alex Kim</td><td>Apr 28, 2026</td><td class="fw-600">$1,890</td><td><span class="badge badge-delivered">Delivered</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- DOCUMENTS -->
+          <div id="tab-documents" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Document</th><th>Type</th><th>Uploaded</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><i class="fa-solid fa-file-pdf" style="color:var(--danger);margin-right:8px"></i>OperatingAuthority.pdf</td><td>MC Operating Authority</td><td>Jan 5, 2024</td><td>—</td><td><span class="badge badge-active">Verified</span></td><td><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></td></tr>
+                  <tr><td><i class="fa-solid fa-file-pdf" style="color:var(--danger);margin-right:8px"></i>Insurance_2026.pdf</td><td>Cargo Insurance</td><td>Jan 1, 2026</td><td>Dec 31, 2026</td><td><span class="badge badge-active">Verified</span></td><td><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></td></tr>
+                  <tr><td><i class="fa-solid fa-file-pdf" style="color:var(--danger);margin-right:8px"></i>W9_Swift.pdf</td><td>W-9 Form</td><td>Jan 5, 2024</td><td>—</td><td><span class="badge badge-active">Verified</span></td><td><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TRANSACTIONS -->
+          <div id="tab-transactions" class="tab-pane">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Transaction ID</th><th>Trip</th><th>Type</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-weight:600;color:var(--primary)">#TXN-9021</td><td>#TRP-2841</td><td>Freight Payment</td><td class="fw-600">$2,450</td><td>May 2, 2026</td><td><span class="badge badge-pending">Pending</span></td></tr>
+                  <tr><td style="font-weight:600;color:var(--primary)">#TXN-8901</td><td>#TRP-2829</td><td>Freight Payment</td><td class="fw-600">$1,890</td><td>Apr 28, 2026</td><td><span class="badge badge-active">Paid</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+</script>
+</body>
+</html>

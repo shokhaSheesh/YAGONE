@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Dashboard</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html">
+      <div class="logo-icon">N</div>
+      <div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div>
+    </a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item active" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" placeholder="Search trips, drivers…" />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Overview</h1>
+          <p>Welcome back, Admin. Here's what's happening today.</p>
+        </div>
+        <div class="page-header-right">
+          <select style="border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;outline:none;">
+            <option>Last 30 days</option>
+            <option>Last 7 days</option>
+            <option>This month</option>
+          </select>
+          <a href="trip-detail.html?mode=create" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Trip</a>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-truck-fast"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">1,284</div>
+            <div class="stat-label">Total Trips</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 8.2% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">247</div>
+            <div class="stat-label">Active Trips</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 3.1% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon yellow"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">5,432</div>
+            <div class="stat-label">Total Users</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 12.5% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-dollar-sign"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">$2.4M</div>
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 5.8% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan"><i class="fa-solid fa-id-badge"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">892</div>
+            <div class="stat-label">Active Drivers</div>
+            <div class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> 1.2% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div class="stat-info">
+            <div class="stat-value">14</div>
+            <div class="stat-label">Open Disputes</div>
+            <div class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> 2 resolved today</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-24">
+        <!-- Recent Trips -->
+        <div class="card" style="grid-column: span 2">
+          <div class="card-header">
+            <span class="card-title">Recent Trips</span>
+            <a href="trips.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trip ID</th>
+                  <th>Shipper</th>
+                  <th>Carrier</th>
+                  <th>Origin → Destination</th>
+                  <th>Driver</th>
+                  <th>Date</th>
+                  <th>Rate</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2841</a></td>
+                  <td>Amazon Logistics</td>
+                  <td>Swift Transport</td>
+                  <td>Chicago, IL → Dallas, TX</td>
+                  <td>James Wilson</td>
+                  <td>May 2, 2026</td>
+                  <td class="fw-600">$2,450</td>
+                  <td><span class="badge badge-in-transit">In Transit</span></td>
+                </tr>
+                <tr>
+                  <td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2840</a></td>
+                  <td>Walmart Supply</td>
+                  <td>Werner Enterprises</td>
+                  <td>Memphis, TN → Atlanta, GA</td>
+                  <td>Maria Garcia</td>
+                  <td>May 1, 2026</td>
+                  <td class="fw-600">$1,820</td>
+                  <td><span class="badge badge-delivered">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2839</a></td>
+                  <td>Home Depot</td>
+                  <td>JB Hunt</td>
+                  <td>Phoenix, AZ → Los Angeles, CA</td>
+                  <td>Robert Chen</td>
+                  <td>May 1, 2026</td>
+                  <td class="fw-600">$1,340</td>
+                  <td><span class="badge badge-delivered">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2838</a></td>
+                  <td>Target Corp</td>
+                  <td>Knight-Swift</td>
+                  <td>Columbus, OH → New York, NY</td>
+                  <td>David Park</td>
+                  <td>Apr 30, 2026</td>
+                  <td class="fw-600">$3,200</td>
+                  <td><span class="badge badge-disputed">Disputed</span></td>
+                </tr>
+                <tr>
+                  <td><a href="trip-detail.html" style="color:var(--primary);font-weight:600">#TRP-2837</a></td>
+                  <td>Costco Wholesale</td>
+                  <td>Old Dominion</td>
+                  <td>Seattle, WA → Portland, OR</td>
+                  <td>Lisa Johnson</td>
+                  <td>Apr 30, 2026</td>
+                  <td class="fw-600">$680</td>
+                  <td><span class="badge badge-cancelled">Cancelled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Top Carriers -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Top Carriers</span>
+            <a href="companies.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table>
+              <thead><tr><th>Carrier</th><th>Trips</th><th>Rating</th><th>Revenue</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="table-avatar">
+                      <div class="av">S</div>
+                      <div><div class="name">Swift Transport</div></div>
+                    </div>
+                  </td>
+                  <td>184</td>
+                  <td><span class="rating-stars">★★★★★</span></td>
+                  <td class="fw-600">$428K</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-avatar">
+                      <div class="av green">W</div>
+                      <div><div class="name">Werner Enterprises</div></div>
+                    </div>
+                  </td>
+                  <td>162</td>
+                  <td><span class="rating-stars">★★★★☆</span></td>
+                  <td class="fw-600">$381K</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-avatar">
+                      <div class="av orange">J</div>
+                      <div><div class="name">JB Hunt</div></div>
+                    </div>
+                  </td>
+                  <td>149</td>
+                  <td><span class="rating-stars">★★★★★</span></td>
+                  <td class="fw-600">$346K</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-avatar">
+                      <div class="av purple">K</div>
+                      <div><div class="name">Knight-Swift</div></div>
+                    </div>
+                  </td>
+                  <td>127</td>
+                  <td><span class="rating-stars">★★★★☆</span></td>
+                  <td class="fw-600">$294K</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Disputes -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Open Disputes</span>
+            <a href="disputes.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table>
+              <thead><tr><th>ID</th><th>Trip</th><th>Type</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-201</a></td>
+                  <td>#TRP-2838</td>
+                  <td>Damage Claim</td>
+                  <td><span class="badge badge-warning">Under Review</span></td>
+                </tr>
+                <tr>
+                  <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-200</a></td>
+                  <td>#TRP-2821</td>
+                  <td>Late Delivery</td>
+                  <td><span class="badge badge-warning">Under Review</span></td>
+                </tr>
+                <tr>
+                  <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-199</a></td>
+                  <td>#TRP-2810</td>
+                  <td>Payment Issue</td>
+                  <td><span class="badge badge-primary">Escalated</span></td>
+                </tr>
+                <tr>
+                  <td><a href="dispute-detail.html" style="color:var(--primary);font-weight:600">#DSP-198</a></td>
+                  <td>#TRP-2802</td>
+                  <td>Missing Items</td>
+                  <td><span class="badge badge-primary">Escalated</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

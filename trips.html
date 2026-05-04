@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Trips</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item active" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Trips</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search trips, loads…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Trips</h1><p>All load movements on the platform</p></div>
+        <div class="page-header-right">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+          <a href="trip-detail.html?mode=create" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Create Trip</a>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-truck-fast"></i></div><div class="stat-info"><div class="stat-value">1,284</div><div class="stat-label">Total Trips</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="stat-value">58</div><div class="stat-label">Pending</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-route"></i></div><div class="stat-info"><div class="stat-value">247</div><div class="stat-label">In Transit</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">961</div><div class="stat-label">Delivered</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-xmark"></i></div><div class="stat-info"><div class="stat-value">18</div><div class="stat-label">Cancelled</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <input type="text" placeholder="Search Trip ID, shipper, carrier…" style="flex:1;max-width:280px" />
+          <select><option>All Status</option><option>Pending</option><option>Assigned</option><option>In Transit</option><option>Delivered</option><option>Cancelled</option><option>Disputed</option></select>
+          <select><option>All Equipment</option><option>Dry Van</option><option>Reefer</option><option>Flatbed</option><option>Step Deck</option></select>
+          <input type="date" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;outline:none;background:var(--main-bg)" />
+          <span style="color:var(--text-sm);font-size:12px">to</span>
+          <input type="date" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;outline:none;background:var(--main-bg)" />
+          <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-filter"></i> More</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Trip ID</th>
+                <th>Type</th>
+                <th>Shipper</th>
+                <th>Carrier</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Driver</th>
+                <th>Equipment</th>
+                <th>Pickup</th>
+                <th>Delivery</th>
+                <th>Rate</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="trips-tbody">
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2841" style="color:var(--primary);font-weight:600">#TRP-2841</a></td>
+                <td><span class="badge badge-type-tender">Tender · Bid</span></td>
+                <td>Amazon Logistics</td><td>Swift Transport</td>
+                <td>Chicago, IL</td><td>Dallas, TX</td>
+                <td>Robert Chen</td><td>Dry Van 53'</td>
+                <td>May 2, 2026</td><td>May 4, 2026</td>
+                <td class="fw-600">$2,450</td>
+                <td id="status-row-TRP-2841"><span class="badge badge-in-transit">In Transit</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2841" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2840" style="color:var(--primary);font-weight:600">#TRP-2840</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Walmart Supply</td><td>Werner Enterprises</td>
+                <td>Memphis, TN</td><td>Atlanta, GA</td>
+                <td>Maria Garcia</td><td>Reefer 48'</td>
+                <td>May 1, 2026</td><td>May 2, 2026</td>
+                <td class="fw-600">$1,820</td>
+                <td id="status-row-TRP-2840"><span class="badge badge-delivered">Delivered</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2840" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2839" style="color:var(--primary);font-weight:600">#TRP-2839</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Home Depot</td><td>JB Hunt</td>
+                <td>Phoenix, AZ</td><td>Los Angeles, CA</td>
+                <td>Alex Kim</td><td>Flatbed 48'</td>
+                <td>May 1, 2026</td><td>May 2, 2026</td>
+                <td class="fw-600">$1,340</td>
+                <td id="status-row-TRP-2839"><span class="badge badge-delivered">Delivered</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2839" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2838" style="color:var(--primary);font-weight:600">#TRP-2838</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Target Corp</td><td>Knight-Swift</td>
+                <td>Columbus, OH</td><td>New York, NY</td>
+                <td>David Park</td><td>Dry Van 53'</td>
+                <td>Apr 30, 2026</td><td>May 2, 2026</td>
+                <td class="fw-600">$3,200</td>
+                <td id="status-row-TRP-2838"><span class="badge badge-disputed">Disputed</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2838" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2837" style="color:var(--primary);font-weight:600">#TRP-2837</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Costco Wholesale</td><td>Old Dominion</td>
+                <td>Seattle, WA</td><td>Portland, OR</td>
+                <td>Lisa Johnson</td><td>Dry Van 53'</td>
+                <td>Apr 30, 2026</td><td>Apr 30, 2026</td>
+                <td class="fw-600">$680</td>
+                <td id="status-row-TRP-2837"><span class="badge badge-cancelled">Cancelled</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2837" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2836" style="color:var(--primary);font-weight:600">#TRP-2836</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Kroger Co.</td><td>Swift Transport</td>
+                <td>Cincinnati, OH</td><td>Nashville, TN</td>
+                <td>Sarah Patel</td><td>Reefer 53'</td>
+                <td>Apr 29, 2026</td><td>Apr 30, 2026</td>
+                <td class="fw-600">$1,100</td>
+                <td id="status-row-TRP-2836"><span class="badge badge-delivered">Delivered</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2836" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2835" style="color:var(--primary);font-weight:600">#TRP-2835</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Best Buy</td><td>Werner Enterprises</td>
+                <td>Minneapolis, MN</td><td>Denver, CO</td>
+                <td>Tom Rivera</td><td>Dry Van 53'</td>
+                <td>Apr 29, 2026</td><td>May 1, 2026</td>
+                <td class="fw-600">$2,100</td>
+                <td id="status-row-TRP-2835"><span class="badge badge-in-transit">In Transit</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2835" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2834" style="color:var(--primary);font-weight:600">#TRP-2834</a></td>
+                <td><span class="badge badge-type-regular">Regular</span></td>
+                <td>Lowe's Companies</td><td>JB Hunt</td>
+                <td>Charlotte, NC</td><td>Miami, FL</td>
+                <td>Mike Torres</td><td>Flatbed 40'</td>
+                <td>Apr 28, 2026</td><td>Apr 30, 2026</td>
+                <td class="fw-600">$1,750</td>
+                <td id="status-row-TRP-2834"><span class="badge badge-delivered">Delivered</span></td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2834" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2842" style="color:var(--primary);font-weight:600">#TRP-2842</a></td>
+                <td><span class="badge badge-type-tender">Tender · Bid</span></td>
+                <td>Target Corp</td><td>—</td>
+                <td>Chicago, IL</td><td>Houston, TX</td>
+                <td>—</td><td>Dry Van 53'</td>
+                <td>May 5, 2026</td><td>May 8, 2026</td>
+                <td class="fw-600">—</td>
+                <td id="status-row-TRP-2842">
+                  <span class="badge badge-tender-open">Bidding Open</span>
+                  <span class="td-countdown" id="countdown-2842">—</span>
+                </td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2842" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><a href="trip-detail.html?id=TRP-2843" style="color:var(--primary);font-weight:600">#TRP-2843</a></td>
+                <td><span class="badge badge-type-tender">Tender · Bid</span></td>
+                <td>Lowe's Companies</td><td>—</td>
+                <td>Atlanta, GA</td><td>Charlotte, NC</td>
+                <td>—</td><td>Flatbed 48'</td>
+                <td>May 7, 2026</td><td>May 9, 2026</td>
+                <td class="fw-600">—</td>
+                <td id="status-row-TRP-2843">
+                  <span class="badge badge-tender-scheduled">Scheduled</span>
+                  <span style="font-size:11px;color:#6b7280;display:block;margin-top:3px">Opens May 5 · 8:00 AM</span>
+                </td>
+                <td><div class="actions-col"><a href="trip-detail.html?id=TRP-2843" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="page-info">Showing 1–10 of 1,284 trips</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">161</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// Apply any status overrides from localStorage (written by trip-detail.html when status changes)
+(function() {
+  var tbody = document.getElementById('trips-tbody');
+  if (!tbody) return;
+  var STATUS_MAP = {
+    'in-transit':  { cls:'badge-in-transit',  text:'In Transit' },
+    'delivered':   { cls:'badge-delivered',   text:'Delivered' },
+    'cancelled':   { cls:'badge-cancelled',   text:'Cancelled' },
+    'disputed':    { cls:'badge-disputed',    text:'Disputed' },
+    'pending':     { cls:'badge-pending',     text:'Pending' },
+    'booked':      { cls:'badge-active',      text:'Booked' },
+    'awarded':     { cls:'badge-tender-awarded', text:'Awarded' },
+    'bidding-open':{ cls:'badge-tender-open', text:'Bidding Open' }
+  };
+  // Check each static row
+  tbody.querySelectorAll('td[id^="status-row-"]').forEach(function(td) {
+    var tripId = td.id.replace('status-row-', '');
+    var stored = localStorage.getItem('nova_trip_status_' + tripId);
+    if (!stored) return;
+    var map = STATUS_MAP[stored];
+    if (!map) return;
+    td.innerHTML = '<span class="badge ' + map.cls + '">' + map.text + '</span>';
+  });
+})();
+
+// Render trips created via the form (persisted in localStorage)
+(function() {
+  var trips = JSON.parse(localStorage.getItem('nova_created_trips') || '[]');
+  if (!trips.length) return;
+  var tbody = document.getElementById('trips-tbody');
+  if (!tbody) return;
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    return isNaN(d) ? '—' : d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+  }
+  function shortLoc(s) {
+    if (!s || s === '—') return '—';
+    var parts = s.split(',');
+    return parts.length >= 2 ? parts[parts.length-2].trim() + ',' + parts[parts.length-1].trim() : s;
+  }
+
+  trips.forEach(function(t) {
+    var typeBadge = t.isTender
+      ? '<span class="badge badge-type-tender">Tender · Bid</span>'
+      : '<span class="badge badge-type-regular">Regular</span>';
+    var storedStatus = localStorage.getItem('nova_trip_status_' + t.id);
+    var statusText = storedStatus || (t.isTender ? 'bidding-open' : 'pending');
+    var STATUS_MAP = {
+      'in-transit':  { cls:'badge-in-transit',  text:'In Transit' },
+      'delivered':   { cls:'badge-delivered',   text:'Delivered' },
+      'cancelled':   { cls:'badge-cancelled',   text:'Cancelled' },
+      'disputed':    { cls:'badge-disputed',    text:'Disputed' },
+      'pending':     { cls:'badge-pending',     text:'Pending' },
+      'booked':      { cls:'badge-active',      text:'Booked' },
+      'awarded':     { cls:'badge-tender-awarded', text:'Awarded' },
+      'bidding-open':{ cls:'badge-tender-open', text:'Bidding Open' }
+    };
+    var sm = STATUS_MAP[statusText] || { cls:'badge-pending', text:'Pending' };
+    var statusBadge = '<span class="badge ' + sm.cls + '">' + sm.text + '</span>';
+    var rate = t.rate ? '$' + Number(t.rate).toLocaleString() : '—';
+    var row = document.createElement('tr');
+    row.style.background = '#f0fdf4';
+    row.innerHTML =
+      '<td><input type="checkbox"/></td>' +
+      '<td><a href="trip-detail.html?id=' + t.id + '" style="color:var(--primary);font-weight:600">#' + t.id + '</a></td>' +
+      '<td>' + typeBadge + '</td>' +
+      '<td>' + (t.customer || '—') + '</td>' +
+      '<td>' + (t.carrier || '—') + '</td>' +
+      '<td>' + shortLoc(t.origin) + '</td>' +
+      '<td>' + shortLoc(t.destination) + '</td>' +
+      '<td>—</td>' +
+      '<td>' + (t.truck || '—') + '</td>' +
+      '<td>' + fmtDate(t.pickup) + '</td>' +
+      '<td>' + fmtDate(t.delivery) + '</td>' +
+      '<td class="fw-600">' + rate + '</td>' +
+      '<td id="status-row-' + t.id + '">' + statusBadge + '</td>' +
+      '<td><div class="actions-col"><a href="trip-detail.html?id=' + t.id + '" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a></div></td>';
+    tbody.insertBefore(row, tbody.firstChild);
+  });
+})();
+
+// Countdown timer for demo tender #TRP-2842
+(function() {
+  var closesAt = new Date('2026-05-04T09:00:00');
+  function tick() {
+    var el = document.getElementById('countdown-2842');
+    if (!el) return;
+    var diff = closesAt - new Date();
+    if (diff <= 0) { el.textContent = 'Closed'; return; }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    el.textContent = 'Closes in ' + h + 'h ' + (m<10?'0':'') + m + 'm ' + (s<10?'0':'') + s + 's';
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

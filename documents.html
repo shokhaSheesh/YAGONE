@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Documents</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item active" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Documents</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search documents…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Documents</h1><p>All platform documents — BOLs, rate confirmations, compliance files</p></div>
+        <div class="page-header-right">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Bulk Export</button>
+          <button class="btn btn-primary"><i class="fa-solid fa-upload"></i> Upload Document</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-file-lines"></i></div><div class="stat-info"><div class="stat-value">24,812</div><div class="stat-label">Total Documents</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">22,104</div><div class="stat-label">Verified</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="stat-value">1,840</div><div class="stat-label">Pending Review</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="stat-info"><div class="stat-value">312</div><div class="stat-label">Expiring Soon</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-xmark-circle"></i></div><div class="stat-info"><div class="stat-value">556</div><div class="stat-label">Expired</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="padding-bottom:0;border-bottom:none">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this)">All</button>
+            <button class="tab-btn" onclick="switchTab(this)">Trip Docs</button>
+            <button class="tab-btn" onclick="switchTab(this)">Driver Docs</button>
+            <button class="tab-btn" onclick="switchTab(this)">Company Docs</button>
+            <button class="tab-btn" onclick="switchTab(this)">Equipment Docs</button>
+            <button class="tab-btn" onclick="switchTab(this)">Pending Review <span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:12px;font-size:11px;margin-left:4px">1,840</span></button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" placeholder="Search document name…" style="flex:1;max-width:280px" />
+          <select><option>All Types</option><option>Bill of Lading</option><option>Rate Confirmation</option><option>CDL</option><option>Medical Certificate</option><option>Insurance</option><option>W-9</option><option>Inspection Report</option><option>Proof of Delivery</option></select>
+          <select><option>All Status</option><option>Verified</option><option>Pending</option><option>Expiring Soon</option><option>Expired</option><option>Rejected</option></select>
+          <select><option>Related To: All</option><option>Trip</option><option>Driver</option><option>Company</option><option>Equipment</option></select>
+          <input type="date" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;outline:none;background:var(--main-bg)" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Document</th>
+                <th>Type</th>
+                <th>Related To</th>
+                <th>Entity</th>
+                <th>Uploaded By</th>
+                <th>Upload Date</th>
+                <th>Expiry Date</th>
+                <th>Size</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-pdf" style="color:var(--danger);font-size:16px"></i><span class="fw-600">BOL_TRP2841.pdf</span></div></td>
+                <td>Bill of Lading</td>
+                <td><span class="badge badge-primary">Trip</span></td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2841</a></td>
+                <td>Robert Chen</td>
+                <td>May 2, 2026</td>
+                <td>—</td>
+                <td>284 KB</td>
+                <td><span class="badge badge-active">Verified</span></td>
+                <td><div class="actions-col"><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></button><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-pdf" style="color:var(--danger);font-size:16px"></i><span class="fw-600">CDL_AZ_Chen.pdf</span></div></td>
+                <td>CDL License</td>
+                <td><span class="badge badge-info">Driver</span></td>
+                <td><a href="driver-detail.html" style="color:var(--primary)">Robert Chen</a></td>
+                <td>Robert Chen</td>
+                <td>Feb 18, 2024</td>
+                <td>Feb 2028</td>
+                <td>1.2 MB</td>
+                <td><span class="badge badge-active">Verified</span></td>
+                <td><div class="actions-col"><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></button><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-pdf" style="color:var(--danger);font-size:16px"></i><span class="fw-600">Insurance_Swift_2026.pdf</span></div></td>
+                <td>Cargo Insurance</td>
+                <td><span class="badge badge-success">Company</span></td>
+                <td><a href="company-detail.html" style="color:var(--primary)">Swift Transport</a></td>
+                <td>Maria Garcia</td>
+                <td>Jan 1, 2026</td>
+                <td>Dec 31, 2026</td>
+                <td>3.4 MB</td>
+                <td><span class="badge badge-active">Verified</span></td>
+                <td><div class="actions-col"><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></button><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-pdf" style="color:var(--danger);font-size:16px"></i><span class="fw-600">MedicalCard_Patel.pdf</span></div></td>
+                <td>DOT Medical Cert.</td>
+                <td><span class="badge badge-info">Driver</span></td>
+                <td><a href="driver-detail.html" style="color:var(--primary)">Sarah Patel</a></td>
+                <td>Sarah Patel</td>
+                <td>Jun 10, 2025</td>
+                <td>Jun 2026</td>
+                <td>540 KB</td>
+                <td><span class="badge badge-warning">Expiring Soon</span></td>
+                <td><div class="actions-col"><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></button><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-pdf" style="color:var(--danger);font-size:16px"></i><span class="fw-600">AnnualInspection_TRK0421.pdf</span></div></td>
+                <td>Annual Inspection</td>
+                <td><span class="badge badge-secondary">Equipment</span></td>
+                <td><a href="equipment-detail.html" style="color:var(--primary)">TRK-0421</a></td>
+                <td>AZ Fleet Services</td>
+                <td>Apr 10, 2026</td>
+                <td>Apr 2027</td>
+                <td>890 KB</td>
+                <td><span class="badge badge-active">Verified</span></td>
+                <td><div class="actions-col"><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></button><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-download"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div style="display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-image" style="color:var(--primary);font-size:16px"></i><span class="fw-600">BusinessLicense_Wilson.pdf</span></div></td>
+                <td>Business License</td>
+                <td><span class="badge badge-primary">User</span></td>
+                <td><a href="user-detail.html" style="color:var(--primary)">James Wilson</a></td>
+                <td>James Wilson</td>
+                <td>Feb 1, 2024</td>
+                <td>Dec 2026</td>
+                <td>720 KB</td>
+                <td><span class="badge badge-pending">Pending Review</span></td>
+                <td><div class="actions-col"><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></button><button class="btn btn-success btn-xs"><i class="fa-solid fa-check"></i></button><button class="btn btn-danger btn-xs"><i class="fa-solid fa-xmark"></i></button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="page-info">Showing 1–6 of 24,812 documents</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">4,136</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

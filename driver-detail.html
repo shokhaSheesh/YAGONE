@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Driver</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+/* ═══════════════════════════════════════
+   VIEW MODE
+═══════════════════════════════════════ */
+.dv-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+.dv-stat { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:16px 20px; }
+.dv-stat-val { font-size:26px; font-weight:700; color:#111827; line-height:1; }
+.dv-stat-lbl { font-size:12px; color:#6b7280; margin-top:4px; }
+.dv-stat-val.green { color:#16a34a; }
+.dv-stat-val.blue  { color:#2563eb; }
+.dv-stat-val.amber { color:#d97706; }
+
+.dv-section { background:#fff; border:1px solid #e5e7eb; border-radius:10px; margin-bottom:14px; overflow:hidden; }
+.dv-section-head { padding:13px 20px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; }
+.dv-section-title { font-size:13px; font-weight:700; color:#111827; display:flex; align-items:center; gap:8px; }
+.dv-section-title i { color:#6b7280; }
+.dv-grid { padding:16px 20px; display:grid; gap:14px; }
+.dv-grid-2 { grid-template-columns:1fr 1fr; }
+.dv-grid-3 { grid-template-columns:1fr 1fr 1fr; }
+.dv-grid-4 { grid-template-columns:1fr 1fr 1fr 1fr; }
+.dv-cell label { font-size:11px; color:#6b7280; display:block; margin-bottom:3px; }
+.dv-cell .v { font-size:13.5px; font-weight:500; color:#111827; }
+.dv-cell .v.mono { font-family:ui-monospace,monospace; font-size:13px; letter-spacing:.3px; }
+
+/* compliance badges */
+.comp-badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+.comp-valid   { background:#d1fae5; color:#065f46; }
+.comp-warning { background:#fef3c7; color:#92400e; }
+.comp-expired { background:#fee2e2; color:#991b1b; }
+
+/* carrier card in view */
+.carrier-view-card { display:flex; align-items:center; gap:12px; padding:14px 20px; }
+.carrier-view-av { width:42px; height:42px; border-radius:10px; color:#fff; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.carrier-view-info .cn { font-size:14px; font-weight:600; color:#111827; }
+.carrier-view-info .cs { font-size:12px; color:#6b7280; margin-top:2px; }
+
+/* rating row */
+.rating-stars { color:#f59e0b; font-size:15px; letter-spacing:1px; }
+
+/* trip mini rows */
+.trip-mini-head { background:#f8fafc; font-size:11px; font-weight:600; color:#6b7280; text-transform:uppercase; letter-spacing:.4px; padding:9px 20px; border-bottom:1px solid #e5e7eb; display:grid; grid-template-columns:110px 1fr 1fr 90px 80px; gap:12px; }
+.trip-mini-row { display:grid; grid-template-columns:110px 1fr 1fr 90px 80px; gap:12px; align-items:center; padding:10px 20px; border-bottom:1px solid #f3f4f6; font-size:13px; }
+.trip-mini-row:last-child { border-bottom:none; }
+.trip-mini-row:hover { background:#f9fafb; }
+.trip-id-link { color:#2563eb; font-weight:600; text-decoration:none; font-size:12.5px; }
+.trip-id-link:hover { text-decoration:underline; }
+
+/* doc chips */
+.doc-chip { display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid #e5e7eb; border-radius:8px; margin-bottom:8px; cursor:pointer; transition:background .1s; }
+.doc-chip:last-child { margin-bottom:0; }
+.doc-chip:hover { background:#f9fafb; }
+.doc-chip-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.doc-chip-pdf { background:#fee2e2; color:#dc2626; }
+.doc-chip-img { background:#dbeafe; color:#2563eb; }
+.doc-chip-info { flex:1; min-width:0; }
+.doc-chip-name { font-size:13px; font-weight:500; color:#111827; }
+.doc-chip-meta { font-size:11.5px; color:#9ca3af; margin-top:2px; }
+.doc-chip-dashed { border-style:dashed; background:#fafafa; }
+.doc-chip-dashed .doc-chip-icon { background:#f3f4f6; color:#9ca3af; }
+
+/* activity */
+.act-row { display:flex; gap:12px; padding:12px 20px; border-bottom:1px solid #f3f4f6; }
+.act-row:last-child { border-bottom:none; }
+.act-dot-wrap { display:flex; flex-direction:column; align-items:center; flex-shrink:0; padding-top:3px; }
+.act-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.act-dot.green { background:#16a34a; }
+.act-dot.blue  { background:#2563eb; }
+.act-dot.amber { background:#f59e0b; }
+.act-dot.gray  { background:#9ca3af; }
+.act-line { width:2px; background:#f3f4f6; flex:1; margin-top:3px; min-height:20px; }
+.act-text { font-size:13px; color:#111827; font-weight:500; }
+.act-time { font-size:11.5px; color:#9ca3af; margin-top:2px; }
+
+/* HOS bars */
+.hos-bar-track { height:6px; background:#e5e7eb; border-radius:3px; margin-top:8px; }
+.hos-bar-fill { height:6px; border-radius:3px; }
+
+/* ═══════════════════════════════════════
+   FORM MODE (create / edit)
+═══════════════════════════════════════ */
+.form-body { max-width:960px; margin:0 auto; padding:20px 24px 64px; display:flex; flex-direction:column; gap:14px; }
+.form-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:22px 24px; }
+.form-card-title { font-size:14.5px; font-weight:700; color:#111827; margin-bottom:18px; display:flex; align-items:center; gap:8px; }
+.form-card-title i { color:#6b7280; }
+
+/* field atoms */
+.f { display:flex; flex-direction:column; gap:4px; }
+.f label { font-size:11.5px; font-weight:500; color:#374151; }
+.f input, .f select, .f textarea {
+  height:36px; border:1px solid #d1d5db; border-radius:7px;
+  padding:0 10px; font-size:13px; color:#111827; background:#fff;
+  outline:none; font-family:inherit;
+  transition:border-color .15s, box-shadow .15s;
+}
+.f textarea { height:auto; padding:8px 10px; resize:vertical; }
+.f input:focus, .f select:focus, .f textarea:focus { border-color:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.12); }
+.f input::placeholder { color:#9ca3af; }
+.req { color:#ef4444; }
+
+/* grid helpers */
+.fg-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fg-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.fg-4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; }
+
+/* carrier autocomplete */
+.carrier-wrap { position:relative; }
+.carrier-dropdown { display:none; position:absolute; top:calc(100% + 4px); left:0; right:0; background:#fff; border:1px solid #d1d5db; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.14); z-index:500; max-height:260px; overflow-y:auto; }
+.carrier-dropdown::-webkit-scrollbar { width:4px; }
+.carrier-dropdown::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px; }
+.carrier-item { display:flex; align-items:center; gap:10px; padding:10px 12px; cursor:pointer; transition:background .1s; border-bottom:1px solid #f3f4f6; }
+.carrier-item:last-child { border-bottom:none; }
+.carrier-item:hover { background:#f0fdf4; }
+.cdr-av { width:34px; height:34px; border-radius:50%; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.cdr-info { flex:1; min-width:0; }
+.cdr-name { font-size:13px; font-weight:600; color:#111827; }
+.cdr-meta { font-size:11px; color:#6b7280; margin-top:1px; }
+.carrier-selected-badge { display:none; align-items:center; gap:6px; margin-top:6px; padding:6px 10px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:7px; font-size:12px; font-weight:500; color:#15803d; }
+.carrier-selected-badge.visible { display:flex; }
+.carrier-selected-badge button { margin-left:auto; background:none; border:none; cursor:pointer; color:#9ca3af; font-size:14px; line-height:1; padding:0; }
+.carrier-selected-badge button:hover { color:#374151; }
+
+/* endorsements checkboxes */
+.endorsement-grid { display:flex; gap:10px; flex-wrap:wrap; padding:10px 14px; border:1px solid #d1d5db; border-radius:7px; background:#fafafa; }
+.end-check { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:400; color:#374151; cursor:pointer; }
+.end-check input { accent-color:#16a34a; width:14px; height:14px; cursor:pointer; flex-shrink:0; }
+
+/* section divider label */
+.sect-div { display:flex; align-items:center; gap:12px; margin:4px 0 16px; }
+.sect-div span { font-size:11.5px; font-weight:700; color:#6b7280; text-transform:uppercase; letter-spacing:.6px; white-space:nowrap; }
+.sect-div::before, .sect-div::after { content:''; flex:1; height:1px; background:#e5e7eb; }
+
+/* upload zone */
+.upload-zone { border:2px dashed #d1d5db; border-radius:10px; padding:28px 20px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s; position:relative; overflow:hidden; }
+.upload-zone:hover { border-color:#16a34a; background:#f0fdf4; }
+.upload-zone.drag-over { border-color:#16a34a; background:#f0fdf4; }
+.upload-zone input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; z-index:2; }
+.uz-icon { font-size:30px; color:#d1d5db; margin-bottom:10px; transition:color .15s; }
+.upload-zone:hover .uz-icon { color:#16a34a; }
+.uz-text { font-size:13px; font-weight:500; color:#374151; }
+.uz-hint { font-size:11.5px; color:#9ca3af; margin-top:3px; }
+.upload-preview { display:flex; align-items:center; gap:10px; padding:9px 13px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; margin-top:10px; }
+.up-name { font-size:12.5px; font-weight:500; color:#15803d; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.up-size { font-size:11.5px; color:#6b7280; flex-shrink:0; }
+.up-remove { background:none; border:none; color:#9ca3af; cursor:pointer; font-size:16px; flex-shrink:0; line-height:1; }
+.up-remove:hover { color:#dc2626; }
+
+/* form footer */
+.form-footer { display:flex; justify-content:flex-end; align-items:center; gap:10px; padding-top:4px; }
+.btn-cancel-form { padding:9px 20px; border:1.5px solid #e5e7eb; border-radius:8px; background:#fff; color:#374151; font-size:13.5px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .15s; }
+.btn-cancel-form:hover { background:#f3f4f6; }
+.btn-action { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border:none; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; transition:background .15s; white-space:nowrap; font-family:inherit; color:#fff; }
+.btn-action-green { background:#16a34a; }
+.btn-action-green:hover { background:#15803d; }
+.btn-action-blue  { background:#2563eb; }
+.btn-action-blue:hover  { background:#1d4ed8; }
+.btn-action:disabled { opacity:.6; cursor:not-allowed; }
+
+/* topbar buttons */
+#tb-form-btns { display:none; align-items:center; gap:8px; }
+#tb-view-btns { display:none; align-items:center; gap:8px; }
+
+/* toast */
+.toast { position:fixed; bottom:28px; right:28px; background:#111827; color:#fff; padding:12px 20px; border-radius:10px; font-size:13.5px; font-weight:500; box-shadow:0 6px 24px rgba(0,0,0,.22); display:flex; align-items:center; gap:10px; z-index:2000; opacity:0; transform:translateY(12px); transition:opacity .25s, transform .25s; pointer-events:none; }
+.toast.show { opacity:1; transform:translateY(0); }
+.toast i { color:#4ade80; font-size:16px; }
+
+/* modal */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:#fff; border-radius:16px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,.22); }
+.modal-head { padding:20px 24px 16px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:#fff; z-index:1; }
+.modal-head h3 { font-size:16px; font-weight:700; color:#111827; margin:0; }
+.modal-close { background:none; border:none; font-size:22px; color:#6b7280; cursor:pointer; line-height:1; padding:2px 8px; border-radius:6px; }
+.modal-close:hover { background:#f3f4f6; color:#111827; }
+.modal-body { padding:20px 24px; }
+.modal-footer { padding:16px 24px; border-top:1px solid #e5e7eb; display:flex; justify-content:flex-end; gap:10px; background:#fff; position:sticky; bottom:0; }
+.deact-icon { width:52px; height:52px; background:#fee2e2; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Main</div>
+    <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+    <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+    <a class="nav-item active" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+    <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">People</div>
+    <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+    <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Operations</div>
+    <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+    <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+    <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings &amp; Reviews</a>
+    <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Communication</div>
+    <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+    <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+  </div>
+</aside>
+
+<div class="main">
+
+<!-- ═══════════ TOPBAR ═══════════ -->
+<header class="topbar">
+  <div class="topbar-title">
+    <a href="drivers.html" style="color:var(--text-sm);text-decoration:none">Drivers</a>
+    <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text-sm);margin:0 4px"></i>
+    <span id="tb-crumb">Add Driver</span>
+  </div>
+  <div class="topbar-actions">
+    <!-- form mode buttons -->
+    <div id="tb-form-btns">
+      <button class="btn btn-secondary" onclick="cancelForm()">Cancel</button>
+      <button class="btn-action btn-action-green" onclick="handleSaveDriver()">
+        <i class="fa-solid fa-check"></i> <span id="btn-save-label">Add Driver</span>
+      </button>
+    </div>
+    <!-- view mode buttons -->
+    <div id="tb-view-btns">
+      <button class="btn btn-secondary" onclick="goEdit()"><i class="fa-solid fa-pen"></i> Edit</button>
+      <button class="btn btn-secondary" style="color:#dc2626;border-color:#fca5a5;" onclick="openDeactivateModal()"><i class="fa-solid fa-ban"></i> Deactivate</button>
+    </div>
+    <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+    <div class="avatar">AD</div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW MODE
+═══════════════════════════════════════════════════════ -->
+<div id="view-section" style="display:none;" class="page-content">
+
+  <!-- Detail header (reusing global .detail-header style) -->
+  <div class="detail-header">
+    <div class="detail-avatar" id="dv-av-large" style="background:#f59e0b;border-radius:50%;font-size:22px;font-weight:700;">RC</div>
+    <div class="detail-info">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="detail-name" id="dv-name-main">Robert Chen</div>
+        <span class="badge badge-active" id="dv-status-badge">Active</span>
+        <span class="badge badge-primary" id="dv-cdl-badge" style="font-size:10.5px;">CDL-A</span>
+      </div>
+      <div class="detail-sub" id="dv-sub-main">Illinois &nbsp;·&nbsp; Swift Transport Inc.</div>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><i class="fa-solid fa-phone"></i> <span id="dv-meta-phone">(312) 555-0142</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-envelope"></i> <span id="dv-meta-email">r.chen@swifttransport.com</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-id-card"></i> CDL# <span id="dv-meta-cdlnum">IL-2847-CDL</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-calendar-days"></i> DOB: <span id="dv-meta-dob">Mar 14, 1985</span></div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn btn-secondary"><i class="fa-solid fa-comments"></i> Message</button>
+      <button class="btn btn-secondary" onclick="goEdit()"><i class="fa-solid fa-pen"></i> Edit</button>
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="dv-stats">
+    <div class="dv-stat">
+      <div class="dv-stat-val green" id="dv-stat-loads">347</div>
+      <div class="dv-stat-lbl">Completed Loads</div>
+    </div>
+    <div class="dv-stat">
+      <div class="dv-stat-val blue" id="dv-stat-rating">4.8</div>
+      <div class="dv-stat-lbl">Driver Rating</div>
+    </div>
+    <div class="dv-stat">
+      <div class="dv-stat-val" id="dv-stat-miles">42,180</div>
+      <div class="dv-stat-lbl">Total Miles</div>
+    </div>
+    <div class="dv-stat">
+      <div class="dv-stat-val amber" id="dv-stat-ontime">96%</div>
+      <div class="dv-stat-lbl">On-Time Rate</div>
+    </div>
+  </div>
+
+  <!-- HOS card -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-header"><span class="card-title"><i class="fa-solid fa-clock" style="color:#6b7280;margin-right:6px;"></i>Hours of Service (HOS)</span><span class="badge badge-in-transit">Driving</span></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;">
+        <div>
+          <div style="font-size:22px;font-weight:700;color:var(--primary)">8h 12m</div>
+          <div style="font-size:12px;color:var(--text-sm);margin-top:3px;">Drive Time Used</div>
+          <div class="hos-bar-track"><div class="hos-bar-fill" style="width:75%;background:var(--primary);"></div></div>
+          <div style="font-size:11px;color:var(--text-sm);margin-top:3px;">11h limit</div>
+        </div>
+        <div>
+          <div style="font-size:22px;font-weight:700;color:var(--warning)">11h 40m</div>
+          <div style="font-size:12px;color:var(--text-sm);margin-top:3px;">On Duty Used</div>
+          <div class="hos-bar-track"><div class="hos-bar-fill" style="width:83%;background:var(--warning);"></div></div>
+          <div style="font-size:11px;color:var(--text-sm);margin-top:3px;">14h limit</div>
+        </div>
+        <div>
+          <div style="font-size:22px;font-weight:700;color:var(--success)">54h 20m</div>
+          <div style="font-size:12px;color:var(--text-sm);margin-top:3px;">70h Cycle Used</div>
+          <div class="hos-bar-track"><div class="hos-bar-fill" style="width:78%;background:var(--success);"></div></div>
+          <div style="font-size:11px;color:var(--text-sm);margin-top:3px;">70h / 8-day limit</div>
+        </div>
+        <div>
+          <div style="font-size:22px;font-weight:700;color:var(--info)">2h 48m</div>
+          <div style="font-size:12px;color:var(--text-sm);margin-top:3px;">Drive Time Left</div>
+          <div class="hos-bar-track"><div class="hos-bar-fill" style="width:25%;background:var(--info);"></div></div>
+          <div style="font-size:11px;color:var(--text-sm);margin-top:3px;">Reset: May 3, 6:45 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs card -->
+  <div class="card" style="overflow:visible;">
+    <div class="tabs" style="padding:0 20px;">
+      <button class="tab-btn active" onclick="switchTab('overview',this)"><i class="fa-solid fa-circle-info"></i> Overview</button>
+      <button class="tab-btn" onclick="switchTab('trips',this)"><i class="fa-solid fa-truck-fast"></i> Trips</button>
+      <button class="tab-btn" onclick="switchTab('documents',this)"><i class="fa-solid fa-file-lines"></i> Documents</button>
+      <button class="tab-btn" onclick="switchTab('activity',this)"><i class="fa-solid fa-clock-rotate-left"></i> Activity</button>
+    </div>
+
+    <!-- ─── OVERVIEW TAB ─── -->
+    <div class="tab-pane active" id="tab-overview" style="padding:20px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+        <!-- Personal -->
+        <div class="dv-section">
+          <div class="dv-section-head">
+            <div class="dv-section-title"><i class="fa-solid fa-user"></i> Personal Information</div>
+          </div>
+          <div class="dv-grid dv-grid-2">
+            <div class="dv-cell"><label>First Name</label><div class="v" id="dv-firstname">Robert</div></div>
+            <div class="dv-cell"><label>Last Name</label><div class="v" id="dv-lastname">Chen</div></div>
+            <div class="dv-cell"><label>Phone</label><div class="v" id="dv-phone">(312) 555-0142</div></div>
+            <div class="dv-cell"><label>Email</label><div class="v" id="dv-email">r.chen@swifttransport.com</div></div>
+            <div class="dv-cell"><label>Date of Birth</label><div class="v" id="dv-dob">March 14, 1985</div></div>
+            <div class="dv-cell"><label>Home State</label><div class="v" id="dv-homestate">Illinois</div></div>
+            <div class="dv-cell" style="grid-column:1/-1;"><label>Address</label><div class="v" id="dv-address">1240 N Lakeview Ave, Chicago, IL 60614</div></div>
+          </div>
+        </div>
+
+        <!-- CDL -->
+        <div class="dv-section">
+          <div class="dv-section-head">
+            <div class="dv-section-title"><i class="fa-solid fa-id-card"></i> CDL Information</div>
+          </div>
+          <div class="dv-grid dv-grid-2">
+            <div class="dv-cell"><label>CDL Class</label><div class="v" id="dv-cdl-class">Class A</div></div>
+            <div class="dv-cell"><label>CDL Number</label><div class="v mono" id="dv-cdl-number">IL-2847-CDL</div></div>
+            <div class="dv-cell"><label>Issuing State</label><div class="v" id="dv-cdl-state">Illinois</div></div>
+            <div class="dv-cell"><label>Expiry Date</label><div class="v" id="dv-cdl-expiry">Jun 10, 2027</div></div>
+            <div class="dv-cell" style="grid-column:1/-1;"><label>Endorsements</label><div class="v" id="dv-endorsements" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;"></div></div>
+          </div>
+        </div>
+
+        <!-- Carrier -->
+        <div class="dv-section">
+          <div class="dv-section-head">
+            <div class="dv-section-title"><i class="fa-solid fa-building"></i> Carrier Assignment</div>
+            <button class="btn btn-secondary btn-sm" onclick="goEdit()"><i class="fa-solid fa-pen"></i> Change</button>
+          </div>
+          <div class="carrier-view-card">
+            <div class="carrier-view-av" id="dv-carrier-av" style="background:#16a34a;">ST</div>
+            <div class="carrier-view-info">
+              <div class="cn" id="dv-carrier-name">Swift Transport Inc.</div>
+              <div class="cs" id="dv-carrier-sub">Carrier · DOT #1234567 · 48 States</div>
+            </div>
+          </div>
+          <div style="padding:0 20px 16px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;gap:8px;align-items:center;font-size:13px;">
+              <span style="color:#6b7280;min-width:100px;">Assigned since</span>
+              <span style="font-weight:500;color:#111827;" id="dv-carrier-since">Jan 2023</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:13px;">
+              <span style="color:#6b7280;min-width:100px;">Truck assigned</span>
+              <span style="font-weight:500;color:#111827;" id="dv-carrier-truck">Dry Van 53' · Unit 001</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="dv-section" style="margin-top:14px;">
+        <div class="dv-section-head">
+          <div class="dv-section-title"><i class="fa-solid fa-star"></i> Performance</div>
+        </div>
+        <div style="padding:18px 20px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;">
+          <div>
+            <div style="font-size:11px;color:#6b7280;margin-bottom:6px;">Overall Rating</div>
+            <div style="display:flex;align-items:center;gap:7px;">
+              <span class="rating-stars" id="dv-stars">★★★★★</span>
+              <span style="font-size:16px;font-weight:700;color:#111827;" id="dv-rating-num">4.8</span>
+            </div>
+            <div style="font-size:11.5px;color:#9ca3af;margin-top:3px;" id="dv-rating-count">Based on 347 trips</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#6b7280;margin-bottom:6px;">On-Time Delivery</div>
+            <div style="font-size:20px;font-weight:700;color:#16a34a" id="dv-ontime-pct">96%</div>
+            <div style="font-size:11.5px;color:#9ca3af;margin-top:2px;">Last 90 days</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#6b7280;margin-bottom:6px;">Safety Score</div>
+            <div style="font-size:20px;font-weight:700;color:#2563eb">98</div>
+            <div style="font-size:11.5px;color:#9ca3af;margin-top:2px;">No incidents</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#6b7280;margin-bottom:6px;">Avg Customer Score</div>
+            <div style="font-size:20px;font-weight:700;color:#111827">4.9</div>
+            <div style="font-size:11.5px;color:#9ca3af;margin-top:2px;">Per shipper review</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-overview -->
+
+    <!-- ─── TRIPS TAB ─── -->
+    <div class="tab-pane" id="tab-trips">
+      <div class="trip-mini-head">
+        <span>Trip ID</span><span>Route</span><span>Customer</span><span>Status</span><span>Rate</span>
+      </div>
+      <div id="trips-list"></div>
+    </div>
+
+    <!-- ─── DOCUMENTS TAB ─── -->
+    <div class="tab-pane" id="tab-documents" style="padding:20px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;">License &amp; CDL</div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-img"><i class="fa-solid fa-id-card"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">Driver License – Front</div><div class="doc-chip-meta">Uploaded Jan 10, 2024 · JPG · 1.2 MB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-img"><i class="fa-solid fa-id-card"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">Driver License – Back</div><div class="doc-chip-meta">Uploaded Jan 10, 2024 · JPG · 980 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">CDL Certificate</div><div class="doc-chip-meta">Uploaded Mar 3, 2024 · PDF · 420 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;">Compliance</div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-medical"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">Medical Certificate</div><div class="doc-chip-meta">Uploaded Jun 12, 2025 · PDF · 380 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">DOT Physical Report</div><div class="doc-chip-meta">Uploaded Jan 20, 2026 · PDF · 510 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip doc-chip-dashed" style="cursor:pointer;">
+            <div class="doc-chip-icon"><i class="fa-solid fa-plus"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name" style="color:#9ca3af;">Upload document</div><div class="doc-chip-meta">PDF, JPG, PNG up to 10 MB</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ACTIVITY TAB ─── -->
+    <div class="tab-pane" id="tab-activity">
+      <div id="activity-list"></div>
+    </div>
+
+  </div><!-- /card -->
+</div><!-- /view-section -->
+
+<!-- ═══════════════════════════════════════════════════════
+     CREATE / EDIT FORM
+═══════════════════════════════════════════════════════ -->
+<div id="form-section" style="display:none;" class="page-content">
+<div class="form-body">
+
+  <!-- 1 · Personal Info -->
+  <div class="form-card">
+    <div class="form-card-title"><i class="fa-solid fa-user"></i> Personal Information</div>
+    <div class="fg-2" style="margin-bottom:14px;">
+      <div class="f">
+        <label>First Name <span class="req">*</span></label>
+        <input type="text" id="fi-firstname" placeholder="e.g. Robert" />
+      </div>
+      <div class="f">
+        <label>Last Name <span class="req">*</span></label>
+        <input type="text" id="fi-lastname" placeholder="e.g. Chen" />
+      </div>
+    </div>
+    <div class="fg-2" style="margin-bottom:14px;">
+      <div class="f">
+        <label>Phone Number <span class="req">*</span></label>
+        <input type="tel" id="fi-phone" placeholder="(555) 000-0000" />
+      </div>
+      <div class="f">
+        <label>Email Address</label>
+        <input type="email" id="fi-email" placeholder="driver@company.com" />
+      </div>
+    </div>
+    <div class="fg-3" style="margin-bottom:14px;">
+      <div class="f">
+        <label>Date of Birth <span class="req">*</span></label>
+        <input type="date" id="fi-dob" />
+      </div>
+      <div class="f">
+        <label>Home State</label>
+        <select id="fi-home-state"><option value="">Select state…</option>
+          <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+          <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+          <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+          <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+          <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+          <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+          <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+          <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+          <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+          <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+          <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+          <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+          <option>Wisconsin</option><option>Wyoming</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Emergency Contact</label>
+        <input type="text" id="fi-emergency" placeholder="Name &amp; phone" />
+      </div>
+    </div>
+    <div class="f">
+      <label>Street Address</label>
+      <input type="text" id="fi-address" placeholder="Street address, city, state, ZIP" />
+    </div>
+  </div>
+
+  <!-- 2 · CDL Info -->
+  <div class="form-card">
+    <div class="form-card-title"><i class="fa-solid fa-id-card"></i> CDL Information</div>
+    <div class="fg-4" style="margin-bottom:14px;">
+      <div class="f">
+        <label>CDL Class <span class="req">*</span></label>
+        <select id="fi-cdl-class">
+          <option value="">Select…</option>
+          <option value="A">Class A</option>
+          <option value="B">Class B</option>
+          <option value="C">Class C</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>CDL Number <span class="req">*</span></label>
+        <input type="text" id="fi-cdl-number" placeholder="e.g. IL-2847-CDL" />
+      </div>
+      <div class="f">
+        <label>Issuing State <span class="req">*</span></label>
+        <select id="fi-cdl-state"><option value="">Select state…</option>
+          <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+          <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+          <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+          <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+          <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+          <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+          <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+          <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+          <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+          <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+          <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+          <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+          <option>Wisconsin</option><option>Wyoming</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>CDL Expiry Date <span class="req">*</span></label>
+        <input type="date" id="fi-cdl-expiry" />
+      </div>
+    </div>
+    <div class="f">
+      <label>Endorsements</label>
+      <div class="endorsement-grid">
+        <label class="end-check"><input type="checkbox" id="end-h" /> H – Hazmat</label>
+        <label class="end-check"><input type="checkbox" id="end-n" /> N – Tank Vehicle</label>
+        <label class="end-check"><input type="checkbox" id="end-p" /> P – Passenger</label>
+        <label class="end-check"><input type="checkbox" id="end-s" /> S – School Bus</label>
+        <label class="end-check"><input type="checkbox" id="end-t" /> T – Double/Triple</label>
+        <label class="end-check"><input type="checkbox" id="end-x" /> X – Combo H+N</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 · Carrier Assignment -->
+  <div class="form-card">
+    <div class="form-card-title"><i class="fa-solid fa-building"></i> Carrier Assignment</div>
+    <div class="fg-2">
+      <div class="f">
+        <label>Carrier Company <span class="req">*</span></label>
+        <div class="carrier-wrap">
+          <input type="text" id="fi-carrier-input" placeholder="Search carrier…" autocomplete="off"
+            oninput="filterCarriers(this.value)" onfocus="showCarrierDropdown()" />
+          <div class="carrier-dropdown" id="carrier-dropdown"></div>
+        </div>
+        <div class="carrier-selected-badge" id="carrier-selected-badge">
+          <div class="cdr-av" id="cdr-sel-av" style="width:24px;height:24px;font-size:10px;background:#16a34a;">ST</div>
+          <span id="cdr-sel-name">Swift Transport Inc.</span>
+          <button onclick="clearCarrier()">&#x2715;</button>
+        </div>
+        <input type="hidden" id="fi-carrier-id" />
+      </div>
+      <div class="f">
+        <label>Truck / Unit Assignment</label>
+        <input type="text" id="fi-truck" placeholder="e.g. Dry Van 53' · Unit 001" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · Driver License Upload -->
+  <div class="form-card">
+    <div class="form-card-title"><i class="fa-solid fa-camera"></i> Driver License Upload</div>
+    <div class="fg-2" style="margin-bottom:16px;">
+      <!-- Front -->
+      <div>
+        <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:8px;">Front Side</div>
+        <div class="upload-zone" id="uz-front" ondragover="onDragOver(event,'front')" ondragleave="onDragLeave(event,'front')" ondrop="onDrop(event,'front')">
+          <input type="file" id="uf-front" accept="image/*,.pdf" onchange="onFileChange(event,'front')" />
+          <div class="uz-icon"><i class="fa-solid fa-id-card"></i></div>
+          <div class="uz-text">Drop license front here</div>
+          <div class="uz-hint">or click to browse · JPG, PNG, PDF · max 10 MB</div>
+        </div>
+        <div class="upload-preview" id="up-front" style="display:none;">
+          <i class="fa-solid fa-file-image" style="color:#16a34a;font-size:18px;flex-shrink:0;"></i>
+          <span class="up-name" id="upn-front"></span>
+          <span class="up-size" id="ups-front"></span>
+          <button class="up-remove" onclick="removeFile('front')">&#x2715;</button>
+        </div>
+      </div>
+      <!-- Back -->
+      <div>
+        <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:8px;">Back Side <span style="font-weight:400;color:#9ca3af;">(optional)</span></div>
+        <div class="upload-zone" id="uz-back" ondragover="onDragOver(event,'back')" ondragleave="onDragLeave(event,'back')" ondrop="onDrop(event,'back')">
+          <input type="file" id="uf-back" accept="image/*,.pdf" onchange="onFileChange(event,'back')" />
+          <div class="uz-icon"><i class="fa-solid fa-id-card"></i></div>
+          <div class="uz-text">Drop license back here</div>
+          <div class="uz-hint">or click to browse · JPG, PNG, PDF · max 10 MB</div>
+        </div>
+        <div class="upload-preview" id="up-back" style="display:none;">
+          <i class="fa-solid fa-file-image" style="color:#16a34a;font-size:18px;flex-shrink:0;"></i>
+          <span class="up-name" id="upn-back"></span>
+          <span class="up-size" id="ups-back"></span>
+          <button class="up-remove" onclick="removeFile('back')">&#x2715;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional docs -->
+    <div>
+      <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:8px;">Additional Documents <span style="font-weight:400;color:#9ca3af;">(optional)</span></div>
+      <div class="upload-zone" id="uz-misc" style="display:flex;align-items:center;gap:16px;text-align:left;padding:16px 20px;"
+        ondragover="onDragOver(event,'misc')" ondragleave="onDragLeave(event,'misc')" ondrop="onDrop(event,'misc')">
+        <input type="file" id="uf-misc" accept="image/*,.pdf" onchange="onFileChange(event,'misc')" />
+        <i class="fa-solid fa-paperclip" style="font-size:22px;color:#d1d5db;flex-shrink:0;"></i>
+        <div>
+          <div class="uz-text">Medical certificate, DOT report, or other docs</div>
+          <div class="uz-hint">PDF, JPG, PNG · max 10 MB each</div>
+        </div>
+      </div>
+      <div class="upload-preview" id="up-misc" style="display:none;margin-top:10px;">
+        <i class="fa-solid fa-file" style="color:#16a34a;font-size:18px;flex-shrink:0;"></i>
+        <span class="up-name" id="upn-misc"></span>
+        <span class="up-size" id="ups-misc"></span>
+        <button class="up-remove" onclick="removeFile('misc')">&#x2715;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="form-footer">
+    <button class="btn-cancel-form" onclick="cancelForm()">Cancel</button>
+    <button class="btn-action btn-action-green" onclick="handleSaveDriver()">
+      <i class="fa-solid fa-check"></i> <span id="footer-save-label">Add Driver</span>
+    </button>
+  </div>
+
+</div><!-- /form-body -->
+</div><!-- /form-section -->
+
+<!-- ═══════════ DEACTIVATE MODAL ═══════════ -->
+<div class="modal-overlay" id="deactivate-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Deactivate Driver</h3>
+      <button class="modal-close" onclick="closeDeactivateModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div class="deact-icon"><i class="fa-solid fa-ban" style="color:#dc2626;"></i></div>
+      <div style="font-size:15px;font-weight:600;color:#111827;margin-bottom:8px;" id="deact-title">Deactivate Robert Chen?</div>
+      <div style="font-size:13.5px;color:#6b7280;line-height:1.6;">This driver will be marked <strong>Inactive</strong> and removed from available dispatch. Active trips will need to be reassigned. This action can be undone.</div>
+      <div class="f" style="margin-top:18px;text-align:left;">
+        <label>Reason</label>
+        <select id="deact-reason">
+          <option value="">Select reason…</option>
+          <option>CDL Expired</option>
+          <option>Medical Certificate Expired</option>
+          <option>Failed DOT Inspection</option>
+          <option>Voluntary Leave</option>
+          <option>Terminated</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="f" style="margin-top:10px;text-align:left;">
+        <label>Notes (optional)</label>
+        <textarea id="deact-notes" placeholder="Add additional context…" style="height:70px;"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeDeactivateModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDeactivate()"><i class="fa-solid fa-ban"></i> Deactivate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Saved!</span></div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+var CARRIERS_LIST = [
+  { id:1, name:'Swift Transport Inc.',   abbr:'ST',  color:'#16a34a', meta:'Carrier · DOT #1234567 · 48 States' },
+  { id:2, name:'Werner Enterprises',    abbr:'WE',  color:'#2563eb', meta:'Carrier · DOT #7654321 · 48 States' },
+  { id:3, name:'J.B. Hunt Transport',   abbr:'JBH', color:'#7c3aed', meta:'Carrier · DOT #3847291 · 48 States' },
+  { id:4, name:'Schneider National',    abbr:'SN',  color:'#d97706', meta:'Carrier · DOT #2938471 · 48 States' },
+  { id:5, name:'Old Dominion Freight',  abbr:'OD',  color:'#0891b2', meta:'Carrier · DOT #1847392 · 48 States' },
+  { id:6, name:'XPO Logistics',         abbr:'XPO', color:'#dc2626', meta:'Carrier · DOT #3847102 · 48 States' },
+  { id:7, name:'Estes Express Lines',   abbr:'EE',  color:'#0f766e', meta:'Carrier · DOT #9182736 · Eastern US' },
+  { id:8, name:'Knight Transportation', abbr:'KT',  color:'#9333ea', meta:'Carrier · DOT #6473819 · 48 States' },
+];
+
+var DRIVERS_DB = {
+  7: {
+    id:7, firstName:'Robert', lastName:'Chen', initials:'RC', color:'#f59e0b',
+    phone:'(312) 555-0142', email:'r.chen@swifttransport.com',
+    dob:'1985-03-14', dobDisplay:'March 14, 1985',
+    address:'1240 N Lakeview Ave, Chicago, IL 60614', homeState:'Illinois',
+    cdlClass:'A', cdlNumber:'IL-2847-CDL', cdlState:'Illinois',
+    cdlExpiry:'2027-06-10', cdlExpiryDisplay:'Jun 10, 2027',
+    endorsements:['H','T'],
+    medCertNum:'MC-IL-2026-8847', medIssue:'2025-06-12', medExpiry:'2027-06-10', medExpiryDisplay:'Jun 10, 2027',
+    dotNumber:'DOT-3841002', dotDate:'2026-01-15', dotDateDisplay:'Jan 15, 2026', dotResult:'passed',
+    carrierId:1, carrierName:'Swift Transport Inc.', carrierAbbr:'ST', carrierColor:'#16a34a',
+    carrierSub:'Carrier · DOT #1234567 · 48 States', carrierSince:'Jan 2023',
+    truck:"Dry Van 53' · Unit 001",
+    rating:4.8, loads:347, miles:42180, ontime:96, status:'active',
+    trips:[
+      { id:'TRP-2841', origin:'Chicago, IL',   destination:'Dallas, TX',   customer:'Amazon Logistics', status:'in-transit', rate:2450 },
+      { id:'TRP-2838', origin:'St. Louis, MO', destination:'Nashville, TN',customer:'Target Corp',       status:'delivered',  rate:1640 },
+      { id:'TRP-2832', origin:'Indianapolis',  destination:'Columbus, OH', customer:'FedEx Supply',      status:'delivered',  rate:980  },
+    ],
+    activity:[
+      { text:'Trip TRP-2841 accepted — Chicago, IL → Dallas, TX', time:'2 hours ago', color:'green' },
+      { text:'Tracking status updated to In-Transit', time:'3 hours ago', color:'blue' },
+      { text:'DOT inspection passed — Jan 15, 2026', time:'4 months ago', color:'blue' },
+      { text:'Trip TRP-2838 delivered — Nashville, TN', time:'2 weeks ago', color:'green' },
+      { text:'Medical certificate renewed — expires Jun 2027', time:'5 months ago', color:'amber' },
+      { text:'Driver profile created', time:'Jan 2023', color:'gray' },
+    ]
+  },
+  10: {
+    id:10, firstName:'Maria', lastName:'Garcia', initials:'MG', color:'#10b981',
+    phone:'(901) 555-0194', email:'m.garcia@werner.com',
+    dob:'1990-07-22', dobDisplay:'July 22, 1990',
+    address:'4821 Poplar Ave, Memphis, TN 38117', homeState:'Tennessee',
+    cdlClass:'A', cdlNumber:'TN-5512-CDL', cdlState:'Tennessee',
+    cdlExpiry:'2027-11-30', cdlExpiryDisplay:'Nov 30, 2027',
+    endorsements:['H'],
+    medCertNum:'MC-TN-2025-4421', medIssue:'2025-11-15', medExpiry:'2027-11-30', medExpiryDisplay:'Nov 30, 2027',
+    dotNumber:'DOT-7821003', dotDate:'2026-03-01', dotDateDisplay:'Mar 1, 2026', dotResult:'passed',
+    carrierId:2, carrierName:'Werner Enterprises', carrierAbbr:'WE', carrierColor:'#2563eb',
+    carrierSub:'Carrier · DOT #7654321 · 48 States', carrierSince:'May 2021',
+    truck:"Reefer 48' · Unit 021",
+    rating:4.7, loads:402, miles:58320, ontime:97, status:'active',
+    trips:[
+      { id:'TRP-2840', origin:'Memphis, TN',  destination:'Atlanta, GA',   customer:'Walmart Supply', status:'delivered', rate:1820 },
+      { id:'TRP-2835', origin:'Atlanta, GA',  destination:'Charlotte, NC', customer:'Home Depot',     status:'delivered', rate:1240 },
+      { id:'TRP-2829', origin:'Memphis, TN',  destination:'New Orleans',   customer:'Kroger Logistics',status:'delivered',rate:1100 },
+    ],
+    activity:[
+      { text:'Trip TRP-2840 delivered — Atlanta, GA', time:'1 day ago', color:'green' },
+      { text:'DOT inspection passed — Mar 1, 2026', time:'2 months ago', color:'blue' },
+      { text:'Trip TRP-2835 completed — Charlotte, NC', time:'3 weeks ago', color:'green' },
+      { text:'Medical certificate renewed — expires Nov 2027', time:'6 months ago', color:'amber' },
+      { text:'Driver profile created', time:'May 2021', color:'gray' },
+    ]
+  },
+  11: {
+    id:11, firstName:'James', lastName:'Miller', initials:'JM', color:'#7c3aed',
+    phone:'(214) 555-0088', email:'j.miller@jbhunt.com',
+    dob:'1979-11-05', dobDisplay:'November 5, 1979',
+    address:'3301 Oak Lawn Ave, Dallas, TX 75219', homeState:'Texas',
+    cdlClass:'A', cdlNumber:'TX-1128-CDL', cdlState:'Texas',
+    cdlExpiry:'2026-05-15', cdlExpiryDisplay:'May 15, 2026',
+    endorsements:['H','N'],
+    medCertNum:'MC-TX-2025-0912', medIssue:'2025-05-10', medExpiry:'2026-05-15', medExpiryDisplay:'May 15, 2026',
+    dotNumber:'DOT-5510224', dotDate:'2025-11-20', dotDateDisplay:'Nov 20, 2025', dotResult:'passed',
+    carrierId:3, carrierName:'J.B. Hunt Transport', carrierAbbr:'JBH', carrierColor:'#7c3aed',
+    carrierSub:'Carrier · DOT #3847291 · 48 States', carrierSince:'Mar 2020',
+    truck:"Flatbed 48' · Unit 045",
+    rating:4.6, loads:511, miles:72100, ontime:94, status:'active',
+    trips:[
+      { id:'TRP-2839', origin:'Dallas, TX', destination:'Houston, TX', customer:'ExxonMobil', status:'in-transit', rate:980 },
+    ],
+    activity:[
+      { text:'Trip TRP-2839 accepted — Dallas, TX → Houston, TX', time:'5 hours ago', color:'green' },
+      { text:'DOT inspection passed — Nov 20, 2025', time:'5 months ago', color:'blue' },
+      { text:'Driver profile created', time:'Mar 2020', color:'gray' },
+    ]
+  }
+};
+
+var STATUS_CLS = { 'in-transit':'badge-in-transit','delivered':'badge-delivered','cancelled':'badge-cancelled','scheduled':'badge-primary','pending':'badge-pending' };
+var STATUS_LBL = { 'in-transit':'In Transit','delivered':'Delivered','cancelled':'Cancelled','scheduled':'Scheduled','pending':'Pending' };
+var END_LABELS  = { H:'Hazmat', N:'Tank Vehicle', P:'Passenger', S:'School Bus', T:'Double/Triple', X:'Combo H+N' };
+
+/* ═══════════════════════════════════════════
+   MODE ROUTING
+═══════════════════════════════════════════ */
+var MODES = { VIEW:'view', CREATE:'create', EDIT:'edit' };
+var currentMode = MODES.CREATE;
+var currentDriverId = null;
+var selectedCarrierId = null;
+
+function initMode() {
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id');
+  var mode = params.get('mode');
+
+  if (id) {
+    currentDriverId = parseInt(id, 10);
+    currentMode = (mode === 'edit') ? MODES.EDIT : MODES.VIEW;
+  } else {
+    currentMode = MODES.CREATE;
+  }
+
+  if (currentMode === MODES.VIEW) {
+    showView();
+    loadDriverView(currentDriverId);
+  } else if (currentMode === MODES.EDIT) {
+    showForm(true);
+    loadDriverForm(currentDriverId);
+  } else {
+    showForm(false);
+  }
+}
+
+function showView() {
+  document.getElementById('view-section').style.display = '';
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('tb-form-btns').style.display = 'none';
+  document.getElementById('tb-view-btns').style.display = 'flex';
+}
+
+function showForm(isEdit) {
+  document.getElementById('view-section').style.display = 'none';
+  document.getElementById('form-section').style.display = '';
+  document.getElementById('tb-form-btns').style.display = 'flex';
+  document.getElementById('tb-view-btns').style.display = 'none';
+
+  var lbl = isEdit ? 'Update Driver' : 'Add Driver';
+  document.getElementById('btn-save-label').textContent = lbl;
+  document.getElementById('footer-save-label').textContent = lbl;
+  document.getElementById('tb-crumb').textContent = isEdit ? 'Edit Driver' : 'Add Driver';
+
+  buildCarrierDropdown('');
+}
+
+/* ═══════════════════════════════════════════
+   VIEW RENDER
+═══════════════════════════════════════════ */
+function loadDriverView(id) {
+  var d = DRIVERS_DB[id] || DRIVERS_DB[7];
+
+  document.getElementById('tb-crumb').textContent = d.firstName + ' ' + d.lastName;
+
+  var avEl = document.getElementById('dv-av-large');
+  avEl.textContent = d.initials;
+  avEl.style.background = d.color;
+
+  document.getElementById('dv-name-main').textContent = d.firstName + ' ' + d.lastName;
+  document.getElementById('dv-cdl-badge').textContent = 'CDL-' + d.cdlClass;
+
+  var sb = document.getElementById('dv-status-badge');
+  sb.className = 'badge ' + (d.status === 'active' ? 'badge-active' : 'badge-danger');
+  sb.textContent = d.status === 'active' ? 'Active' : 'Inactive';
+
+  document.getElementById('dv-sub-main').textContent = d.homeState + ' · ' + d.carrierName;
+  document.getElementById('dv-meta-phone').textContent = d.phone;
+  document.getElementById('dv-meta-email').textContent = d.email;
+  document.getElementById('dv-meta-cdlnum').textContent = d.cdlNumber;
+  document.getElementById('dv-meta-dob').textContent = d.dobDisplay.substring(0, 3) + ' ' + d.dobDisplay.split(' ').slice(-1)[0];
+
+  // stats
+  document.getElementById('dv-stat-loads').textContent = d.loads;
+  document.getElementById('dv-stat-rating').textContent = d.rating;
+  document.getElementById('dv-stat-miles').textContent = d.miles.toLocaleString();
+  document.getElementById('dv-stat-ontime').textContent = d.ontime + '%';
+
+  // personal
+  document.getElementById('dv-firstname').textContent = d.firstName;
+  document.getElementById('dv-lastname').textContent = d.lastName;
+  document.getElementById('dv-phone').textContent = d.phone;
+  document.getElementById('dv-email').textContent = d.email;
+  document.getElementById('dv-dob').textContent = d.dobDisplay;
+  document.getElementById('dv-homestate').textContent = d.homeState;
+  document.getElementById('dv-address').textContent = d.address;
+
+  // cdl
+  document.getElementById('dv-cdl-class').textContent = 'Class ' + d.cdlClass;
+  document.getElementById('dv-cdl-number').textContent = d.cdlNumber;
+  document.getElementById('dv-cdl-state').textContent = d.cdlState;
+  document.getElementById('dv-cdl-expiry').textContent = d.cdlExpiryDisplay;
+
+  var endEl = document.getElementById('dv-endorsements');
+  endEl.innerHTML = (d.endorsements && d.endorsements.length)
+    ? d.endorsements.map(function(e){ return '<span class="badge badge-primary" style="font-size:11px;">' + e + ' – ' + (END_LABELS[e]||e) + '</span>'; }).join('')
+    : '<span style="font-size:13px;color:#9ca3af;">None</span>';
+
+  // carrier
+  var cav = document.getElementById('dv-carrier-av');
+  cav.textContent = d.carrierAbbr;
+  cav.style.background = d.carrierColor;
+  document.getElementById('dv-carrier-name').textContent = d.carrierName;
+  document.getElementById('dv-carrier-sub').textContent = d.carrierSub;
+  document.getElementById('dv-carrier-since').textContent = d.carrierSince;
+  document.getElementById('dv-carrier-truck').textContent = d.truck;
+
+  // performance
+  var stars = Math.min(5, Math.round(d.rating));
+  document.getElementById('dv-stars').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+  document.getElementById('dv-rating-num').textContent = d.rating;
+  document.getElementById('dv-rating-count').textContent = 'Based on ' + d.loads + ' trips';
+  document.getElementById('dv-ontime-pct').textContent = d.ontime + '%';
+
+  // deactivate label
+  document.getElementById('deact-title').textContent = 'Deactivate ' + d.firstName + ' ' + d.lastName + '?';
+
+  // trips
+  var tl = document.getElementById('trips-list');
+  tl.innerHTML = '';
+  if (d.trips && d.trips.length) {
+    d.trips.forEach(function(t) {
+      var st = localStorage.getItem('nova_trip_status_' + t.id) || t.status;
+      tl.innerHTML += '<div class="trip-mini-row">' +
+        '<a href="trip-detail.html?id=' + t.id + '" class="trip-id-link">' + t.id + '</a>' +
+        '<span>' + t.origin + ' → ' + t.destination + '</span>' +
+        '<span>' + t.customer + '</span>' +
+        '<span class="badge ' + (STATUS_CLS[st]||'badge-secondary') + '">' + (STATUS_LBL[st]||st) + '</span>' +
+        '<span style="font-weight:600;color:#111827;">$' + t.rate.toLocaleString() + '</span>' +
+        '</div>';
+    });
+  } else {
+    tl.innerHTML = '<div style="padding:24px 20px;text-align:center;color:#9ca3af;font-size:13px;">No trips assigned</div>';
+  }
+
+  // activity
+  var al = document.getElementById('activity-list');
+  al.innerHTML = '';
+  if (d.activity && d.activity.length) {
+    d.activity.forEach(function(a, i) {
+      var isLast = i === d.activity.length - 1;
+      al.innerHTML += '<div class="act-row">' +
+        '<div class="act-dot-wrap">' +
+          '<div class="act-dot ' + a.color + '"></div>' +
+          (!isLast ? '<div class="act-line"></div>' : '') +
+        '</div>' +
+        '<div style="flex:1;">' +
+          '<div class="act-text">' + a.text + '</div>' +
+          '<div class="act-time">' + a.time + '</div>' +
+        '</div></div>';
+    });
+  }
+}
+
+/* ═══════════════════════════════════════════
+   FORM FILL (edit mode)
+═══════════════════════════════════════════ */
+function loadDriverForm(id) {
+  var d = DRIVERS_DB[id];
+  if (!d) return;
+  document.getElementById('tb-crumb').textContent = d.firstName + ' ' + d.lastName;
+
+  document.getElementById('fi-firstname').value   = d.firstName;
+  document.getElementById('fi-lastname').value    = d.lastName;
+  document.getElementById('fi-phone').value       = d.phone;
+  document.getElementById('fi-email').value       = d.email;
+  document.getElementById('fi-dob').value         = d.dob;
+  document.getElementById('fi-address').value     = d.address;
+  document.getElementById('fi-home-state').value  = d.homeState;
+
+  document.getElementById('fi-cdl-class').value   = d.cdlClass;
+  document.getElementById('fi-cdl-number').value  = d.cdlNumber;
+  document.getElementById('fi-cdl-state').value   = d.cdlState;
+  document.getElementById('fi-cdl-expiry').value  = d.cdlExpiry;
+
+  if (d.endorsements) {
+    d.endorsements.forEach(function(e) {
+      var el = document.getElementById('end-' + e.toLowerCase());
+      if (el) el.checked = true;
+    });
+  }
+
+  document.getElementById('fi-truck').value      = d.truck      || '';
+
+  buildCarrierDropdown('');
+  if (d.carrierId) {
+    var c = CARRIERS_LIST.find(function(x){ return x.id === d.carrierId; });
+    if (c) selectCarrier(c);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   CARRIER AUTOCOMPLETE
+═══════════════════════════════════════════ */
+function buildCarrierDropdown(q) {
+  var dd = document.getElementById('carrier-dropdown');
+  var query = (q||'').toLowerCase().trim();
+  var items = query ? CARRIERS_LIST.filter(function(c){ return c.name.toLowerCase().includes(query); }) : CARRIERS_LIST;
+  if (!items.length) {
+    dd.innerHTML = '<div style="padding:12px 16px;color:#9ca3af;font-size:13px;">No carriers found</div>';
+    return;
+  }
+  dd.innerHTML = items.map(function(c) {
+    return '<div class="carrier-item" onclick="selectCarrierById(' + c.id + ')">' +
+      '<div class="cdr-av" style="background:' + c.color + '">' + c.abbr + '</div>' +
+      '<div class="cdr-info"><div class="cdr-name">' + c.name + '</div><div class="cdr-meta">' + c.meta + '</div></div>' +
+      '</div>';
+  }).join('');
+}
+
+function filterCarriers(val) {
+  buildCarrierDropdown(val);
+  document.getElementById('carrier-dropdown').style.display = 'block';
+}
+
+function showCarrierDropdown() {
+  buildCarrierDropdown(document.getElementById('fi-carrier-input').value);
+  document.getElementById('carrier-dropdown').style.display = 'block';
+}
+
+function selectCarrierById(id) {
+  var c = CARRIERS_LIST.find(function(x){ return x.id === id; });
+  if (c) selectCarrier(c);
+}
+
+function selectCarrier(c) {
+  selectedCarrierId = c.id;
+  document.getElementById('fi-carrier-id').value = c.id;
+  document.getElementById('fi-carrier-input').value = '';
+  document.getElementById('carrier-dropdown').style.display = 'none';
+
+  var badge = document.getElementById('carrier-selected-badge');
+  badge.classList.add('visible');
+  document.getElementById('cdr-sel-name').textContent = c.name;
+  var av = document.getElementById('cdr-sel-av');
+  av.textContent = c.abbr;
+  av.style.background = c.color;
+}
+
+function clearCarrier() {
+  selectedCarrierId = null;
+  document.getElementById('fi-carrier-id').value = '';
+  document.getElementById('fi-carrier-input').value = '';
+  document.getElementById('carrier-selected-badge').classList.remove('visible');
+}
+
+document.addEventListener('click', function(e) {
+  var wrap = document.querySelector('.carrier-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    var dd = document.getElementById('carrier-dropdown');
+    if (dd) dd.style.display = 'none';
+  }
+});
+
+/* ═══════════════════════════════════════════
+   FILE UPLOAD
+═══════════════════════════════════════════ */
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+
+function onFileChange(e, slot) {
+  var f = e.target.files[0];
+  if (f) showUploadPreview(slot, f.name, fmtSize(f.size));
+}
+
+function showUploadPreview(slot, name, size) {
+  document.getElementById('upn-' + slot).textContent = name;
+  document.getElementById('ups-' + slot).textContent = size;
+  document.getElementById('up-' + slot).style.display = 'flex';
+}
+
+function removeFile(slot) {
+  document.getElementById('uf-' + slot).value = '';
+  document.getElementById('up-' + slot).style.display = 'none';
+}
+
+function onDragOver(e, slot) { e.preventDefault(); document.getElementById('uz-' + slot).classList.add('drag-over'); }
+function onDragLeave(e, slot) { document.getElementById('uz-' + slot).classList.remove('drag-over'); }
+function onDrop(e, slot) {
+  e.preventDefault();
+  document.getElementById('uz-' + slot).classList.remove('drag-over');
+  var f = e.dataTransfer.files[0];
+  if (f) showUploadPreview(slot, f.name, fmtSize(f.size));
+}
+
+/* ═══════════════════════════════════════════
+   SAVE / CANCEL
+═══════════════════════════════════════════ */
+function handleSaveDriver() {
+  var fn  = document.getElementById('fi-firstname').value.trim();
+  var ln  = document.getElementById('fi-lastname').value.trim();
+  var ph  = document.getElementById('fi-phone').value.trim();
+  var cls = document.getElementById('fi-cdl-class').value;
+  var num = document.getElementById('fi-cdl-number').value.trim();
+  var st  = document.getElementById('fi-cdl-state').value;
+  var exp = document.getElementById('fi-cdl-expiry').value;
+  var cid = document.getElementById('fi-carrier-id').value;
+
+  if (!fn)  { alert('First name is required');            return; }
+  if (!ln)  { alert('Last name is required');             return; }
+  if (!ph)  { alert('Phone number is required');          return; }
+  if (!cls) { alert('CDL Class is required');             return; }
+  if (!num) { alert('CDL Number is required');            return; }
+  if (!st)  { alert('CDL issuing state is required');     return; }
+  if (!exp) { alert('CDL expiry date is required');       return; }
+  if (!cid) { alert('Please assign a carrier company');   return; }
+
+  showToast(currentMode === MODES.EDIT ? 'Driver updated successfully!' : 'Driver added successfully!');
+  setTimeout(function() { window.location.href = 'drivers.html'; }, 1400);
+}
+
+function cancelForm() { window.location.href = 'drivers.html'; }
+function goEdit() { window.location.href = 'driver-detail.html?id=' + currentDriverId + '&mode=edit'; }
+
+/* ═══════════════════════════════════════════
+   DEACTIVATE MODAL
+═══════════════════════════════════════════ */
+function openDeactivateModal()  { document.getElementById('deactivate-modal').classList.add('open'); }
+function closeDeactivateModal() { document.getElementById('deactivate-modal').classList.remove('open'); }
+function confirmDeactivate() {
+  closeDeactivateModal();
+  var sb = document.getElementById('dv-status-badge');
+  sb.className = 'badge badge-danger';
+  sb.textContent = 'Inactive';
+  showToast('Driver deactivated');
+}
+
+/* ═══════════════════════════════════════════
+   TABS
+═══════════════════════════════════════════ */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+function showToast(msg) {
+  document.getElementById('toast-msg').textContent = msg;
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+/* ═══════════════════════════════════════════
+   BOOT
+═══════════════════════════════════════════ */
+initMode();
+</script>
+</body>
+</html>

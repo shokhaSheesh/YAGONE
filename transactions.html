@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Financial Transactions</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item active" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Financial Transactions</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search transactions…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Financial Transactions</h1><p>All platform financial activity</p></div>
+        <div class="page-header-right">
+          <select style="border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;outline:none"><option>Last 30 days</option><option>Last 7 days</option><option>This month</option><option>This year</option></select>
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-dollar-sign"></i></div><div class="stat-info"><div class="stat-value">$2.4M</div><div class="stat-label">Total Volume</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 5.8% vs last month</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">$2.1M</div><div class="stat-label">Settled</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="stat-value">$284K</div><div class="stat-label">Pending</div></div></div>
+        <div class="stat-card"><div class="stat-icon cyan"><i class="fa-solid fa-building-columns"></i></div><div class="stat-info"><div class="stat-value">$72K</div><div class="stat-label">Platform Fees</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-rotate-left"></i></div><div class="stat-info"><div class="stat-value">$14K</div><div class="stat-label">Refunds / Disputes</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="padding-bottom:0;border-bottom:none">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this)">All Transactions</button>
+            <button class="tab-btn" onclick="switchTab(this)">Load Payments</button>
+            <button class="tab-btn" onclick="switchTab(this)">Carrier Payouts</button>
+            <button class="tab-btn" onclick="switchTab(this)">Platform Fees</button>
+            <button class="tab-btn" onclick="switchTab(this)">Refunds</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" placeholder="Search ID, trip, party…" style="flex:1;max-width:260px" />
+          <select><option>All Status</option><option>Pending</option><option>Processing</option><option>Completed</option><option>Failed</option><option>Refunded</option></select>
+          <select><option>All Methods</option><option>ACH</option><option>Wire</option><option>Credit Card</option><option>QuickPay</option></select>
+          <input type="date" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;outline:none;background:var(--main-bg)" />
+          <span style="color:var(--text-sm);font-size:12px">to</span>
+          <input type="date" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;outline:none;background:var(--main-bg)" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Transaction ID</th>
+                <th>Trip</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Amount</th>
+                <th>Fee</th>
+                <th>Net</th>
+                <th>Method</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9023</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2841</a></td>
+                <td><span class="badge badge-primary">Load Payment</span></td>
+                <td>Amazon Logistics</td><td>Swift Transport</td>
+                <td class="fw-600">$2,450.00</td>
+                <td style="color:var(--danger)">-$73.50</td>
+                <td class="fw-600">$2,376.50</td>
+                <td>ACH</td><td>May 2, 2026</td>
+                <td><span class="badge badge-pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9020</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2840</a></td>
+                <td><span class="badge badge-primary">Load Payment</span></td>
+                <td>Walmart Supply</td><td>Werner Enterprises</td>
+                <td class="fw-600">$1,820.00</td>
+                <td style="color:var(--danger)">-$54.60</td>
+                <td class="fw-600">$1,765.40</td>
+                <td>ACH</td><td>May 2, 2026</td>
+                <td><span class="badge badge-active">Completed</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9018</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2839</a></td>
+                <td><span class="badge badge-primary">Load Payment</span></td>
+                <td>Home Depot</td><td>JB Hunt</td>
+                <td class="fw-600">$1,340.00</td>
+                <td style="color:var(--danger)">-$40.20</td>
+                <td class="fw-600">$1,299.80</td>
+                <td>Wire</td><td>May 2, 2026</td>
+                <td><span class="badge badge-active">Completed</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9015</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2836</a></td>
+                <td><span class="badge badge-success">Carrier Payout</span></td>
+                <td>Platform</td><td>Swift Transport</td>
+                <td class="fw-600">$1,067.00</td>
+                <td>—</td>
+                <td class="fw-600">$1,067.00</td>
+                <td>ACH</td><td>May 1, 2026</td>
+                <td><span class="badge badge-active">Completed</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9010</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2834</a></td>
+                <td><span class="badge badge-primary">Load Payment</span></td>
+                <td>Lowe's Companies</td><td>JB Hunt</td>
+                <td class="fw-600">$1,750.00</td>
+                <td style="color:var(--danger)">-$52.50</td>
+                <td class="fw-600">$1,697.50</td>
+                <td>QuickPay</td><td>Apr 30, 2026</td>
+                <td><span class="badge badge-active">Completed</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9008</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2837</a></td>
+                <td><span class="badge badge-warning">Cancellation Fee</span></td>
+                <td>Costco Wholesale</td><td>Platform</td>
+                <td class="fw-600">$680.00</td>
+                <td>—</td>
+                <td class="fw-600">$680.00</td>
+                <td>Credit Card</td><td>Apr 30, 2026</td>
+                <td><span class="badge badge-active">Completed</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td style="font-weight:600;color:var(--primary)">#TXN-9005</td>
+                <td><a href="trip-detail.html" style="color:var(--primary)">#TRP-2838</a></td>
+                <td><span class="badge badge-danger">Refund</span></td>
+                <td>Platform</td><td>Target Corp</td>
+                <td class="fw-600" style="color:var(--danger)">-$3,200.00</td>
+                <td>—</td>
+                <td class="fw-600" style="color:var(--danger)">-$3,200.00</td>
+                <td>ACH</td><td>Apr 30, 2026</td>
+                <td><span class="badge badge-warning">Processing</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:24px">
+            <span class="page-info">Showing 1–7 of 12,841 transactions</span>
+            <span style="font-size:13px;color:var(--text-sm)">Total shown: <strong style="color:var(--text)">$7,907.50</strong></span>
+          </div>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">1,835</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

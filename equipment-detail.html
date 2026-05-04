@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Equipment Detail</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+/* ── Form layout ── */
+.form-body { max-width:880px; margin:0 auto; display:flex; flex-direction:column; gap:16px; padding-bottom:32px; }
+.form-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:24px; }
+.form-card-title { font-size:14px; font-weight:700; color:#111827; margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+.form-card-title i { color:var(--primary); }
+.fg-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.fg-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.f { display:flex; flex-direction:column; gap:5px; }
+.f label { font-size:12px; font-weight:600; color:#374151; }
+.f input, .f select, .f textarea {
+  padding:9px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:13.5px;
+  color:#111827; outline:none; background:#fff; transition:border .15s; font-family:inherit;
+}
+.f input:focus, .f select:focus, .f textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(37,99,235,.08); }
+.req { color:#dc2626; }
+.form-footer { display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:18px 0; border-top:1px solid var(--border); margin-top:4px; }
+
+/* ── View mode stats ── */
+.dv-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+.dv-stat { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px 20px; text-align:center; }
+.dv-stat-val { font-size:24px; font-weight:700; color:#111827; }
+.dv-stat-val.green { color:#16a34a; }
+.dv-stat-val.blue  { color:#2563eb; }
+.dv-stat-val.amber { color:#d97706; }
+.dv-stat-val.red   { color:#dc2626; }
+.dv-stat-lbl { font-size:12px; color:#6b7280; margin-top:4px; }
+
+/* ── View sections ── */
+.dv-section { border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.dv-section-head { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; background:var(--main-bg); border-bottom:1px solid var(--border); }
+.dv-section-title { font-size:13px; font-weight:700; color:#374151; display:flex; align-items:center; gap:7px; }
+.dv-section-title i { color:var(--primary); }
+.dv-grid { display:grid; padding:16px 18px; gap:14px; }
+.dv-grid-2 { grid-template-columns:1fr 1fr; }
+.dv-grid-3 { grid-template-columns:1fr 1fr 1fr; }
+.dv-cell label { font-size:11px; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:.4px; display:block; margin-bottom:4px; }
+.dv-cell .v { font-size:13.5px; color:#111827; font-weight:500; }
+.dv-cell .v.mono { font-family:monospace; font-size:13px; }
+
+/* ── Compliance rows ── */
+.comp-badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+.comp-valid   { background:#dcfce7; color:#15803d; }
+.comp-expired { background:#fee2e2; color:#b91c1c; }
+.comp-warning { background:#fef9c3; color:#a16207; }
+.comp-row { display:flex; justify-content:space-between; align-items:center; padding:11px 16px; background:var(--main-bg); border-radius:8px; margin-bottom:8px; }
+.comp-row-label { font-size:13px; font-weight:500; color:#111827; }
+.comp-row-right { display:flex; align-items:center; gap:8px; }
+.comp-row-date { font-size:12px; color:var(--text-sm); }
+
+/* ── Doc chips ── */
+.doc-chip { display:flex; align-items:center; gap:12px; padding:11px 14px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px; background:#fff; cursor:pointer; }
+.doc-chip-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.doc-chip-pdf { background:#fee2e2; color:#dc2626; }
+.doc-chip-img { background:#dbeafe; color:#2563eb; }
+.doc-chip-info { flex:1; }
+.doc-chip-name { font-size:13px; font-weight:600; color:#111827; }
+.doc-chip-meta { font-size:11.5px; color:#9ca3af; margin-top:2px; }
+.doc-chip-dashed { border-style:dashed; background:var(--main-bg); }
+
+/* ── Trips mini list ── */
+.trip-mini-head { display:grid; grid-template-columns:90px 1fr 140px 110px 90px; gap:8px; padding:10px 20px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#9ca3af; border-bottom:1px solid var(--border); }
+.trip-mini-row  { display:grid; grid-template-columns:90px 1fr 140px 110px 90px; gap:8px; padding:12px 20px; font-size:13px; border-bottom:1px solid var(--border); align-items:center; }
+.trip-mini-row:last-child { border-bottom:none; }
+
+/* ── Action buttons ── */
+.btn-action { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border:none; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; transition:background .15s; white-space:nowrap; font-family:inherit; color:#fff; }
+.btn-action-green { background:#16a34a; }
+.btn-action-green:hover { background:#15803d; }
+.btn-action-orange { background:#ea580c; }
+.btn-action-orange:hover { background:#c2410c; }
+
+/* ── Toast ── */
+.toast { position:fixed; bottom:28px; right:28px; background:#111827; color:#fff; padding:13px 22px; border-radius:10px; font-size:13.5px; font-weight:500; z-index:9999; display:flex; align-items:center; gap:10px; box-shadow:0 8px 30px rgba(0,0,0,.18); opacity:0; transform:translateY(12px); transition:opacity .25s, transform .25s; pointer-events:none; }
+.toast.show { opacity:1; transform:none; }
+.toast i { color:#4ade80; }
+
+/* ── Modal ── */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:8000; display:none; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:#fff; border-radius:14px; padding:28px; width:440px; max-width:96vw; box-shadow:0 20px 60px rgba(0,0,0,.2); }
+.modal-title { font-size:16px; font-weight:700; color:#111827; margin-bottom:8px; }
+.modal-body { font-size:13.5px; color:#6b7280; line-height:1.6; margin-bottom:22px; }
+.modal-footer { display:flex; gap:10px; justify-content:flex-end; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Main</div>
+    <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+    <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+    <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+    <a class="nav-item active" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">People</div>
+    <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+    <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Operations</div>
+    <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+    <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+    <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings &amp; Reviews</a>
+    <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Communication</div>
+    <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+    <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+  </div>
+</aside>
+
+<div class="main">
+
+<!-- ═══════════ TOPBAR ═══════════ -->
+<header class="topbar">
+  <div class="topbar-title">
+    <a href="equipment.html" style="color:var(--text-sm);text-decoration:none">Equipment</a>
+    <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text-sm);margin:0 4px"></i>
+    <span id="tb-crumb">Add Equipment</span>
+  </div>
+  <div class="topbar-actions">
+    <div id="tb-form-btns">
+      <button class="btn btn-secondary" onclick="cancelForm()">Cancel</button>
+      <button class="btn-action btn-action-green" onclick="handleSave()">
+        <i class="fa-solid fa-check"></i> <span id="btn-save-label">Add Equipment</span>
+      </button>
+    </div>
+    <div id="tb-view-btns">
+      <button class="btn btn-secondary" onclick="goEdit()"><i class="fa-solid fa-pen"></i> Edit</button>
+      <button class="btn btn-secondary" style="color:#dc2626;border-color:#fca5a5;" onclick="openMaintenanceModal()"><i class="fa-solid fa-wrench"></i> Maintenance</button>
+    </div>
+    <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+    <div class="avatar">AD</div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW MODE
+═══════════════════════════════════════════════════════ -->
+<div id="view-section" style="display:none;" class="page-content">
+
+  <!-- Detail header -->
+  <div class="detail-header">
+    <div class="detail-avatar" id="dv-av" style="background:#7c3aed;border-radius:50%;font-size:26px;"><i class="fa-solid fa-truck"></i></div>
+    <div class="detail-info">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="detail-name" id="dv-name">TRK-0421 — 2022 Freightliner Cascadia</div>
+        <span class="badge badge-in-transit" id="dv-status-badge">In Service</span>
+        <span class="badge badge-primary" id="dv-type-badge">Sleeper Cab</span>
+      </div>
+      <div class="detail-sub" id="dv-sub">Swift Transport Inc. &nbsp;·&nbsp; Phoenix, AZ</div>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><i class="fa-solid fa-hashtag"></i> Plate: <span id="dv-meta-plate">AZ T82941</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-weight-hanging"></i> Payload: <span id="dv-meta-payload">44 t</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-id-badge"></i> Driver: <span id="dv-meta-driver">Robert Chen</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-barcode"></i> VIN: <span id="dv-meta-vin">1FUJGEDV5CLBP8421</span></div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn btn-secondary" onclick="goEdit()"><i class="fa-solid fa-pen"></i> Edit</button>
+      <button class="btn btn-secondary" style="color:#dc2626;border-color:#fca5a5;" onclick="openMaintenanceModal()"><i class="fa-solid fa-wrench"></i> Maintenance</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="dv-stats">
+    <div class="dv-stat">
+      <div class="dv-stat-val green" id="dv-stat-trips">84</div>
+      <div class="dv-stat-lbl">Total Trips</div>
+    </div>
+    <div class="dv-stat">
+      <div class="dv-stat-val blue" id="dv-stat-miles">284,120</div>
+      <div class="dv-stat-lbl">Total Miles</div>
+    </div>
+    <div class="dv-stat">
+      <div class="dv-stat-val" id="dv-stat-inspection">Apr 10, 2027</div>
+      <div class="dv-stat-lbl">Next Inspection</div>
+    </div>
+    <div class="dv-stat">
+      <div class="dv-stat-val amber" id="dv-stat-ontime">97%</div>
+      <div class="dv-stat-lbl">On-Time Rate</div>
+    </div>
+  </div>
+
+  <!-- Tabs card -->
+  <div class="card" style="overflow:visible;">
+    <div class="tabs" style="padding:0 20px;">
+      <button class="tab-btn active" onclick="switchTab('eq-details',this)"><i class="fa-solid fa-circle-info"></i> Details</button>
+      <button class="tab-btn" onclick="switchTab('eq-documents',this)"><i class="fa-solid fa-file-lines"></i> Documents</button>
+      <button class="tab-btn" onclick="switchTab('eq-maintenance',this)"><i class="fa-solid fa-wrench"></i> Maintenance</button>
+      <button class="tab-btn" onclick="switchTab('eq-trips',this)"><i class="fa-solid fa-truck-fast"></i> Trips</button>
+    </div>
+
+    <!-- ─── DETAILS TAB ─── -->
+    <div class="tab-pane active" id="tab-eq-details" style="padding:20px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+        <!-- Specs -->
+        <div class="dv-section">
+          <div class="dv-section-head">
+            <div class="dv-section-title"><i class="fa-solid fa-gears"></i> Specifications</div>
+          </div>
+          <div class="dv-grid dv-grid-2">
+            <div class="dv-cell"><label>Category</label><div class="v" id="dv-category">Tractor</div></div>
+            <div class="dv-cell"><label>Type</label><div class="v" id="dv-type">Sleeper Cab</div></div>
+            <div class="dv-cell"><label>Year</label><div class="v" id="dv-year">2022</div></div>
+            <div class="dv-cell"><label>Make / Model</label><div class="v" id="dv-makemodel">Freightliner Cascadia 126</div></div>
+            <div class="dv-cell"><label>Plate</label><div class="v mono" id="dv-plate">AZ T82941</div></div>
+            <div class="dv-cell"><label>VIN</label><div class="v mono" id="dv-vin" style="font-size:11.5px;">1FUJGEDV5CLBP8421</div></div>
+            <div class="dv-cell"><label>Payload</label><div class="v" id="dv-payload">44 tons</div></div>
+            <div class="dv-cell"><label>Location</label><div class="v" id="dv-location">Springfield, MO</div></div>
+          </div>
+        </div>
+
+        <!-- Assignment & Compliance -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="dv-section">
+            <div class="dv-section-head">
+              <div class="dv-section-title"><i class="fa-solid fa-user-tie"></i> Assignment</div>
+              <button class="btn btn-secondary btn-sm" onclick="goEdit()"><i class="fa-solid fa-pen"></i> Change</button>
+            </div>
+            <div class="dv-grid dv-grid-2">
+              <div class="dv-cell"><label>Carrier</label><div class="v" id="dv-carrier"><a href="company-detail.html" style="color:var(--primary)">Swift Transport Inc.</a></div></div>
+              <div class="dv-cell"><label>Assigned Driver</label><div class="v" id="dv-driver"><a href="driver-detail.html?id=7" style="color:var(--primary)">Robert Chen</a></div></div>
+              <div class="dv-cell"><label>Current Trip</label><div class="v" id="dv-trip"><a href="trip-detail.html?id=2841" style="color:var(--primary)">#TRP-2841</a></div></div>
+              <div class="dv-cell"><label>Home Terminal</label><div class="v" id="dv-terminal">Phoenix, AZ</div></div>
+            </div>
+          </div>
+
+          <div class="dv-section">
+            <div class="dv-section-head">
+              <div class="dv-section-title"><i class="fa-solid fa-shield-halved"></i> Compliance</div>
+            </div>
+            <div style="padding:14px 16px;">
+              <div class="comp-row">
+                <div class="comp-row-label"><i class="fa-solid fa-magnifying-glass-chart" style="color:#6b7280;margin-right:7px;"></i>Tech Inspection</div>
+                <div class="comp-row-right">
+                  <span class="comp-row-date" id="dv-tech-date">Apr 10, 2027</span>
+                  <span class="comp-badge comp-valid" id="dv-tech-badge">Valid</span>
+                </div>
+              </div>
+              <div class="comp-row" style="margin-bottom:0;">
+                <div class="comp-row-label"><i class="fa-solid fa-file-shield" style="color:#6b7280;margin-right:7px;"></i>Insurance</div>
+                <div class="comp-row-right">
+                  <span class="comp-row-date" id="dv-ins-date">Jan 1, 2027</span>
+                  <span class="comp-badge comp-valid" id="dv-ins-badge">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /details -->
+
+    <!-- ─── DOCUMENTS TAB ─── -->
+    <div class="tab-pane" id="tab-eq-documents" style="padding:20px;">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+        <button class="btn btn-primary btn-sm"><i class="fa-solid fa-upload"></i> Upload</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;">Registration &amp; Inspection</div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">Annual Inspection 2026</div><div class="doc-chip-meta">Apr 10, 2026 · PDF · 480 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">Vehicle Registration AZ</div><div class="doc-chip-meta">Jan 2, 2026 · PDF · 220 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;">Insurance &amp; Compliance</div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">Insurance Certificate 2026</div><div class="doc-chip-meta">Jan 5, 2026 · PDF · 310 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip">
+            <div class="doc-chip-icon doc-chip-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name">IFTA Q1 2026</div><div class="doc-chip-meta">Apr 30, 2026 · PDF · 190 KB</div></div>
+            <i class="fa-solid fa-arrow-down-to-line" style="color:#9ca3af;font-size:13px;"></i>
+          </div>
+          <div class="doc-chip doc-chip-dashed">
+            <div class="doc-chip-icon"><i class="fa-solid fa-plus" style="color:#9ca3af;"></i></div>
+            <div class="doc-chip-info"><div class="doc-chip-name" style="color:#9ca3af;">Upload document</div><div class="doc-chip-meta">PDF, JPG, PNG up to 10 MB</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MAINTENANCE TAB ─── -->
+    <div class="tab-pane" id="tab-eq-maintenance">
+      <div style="display:flex;justify-content:flex-end;padding:16px 20px 0;">
+        <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Log Service</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Service Type</th><th>Odometer</th><th>Performed By</th><th>Cost</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Apr 10, 2026</td><td>Annual DOT Inspection</td><td>282,400 mi</td><td>AZ Fleet Services</td><td>$480</td><td>Passed all checks</td></tr>
+            <tr><td>Feb 12, 2026</td><td>Oil Change + Filter</td><td>272,100 mi</td><td>Swift Maintenance</td><td>$220</td><td>15W-40 synthetic</td></tr>
+            <tr><td>Nov 8, 2025</td><td>Brake Pad Replacement</td><td>255,800 mi</td><td>Speedco Lubbock TX</td><td>$840</td><td>All axles replaced</td></tr>
+            <tr><td>Aug 3, 2025</td><td>Tire Rotation</td><td>241,000 mi</td><td>Swift Maintenance</td><td>$120</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── TRIPS TAB ─── -->
+    <div class="tab-pane" id="tab-eq-trips">
+      <div class="trip-mini-head">
+        <span>Trip ID</span><span>Route</span><span>Driver</span><span>Status</span><span>Miles</span>
+      </div>
+      <div id="eq-trips-list"></div>
+    </div>
+
+  </div><!-- /card -->
+</div><!-- /view-section -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CREATE / EDIT FORM
+═══════════════════════════════════════════════════════ -->
+<div id="form-section" style="display:none;" class="page-content">
+<div class="form-body">
+
+  <!-- Main Info -->
+  <div class="form-card">
+    <div class="form-card-title"><i class="fa-solid fa-truck"></i> Truck Information</div>
+
+    <div class="fg-2" style="margin-bottom:16px;">
+      <div class="f">
+        <label>Plate <span class="req">*</span></label>
+        <input type="text" id="fi-plate" placeholder="01 A 123 AA" />
+      </div>
+      <div class="f">
+        <label>Make / model <span class="req">*</span></label>
+        <input type="text" id="fi-makemodel" placeholder="Volvo FH 500" />
+      </div>
+    </div>
+
+    <div class="fg-2" style="margin-bottom:16px;">
+      <div class="f">
+        <label>Type <span class="req">*</span></label>
+        <select id="fi-type">
+          <option value="">Select type…</option>
+          <optgroup label="Trailer">
+            <option value="Dry Van">Dry Van</option>
+            <option value="Reefer">Reefer</option>
+            <option value="Flatbed">Flatbed</option>
+            <option value="Step Deck">Step Deck</option>
+            <option value="Lowboy">Lowboy</option>
+            <option value="Tanker">Tanker</option>
+          </optgroup>
+          <optgroup label="Tractor">
+            <option value="Day Cab">Day Cab</option>
+            <option value="Sleeper Cab">Sleeper Cab</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="Box Truck">Box Truck</option>
+            <option value="Straight Truck">Straight Truck</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="f">
+        <label>Year</label>
+        <input type="number" id="fi-year" placeholder="2022" min="1990" max="2035" />
+      </div>
+    </div>
+
+    <div class="fg-2" style="margin-bottom:16px;">
+      <div class="f">
+        <label>Payload, tons <span class="req">*</span></label>
+        <input type="number" id="fi-payload" placeholder="20" min="0" step="0.5" />
+      </div>
+      <div class="f">
+        <label>Tech inspection until <span class="req">*</span></label>
+        <input type="date" id="fi-tech-inspection" />
+      </div>
+    </div>
+
+    <div class="fg-2">
+      <div class="f">
+        <label>Insurance until <span class="req">*</span></label>
+        <input type="date" id="fi-insurance" />
+      </div>
+      <div class="f">
+        <label>Assign driver</label>
+        <select id="fi-driver">
+          <option value="">Assign later</option>
+          <option value="7">Robert Chen</option>
+          <option value="10">Maria Garcia</option>
+          <option value="11">James Miller</option>
+          <option value="12">Alex Kim</option>
+          <option value="13">Sarah Patel</option>
+          <option value="14">Lisa Johnson</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Details -->
+  <div class="form-card">
+    <div class="form-card-title"><i class="fa-solid fa-circle-info"></i> Additional Details <span style="font-size:12px;font-weight:400;color:#9ca3af;margin-left:6px;">Optional</span></div>
+
+    <div class="fg-2" style="margin-bottom:16px;">
+      <div class="f">
+        <label>VIN</label>
+        <input type="text" id="fi-vin" placeholder="e.g. 1FUJGEDV5CLBP8421" />
+      </div>
+      <div class="f">
+        <label>Home Terminal</label>
+        <input type="text" id="fi-terminal" placeholder="e.g. Phoenix, AZ" />
+      </div>
+    </div>
+
+    <div class="f">
+      <label>Notes</label>
+      <textarea id="fi-notes" rows="3" placeholder="Any additional notes about this unit…" style="resize:vertical;"></textarea>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="form-footer">
+    <button class="btn btn-secondary" onclick="cancelForm()">Cancel</button>
+    <button class="btn-action btn-action-green" onclick="handleSave()">
+      <i class="fa-solid fa-check"></i> <span id="btn-save-label-2">Add Equipment</span>
+    </button>
+  </div>
+
+</div><!-- /form-body -->
+</div><!-- /form-section -->
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+
+<!-- ═══════════ MAINTENANCE MODAL ═══════════ -->
+<div class="modal-overlay" id="maintenance-modal">
+  <div class="modal-box">
+    <div class="modal-title"><i class="fa-solid fa-wrench" style="color:#ea580c;margin-right:8px;"></i>Send to Maintenance</div>
+    <div class="modal-body">
+      This unit will be marked as <strong>In Maintenance</strong> and removed from active assignment. The assigned driver will be notified.
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeMaintenanceModal()">Cancel</button>
+      <button class="btn-action btn-action-orange" onclick="confirmMaintenance()"><i class="fa-solid fa-wrench"></i> Confirm</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Saved</span></div>
+
+
+<script>
+/* ════════════════════════════════════════════
+   DATA
+════════════════════════════════════════════ */
+var MODES = { VIEW:'view', EDIT:'edit', CREATE:'create' };
+var currentMode  = MODES.VIEW;
+var currentEqId  = null;
+
+var TRACTOR_TYPES = ['Day Cab','Sleeper Cab'];
+function getCategory(type) {
+  if (TRACTOR_TYPES.indexOf(type) > -1) return 'Tractor';
+  if (type === 'Box Truck' || type === 'Straight Truck') return 'Other';
+  return 'Trailer';
+}
+
+var EQUIPMENT_DB = {
+  'TRK-0421': {
+    id:'TRK-0421', type:'Sleeper Cab', year:2022,
+    makeModel:'Freightliner Cascadia 126',
+    plate:'AZ T82941', vin:'1FUJGEDV5CLBP8421', payload:44,
+    techInspection:'2027-04-10', techInspectionDisplay:'Apr 10, 2027',
+    insurance:'2027-01-01',     insuranceDisplay:'Jan 1, 2027',
+    driverId:7, driverName:'Robert Chen', driverUrl:'driver-detail.html?id=7',
+    carrierName:'Swift Transport Inc.', terminal:'Phoenix, AZ',
+    status:'in-service', statusLabel:'In Service', statusClass:'badge-in-transit',
+    trips:84, miles:'284,120', onTime:'97%', location:'Springfield, MO',
+    notes:'Equipped with KeepTruckin GT600 ELD.'
+  },
+  'TRL-1082': {
+    id:'TRL-1082', type:'Dry Van', year:2021,
+    makeModel:'Great Dane 53\'',
+    plate:'IL 8241TL', vin:'1GRAA0629KB106742', payload:45,
+    techInspection:'2027-03-22', techInspectionDisplay:'Mar 22, 2027',
+    insurance:'2027-01-01',     insuranceDisplay:'Jan 1, 2027',
+    driverId:7, driverName:'Robert Chen', driverUrl:'driver-detail.html?id=7',
+    carrierName:'Swift Transport Inc.', terminal:'Chicago, IL',
+    status:'in-service', statusLabel:'In Service', statusClass:'badge-in-transit',
+    trips:122, miles:'198,440', onTime:'95%', location:'Chicago, IL',
+    notes:''
+  },
+  'TRK-0398': {
+    id:'TRK-0398', type:'Day Cab', year:2020,
+    makeModel:'Kenworth T680',
+    plate:'TX K39801', vin:'2NKHHM0X7LM398012', payload:44,
+    techInspection:'2026-01-15', techInspectionDisplay:'Jan 15, 2026',
+    insurance:'2026-07-01',     insuranceDisplay:'Jul 1, 2026',
+    driverId:null, driverName:'—', driverUrl:null,
+    carrierName:'Swift Transport Inc.', terminal:'Phoenix, AZ',
+    status:'maintenance', statusLabel:'Maintenance', statusClass:'badge-warning',
+    trips:71, miles:'312,880', onTime:'92%', location:'Phoenix, AZ',
+    notes:'Currently awaiting brake replacement.'
+  },
+  'TRL-0874': {
+    id:'TRL-0874', type:'Reefer', year:2023,
+    makeModel:'Utility 3000R 48\'',
+    plate:'TN R48741', vin:'1UYVS2530PU048741', payload:43,
+    techInspection:'2027-04-28', techInspectionDisplay:'Apr 28, 2027',
+    insurance:'2027-06-01',     insuranceDisplay:'Jun 1, 2027',
+    driverId:10, driverName:'Maria Garcia', driverUrl:'driver-detail.html?id=10',
+    carrierName:'Werner Enterprises', terminal:'Memphis, TN',
+    status:'available', statusLabel:'Available', statusClass:'badge-delivered',
+    trips:58, miles:'142,300', onTime:'99%', location:'Memphis, TN',
+    notes:''
+  },
+  'TRK-1201': {
+    id:'TRK-1201', type:'Sleeper Cab', year:2023,
+    makeModel:'Peterbilt 389',
+    plate:'AR P12014', vin:'1XPWDP9X3ND120148', payload:44,
+    techInspection:'2027-04-05', techInspectionDisplay:'Apr 5, 2027',
+    insurance:'2027-03-01',     insuranceDisplay:'Mar 1, 2027',
+    driverId:12, driverName:'Alex Kim', driverUrl:'driver-detail.html?mode=create',
+    carrierName:'JB Hunt', terminal:'Little Rock, AR',
+    status:'in-service', statusLabel:'In Service', statusClass:'badge-in-transit',
+    trips:47, miles:'88,210', onTime:'98%', location:'Little Rock, AR',
+    notes:''
+  }
+};
+
+var SAMPLE_TRIPS = {
+  'TRK-0421': [
+    { id:'TRP-2841', route:'Chicago, IL → Dallas, TX',    driver:'Robert Chen', status:'In Transit',  statusClass:'badge-in-transit', miles:1148 },
+    { id:'TRP-2820', route:'Phoenix, AZ → Denver, CO',    driver:'Robert Chen', status:'Delivered',   statusClass:'badge-delivered',   miles:602 },
+    { id:'TRP-2801', route:'Dallas, TX → Chicago, IL',    driver:'Robert Chen', status:'Delivered',   statusClass:'badge-delivered',   miles:1148 }
+  ],
+  'TRL-1082': [
+    { id:'TRP-2841', route:'Chicago, IL → Dallas, TX',    driver:'Robert Chen', status:'In Transit',  statusClass:'badge-in-transit', miles:1148 },
+    { id:'TRP-2819', route:'Memphis, TN → Chicago, IL',   driver:'Robert Chen', status:'Delivered',   statusClass:'badge-delivered',   miles:530 }
+  ],
+  'TRK-0398': [
+    { id:'TRP-2795', route:'Phoenix, AZ → Tucson, AZ',    driver:'—',          status:'Delivered',   statusClass:'badge-delivered',   miles:118 }
+  ],
+  'TRL-0874': [
+    { id:'TRP-2838', route:'Memphis, TN → Nashville, TN', driver:'Maria Garcia', status:'Delivered',  statusClass:'badge-delivered',   miles:214 }
+  ],
+  'TRK-1201': [
+    { id:'TRP-2840', route:'Little Rock → Dallas, TX',    driver:'Alex Kim',   status:'In Transit',  statusClass:'badge-in-transit', miles:319 }
+  ]
+};
+
+/* ════════════════════════════════════════════
+   ROUTING
+════════════════════════════════════════════ */
+function initMode() {
+  var params = new URLSearchParams(window.location.search);
+  var id     = params.get('id');
+  var mode   = params.get('mode');
+
+  if (id) {
+    currentEqId  = id;
+    currentMode  = (mode === 'edit') ? MODES.EDIT : MODES.VIEW;
+  } else {
+    currentMode  = MODES.CREATE;
+  }
+
+  if (currentMode === MODES.VIEW)   { showView();       loadEquipmentView(currentEqId); }
+  else if (currentMode === MODES.EDIT) { showForm(true); loadEquipmentForm(currentEqId); }
+  else                              { showForm(false); }
+}
+
+function showView() {
+  document.getElementById('view-section').style.display = '';
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('tb-view-btns').style.display = '';
+  document.getElementById('tb-form-btns').style.display = 'none';
+}
+
+function showForm(isEdit) {
+  document.getElementById('view-section').style.display = 'none';
+  document.getElementById('form-section').style.display = '';
+  document.getElementById('tb-form-btns').style.display = '';
+  document.getElementById('tb-view-btns').style.display = 'none';
+  var lbl = isEdit ? 'Save Changes' : 'Add Equipment';
+  document.getElementById('btn-save-label').textContent   = lbl;
+  document.getElementById('btn-save-label-2').textContent = lbl;
+  document.getElementById('tb-crumb').textContent = isEdit ? (currentEqId || 'Edit') : 'Add Equipment';
+}
+
+/* ════════════════════════════════════════════
+   LOAD VIEW
+════════════════════════════════════════════ */
+function loadEquipmentView(id) {
+  var d = EQUIPMENT_DB[id];
+  if (!d) return;
+
+  document.getElementById('tb-crumb').textContent = d.id;
+
+  // avatar icon by category
+  var cat = getCategory(d.type);
+  var av = document.getElementById('dv-av');
+  av.innerHTML = cat === 'Trailer'
+    ? '<i class="fa-solid fa-trailer" style="font-size:24px;"></i>'
+    : '<i class="fa-solid fa-truck"   style="font-size:26px;"></i>';
+  av.style.background = cat === 'Trailer' ? '#0891b2' : '#7c3aed';
+
+  // header
+  document.getElementById('dv-name').textContent = d.id + ' — ' + d.year + ' ' + d.makeModel;
+  var sb = document.getElementById('dv-status-badge');
+  sb.textContent = d.statusLabel;
+  sb.className   = 'badge ' + d.statusClass;
+  document.getElementById('dv-type-badge').textContent = d.type;
+  document.getElementById('dv-sub').textContent  = d.carrierName + '  ·  ' + d.location;
+  document.getElementById('dv-meta-plate').textContent   = d.plate;
+  document.getElementById('dv-meta-payload').textContent = d.payload + ' t';
+  document.getElementById('dv-meta-driver').textContent  = d.driverName;
+  document.getElementById('dv-meta-vin').textContent     = d.vin || '—';
+
+  // stats
+  document.getElementById('dv-stat-trips').textContent      = d.trips;
+  document.getElementById('dv-stat-miles').textContent      = d.miles;
+  document.getElementById('dv-stat-inspection').textContent = d.techInspectionDisplay;
+  document.getElementById('dv-stat-ontime').textContent     = d.onTime;
+
+  // details tab
+  document.getElementById('dv-category').textContent  = cat;
+  document.getElementById('dv-type').textContent      = d.type;
+  document.getElementById('dv-year').textContent      = d.year || '—';
+  document.getElementById('dv-makemodel').textContent = d.makeModel;
+  document.getElementById('dv-plate').textContent     = d.plate;
+  document.getElementById('dv-vin').textContent       = d.vin || '—';
+  document.getElementById('dv-payload').textContent   = d.payload + ' tons';
+  document.getElementById('dv-location').textContent  = d.location;
+
+  // assignment
+  var driverEl = document.getElementById('dv-driver');
+  if (d.driverUrl) {
+    driverEl.innerHTML = '<a href="' + d.driverUrl + '" style="color:var(--primary)">' + d.driverName + '</a>';
+  } else {
+    driverEl.textContent = '—';
+  }
+  document.getElementById('dv-carrier').innerHTML  = '<a href="company-detail.html" style="color:var(--primary)">' + d.carrierName + '</a>';
+  document.getElementById('dv-terminal').textContent = d.terminal || '—';
+
+  // compliance
+  var now = new Date();
+  function complianceBadge(dateStr, badgeId, dateId, displayStr, validLabel, expiredLabel) {
+    var ok = new Date(dateStr) > now;
+    var b = document.getElementById(badgeId);
+    b.textContent = ok ? validLabel : expiredLabel;
+    b.className   = 'comp-badge ' + (ok ? 'comp-valid' : 'comp-expired');
+    document.getElementById(dateId).textContent = displayStr;
+  }
+  complianceBadge(d.techInspection, 'dv-tech-badge', 'dv-tech-date', d.techInspectionDisplay, 'Valid',   'Expired');
+  complianceBadge(d.insurance,      'dv-ins-badge',  'dv-ins-date',  d.insuranceDisplay,       'Active',  'Expired');
+
+  // trips
+  var rows = SAMPLE_TRIPS[id] || [];
+  var html = rows.length ? rows.map(function(t) {
+    return '<div class="trip-mini-row">' +
+      '<a href="trip-detail.html" style="color:var(--primary);font-weight:600">#' + t.id + '</a>' +
+      '<span>' + t.route + '</span>' +
+      '<span>' + t.driver + '</span>' +
+      '<span><span class="badge ' + t.statusClass + '">' + t.status + '</span></span>' +
+      '<span>' + t.miles.toLocaleString() + ' mi</span>' +
+      '</div>';
+  }).join('') : '<div style="padding:24px 20px;color:#9ca3af;font-size:13px;">No trips found.</div>';
+  document.getElementById('eq-trips-list').innerHTML = html;
+}
+
+/* ════════════════════════════════════════════
+   LOAD FORM
+════════════════════════════════════════════ */
+function loadEquipmentForm(id) {
+  var d = EQUIPMENT_DB[id];
+  if (!d) return;
+  document.getElementById('fi-plate').value            = d.plate          || '';
+  document.getElementById('fi-makemodel').value        = d.makeModel      || '';
+  document.getElementById('fi-type').value             = d.type           || '';
+  document.getElementById('fi-year').value             = d.year           || '';
+  document.getElementById('fi-payload').value          = d.payload        || '';
+  document.getElementById('fi-tech-inspection').value  = d.techInspection || '';
+  document.getElementById('fi-insurance').value        = d.insurance      || '';
+  document.getElementById('fi-driver').value           = d.driverId       || '';
+  document.getElementById('fi-vin').value              = d.vin            || '';
+  document.getElementById('fi-terminal').value         = d.terminal       || '';
+  document.getElementById('fi-notes').value            = d.notes          || '';
+}
+
+/* ════════════════════════════════════════════
+   SAVE
+════════════════════════════════════════════ */
+function handleSave() {
+  var plate = document.getElementById('fi-plate').value.trim();
+  var mm    = document.getElementById('fi-makemodel').value.trim();
+  var type  = document.getElementById('fi-type').value;
+  var load  = document.getElementById('fi-payload').value;
+  var tech  = document.getElementById('fi-tech-inspection').value;
+  var ins   = document.getElementById('fi-insurance').value;
+
+  if (!plate) { alert('Plate number is required');          return; }
+  if (!mm)    { alert('Make / model is required');          return; }
+  if (!type)  { alert('Type is required');                  return; }
+  if (!load)  { alert('Payload is required');               return; }
+  if (!tech)  { alert('Tech inspection date is required');  return; }
+  if (!ins)   { alert('Insurance date is required');        return; }
+
+  showToast(currentMode === MODES.EDIT ? 'Equipment updated!' : 'Equipment added!');
+  setTimeout(function() { window.location.href = 'equipment.html'; }, 1400);
+}
+
+function cancelForm() { window.location.href = 'equipment.html'; }
+function goEdit()     { window.location.href = 'equipment-detail.html?id=' + currentEqId + '&mode=edit'; }
+
+/* ════════════════════════════════════════════
+   TABS
+════════════════════════════════════════════ */
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+/* ════════════════════════════════════════════
+   MAINTENANCE MODAL
+════════════════════════════════════════════ */
+function openMaintenanceModal()  { document.getElementById('maintenance-modal').classList.add('open'); }
+function closeMaintenanceModal() { document.getElementById('maintenance-modal').classList.remove('open'); }
+function confirmMaintenance() {
+  closeMaintenanceModal();
+  var sb = document.getElementById('dv-status-badge');
+  sb.className   = 'badge badge-warning';
+  sb.textContent = 'Maintenance';
+  showToast('Unit sent to maintenance');
+}
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2800);
+}
+
+/* ════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', initMode);
+</script>
+</body>
+</html>

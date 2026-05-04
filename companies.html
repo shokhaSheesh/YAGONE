@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Companies</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item active" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Companies</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search companies…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Companies</h1><p>Manage shipper and carrier organizations</p></div>
+        <div class="page-header-right">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Company</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-building"></i></div><div class="stat-info"><div class="stat-value">648</div><div class="stat-label">Total Companies</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-box"></i></div><div class="stat-info"><div class="stat-value">312</div><div class="stat-label">Shippers</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-truck"></i></div><div class="stat-info"><div class="stat-value">336</div><div class="stat-label">Carriers</div></div></div>
+        <div class="stat-card"><div class="stat-icon cyan"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">589</div><div class="stat-label">Verified</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="padding-bottom:0;border-bottom:none;flex-direction:column;align-items:flex-start">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this,'all')">All Companies</button>
+            <button class="tab-btn" onclick="switchTab(this,'shippers')">Shippers</button>
+            <button class="tab-btn" onclick="switchTab(this,'carriers')">Carriers</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" placeholder="Search by name, MC, DOT…" style="flex:1;max-width:300px" />
+          <select><option>All Status</option><option>Active</option><option>Inactive</option><option>Pending Verification</option></select>
+          <select><option>All States</option><option>Illinois</option><option>Texas</option><option>California</option><option>New York</option></select>
+          <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-filter"></i> More Filters</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Company</th>
+                <th>Type</th>
+                <th>MC / DOT #</th>
+                <th>State</th>
+                <th>Drivers</th>
+                <th>Equipment</th>
+                <th>Trips</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av">A</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">Amazon Logistics</a></div><div class="sub">amazon.com</div></div></div></td>
+                <td><span class="badge badge-primary">Shipper</span></td>
+                <td>MC-482910</td><td>IL</td><td>—</td><td>—</td><td>184</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av green">S</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">Swift Transport</a></div><div class="sub">swifttrans.com</div></div></div></td>
+                <td><span class="badge badge-success">Carrier</span></td>
+                <td>MC-711230 / DOT-1234567</td><td>AZ</td><td>284</td><td>312</td><td>892</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av orange">W</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">Walmart Supply Chain</a></div><div class="sub">walmart.com</div></div></div></td>
+                <td><span class="badge badge-primary">Shipper</span></td>
+                <td>MC-390124</td><td>AR</td><td>—</td><td>—</td><td>621</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av purple">J</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">JB Hunt Transport</a></div><div class="sub">jbhunt.com</div></div></div></td>
+                <td><span class="badge badge-success">Carrier</span></td>
+                <td>MC-523456 / DOT-7654321</td><td>AR</td><td>198</td><td>241</td><td>730</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av">H</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">Home Depot Supply</a></div><div class="sub">homedepot.com</div></div></div></td>
+                <td><span class="badge badge-primary">Shipper</span></td>
+                <td>MC-284571</td><td>GA</td><td>—</td><td>—</td><td>415</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av green">W</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">Werner Enterprises</a></div><div class="sub">werner.com</div></div></div></td>
+                <td><span class="badge badge-success">Carrier</span></td>
+                <td>MC-401982 / DOT-2341098</td><td>NE</td><td>167</td><td>189</td><td>612</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td><div class="table-avatar"><div class="av orange">P</div><div><div class="name"><a href="company-detail.html" style="color:var(--text);text-decoration:none">Pacific Star Logistics</a></div><div class="sub">pacstar.com</div></div></div></td>
+                <td><span class="badge badge-success">Carrier</span></td>
+                <td>MC-610234 / DOT-9812345</td><td>CA</td><td>42</td><td>58</td><td>124</td>
+                <td><span class="badge badge-pending">Pending</span></td>
+                <td><div class="actions-col"><a href="company-detail.html" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><button class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="page-info">Showing 1–7 of 648 companies</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">93</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

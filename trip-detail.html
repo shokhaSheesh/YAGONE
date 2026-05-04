@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Trip</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+/* ═══════════════════════════════════════════════
+   VIEW MODE
+═══════════════════════════════════════════════ */
+.sv-card { border-radius:12px; overflow:hidden; margin-bottom:10px; }
+.sv-card:last-child { margin-bottom:0; }
+.sv-card-pu { background:#f0fdf4; border:1.5px solid #bbf7d0; }
+.sv-card-dl { background:#eff6ff; border:1.5px solid #bfdbfe; }
+.sv-card-head { display:flex; align-items:center; gap:8px; padding:11px 16px; border-bottom:1px solid; }
+.sv-card-pu .sv-card-head { border-color:#bbf7d0; }
+.sv-card-dl .sv-card-head { border-color:#bfdbfe; }
+.sv-num { width:22px; height:22px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.sv-card-pu .sv-num { background:#16a34a; }
+.sv-card-dl .sv-num { background:#2563eb; }
+.sv-stop-name { font-size:13.5px; font-weight:600; color:#111827; }
+.sv-fields { padding:12px 16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+.sv-f label { font-size:11px; color:#6b7280; display:block; margin-bottom:2px; }
+.sv-f .v { font-size:13px; font-weight:500; color:#111827; }
+.info-sec { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:16px 20px; }
+.info-4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px; }
+.info-cell label { font-size:11px; color:#6b7280; display:block; margin-bottom:3px; }
+.info-cell .v { font-size:13.5px; font-weight:500; color:#111827; }
+.carrier-badge-view { display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:4px 9px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; font-size:11px; color:#15803d; font-weight:500; }
+.three-view { display:grid; grid-template-columns:1fr 1fr 1fr; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; background:#f9fafb; }
+.tcv { padding:16px 20px; border-right:1px solid #e5e7eb; }
+.tcv:last-child { border-right:none; }
+.tcv-title { font-size:13px; font-weight:700; color:#111827; margin-bottom:12px; }
+.pay-row { display:flex; justify-content:space-between; font-size:12.5px; padding:3px 0; }
+.pay-div { height:1px; background:#e5e7eb; margin:6px 0; }
+.doc-chip { display:flex; align-items:center; gap:8px; padding:6px 10px; background:#fff; border:1px solid #e5e7eb; border-radius:7px; margin-bottom:6px; cursor:pointer; transition:background .1s; }
+.doc-chip:hover { background:#f9fafb; }
+.doc-chip:last-child { margin-bottom:0; }
+.doc-chip .dc-info { flex:1; min-width:0; }
+.doc-chip .dc-name { font-size:12px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.doc-chip .dc-sub { font-size:10.5px; color:#9ca3af; margin-top:1px; }
+.doc-chip-dashed { border-style:dashed; background:#fafafa; }
+.bottom-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.b2-card { background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:16px 20px; }
+.trip-pill { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:20px; font-size:12.5px; font-weight:500; }
+.pill-green { background:#d1fae5; color:#065f46; }
+.pill-blue  { background:#dbeafe; color:#1e40af; }
+.pill-gray  { background:#f3f4f6; color:#6b7280; }
+.board-info-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.route-stats { display:grid; grid-template-columns:1fr 1fr 1fr; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; margin-bottom:20px; }
+.rs { padding:14px 20px; border-right:1px solid #e5e7eb; }
+.rs:last-child { border-right:none; }
+.rs-label { font-size:11px; color:#6b7280; margin-bottom:3px; }
+.rs-val { font-size:22px; font-weight:700; color:#16a34a; line-height:1; }
+.rs-val.neutral { color:#111827; }
+#tracking-map { height:460px; }
+.map-hint { font-size:11.5px; color:#6b7280; padding:7px 14px; background:#f8fafc; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; gap:5px; }
+.track-stats { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; border-top:1px solid #e5e7eb; }
+.ts { padding:12px 16px; border-right:1px solid #e5e7eb; }
+.ts:last-child { border-right:none; }
+.ts-label { font-size:11px; color:#6b7280; margin-bottom:2px; }
+.ts-val { font-size:16px; font-weight:700; color:#2563eb; }
+.ts-val.neutral { color:#111827; }
+.truck-pos { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; margin-bottom:16px; }
+.truck-pos-av { width:40px; height:40px; background:#1d4ed8; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.gm-style .gm-style-iw-c { border-radius:10px !important; padding:0 !important; box-shadow:0 4px 20px rgba(0,0,0,.18) !important; }
+.gm-style .gm-style-iw-d { overflow:hidden !important; padding:0 !important; }
+.iw-body { font-family:system-ui,-apple-system,sans-serif; padding:14px 16px; min-width:220px; max-width:260px; }
+.iw-header { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.iw-badge { width:24px; height:24px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.iw-title { font-size:13.5px; font-weight:700; color:#111827; }
+.iw-row { display:flex; align-items:flex-start; gap:6px; font-size:12px; color:#374151; margin-bottom:5px; line-height:1.4; }
+.iw-row i { flex-shrink:0; margin-top:2px; width:12px; }
+.iw-status { display:inline-block; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600; margin-top:2px; }
+.iw-eta { margin-top:8px; padding:5px 10px; background:#eff6ff; border-radius:6px; font-size:12px; color:#1e40af; font-weight:600; text-align:center; }
+
+/* ═══════════════════════════════════════════════
+   FORM MODE  (create / edit)
+═══════════════════════════════════════════════ */
+.form-body { max-width:1060px; margin:0 auto; padding:20px 24px 48px; display:flex; flex-direction:column; gap:14px; }
+/* map */
+.fm-map-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; }
+.fm-map-wrapper { position:relative; }
+#form-map { height:280px; width:100%; background:#e8eaed; }
+.fm-map-overlay { position:absolute; top:10px; left:10px; display:flex; flex-direction:column; gap:4px; z-index:10; pointer-events:none; }
+.fm-zoom-btns { display:flex; flex-direction:column; gap:2px; pointer-events:all; }
+.fm-zoom-btn { width:26px; height:26px; background:#fff; border:1px solid #d1d5db; border-radius:4px; cursor:pointer; font-size:16px; font-weight:700; color:#374151; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,.12); transition:background .1s; }
+.fm-zoom-btn:hover { background:#f9fafb; }
+.fm-map-tooltip { background:rgba(255,255,255,.95); border:1px solid #e5e7eb; border-radius:8px; padding:8px 12px; font-size:12px; line-height:1.5; color:#374151; box-shadow:0 1px 4px rgba(0,0,0,.1); max-width:200px; pointer-events:all; margin-top:6px; }
+.fm-map-tooltip strong { display:block; font-size:12.5px; color:#111827; }
+.fm-map-tooltip span { color:#9ca3af; font-size:11.5px; }
+.fm-map-stats { display:grid; grid-template-columns:1fr 1fr 1fr; border-top:1px solid #e5e7eb; }
+.fm-ms { padding:12px 20px; border-right:1px solid #e5e7eb; }
+.fm-ms:last-child { border-right:none; }
+.fm-ms .sl { font-size:12px; color:#6b7280; margin-bottom:3px; }
+.fm-ms .sv { font-size:20px; font-weight:700; color:#16a34a; line-height:1; }
+.fm-ms:last-child .sv { color:#111827; }
+/* add stop row */
+.add-stop-row { display:flex; gap:10px; flex-wrap:wrap; }
+.btn-add-stop { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border:1.5px solid #16a34a; border-radius:8px; background:#fff; color:#16a34a; font-size:13px; font-weight:500; cursor:pointer; transition:background .15s; font-family:inherit; }
+.btn-add-stop:hover { background:#f0fdf4; }
+/* stop cards */
+.stop-card { background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:12px; display:flex; overflow:visible; position:relative; }
+.stop-grip { display:flex; flex-direction:column; align-items:center; padding:14px 10px 14px 12px; gap:8px; border-right:1px solid #bbf7d0; cursor:grab; user-select:none; }
+.stop-grip:active { cursor:grabbing; }
+.drag-dots { display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:2px 0; }
+.drag-dots span { width:3.5px; height:3.5px; background:#9ca3af; border-radius:50%; display:block; }
+.lock-label { font-size:9px; font-weight:700; color:#9ca3af; letter-spacing:1px; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); margin-top:4px; }
+.stop-body { flex:1; padding:14px 16px 14px 14px; min-width:0; }
+.stop-head { display:flex; align-items:center; gap:7px; margin-bottom:12px; }
+.stop-head .stop-icon { font-size:14px; }
+.stop-icon-pu { color:#16a34a; }
+.stop-icon-dl { color:#16a34a; }
+.stop-name { font-size:14px; font-weight:600; color:#111827; }
+.stop-badge { width:20px; height:20px; background:#16a34a; color:#fff; font-size:11px; font-weight:700; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.btn-stop-remove { margin-left:auto; background:none; border:none; color:#9ca3af; font-size:20px; cursor:pointer; line-height:1; padding:0 2px; display:flex; align-items:center; transition:color .1s; }
+.btn-stop-remove:hover { color:#6b7280; }
+.stop-fields { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:10px; }
+.stop-refs { display:flex; gap:10px; }
+/* form field atoms */
+.f { display:flex; flex-direction:column; gap:4px; }
+.f label { font-size:11.5px; font-weight:500; color:#374151; white-space:nowrap; }
+.f input, .f select { height:36px; border:1px solid #d1d5db; border-radius:7px; padding:0 10px; font-size:13px; color:#111827; background:#fff; outline:none; font-family:inherit; transition:border-color .15s,box-shadow .15s; min-width:0; }
+.f input:focus, .f select:focus { border-color:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.12); }
+.f input::placeholder { color:#9ca3af; }
+.fw-loc { flex:0 0 155px; }
+.fw-dt  { flex:0 0 190px; }
+.fw-wt  { flex:0 0 95px; }
+.fw-st  { flex:0 0 155px; }
+.fw-ref { flex:0 0 180px; }
+.input-btn-wrap { display:flex; gap:4px; align-items:center; }
+.input-btn-wrap input { flex:1; }
+.btn-pin { height:36px; width:34px; border:1px solid #d1d5db; border-radius:7px; background:#fff; color:#16a34a; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .1s; }
+.btn-pin:hover { background:#f0fdf4; }
+/* section cards */
+.form-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:20px; }
+.load-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px; }
+/* carrier autocomplete */
+.carrier-wrap { position:relative; }
+.carrier-dropdown { display:none; position:absolute; top:calc(100% + 4px); left:0; right:0; background:#fff; border:1px solid #d1d5db; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.14); z-index:500; max-height:260px; overflow-y:auto; }
+.carrier-dropdown::-webkit-scrollbar { width:4px; }
+.carrier-dropdown::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px; }
+.carrier-item { display:flex; align-items:center; gap:10px; padding:10px 12px; cursor:pointer; transition:background .1s; border-bottom:1px solid #f3f4f6; }
+.carrier-item:last-child { border-bottom:none; }
+.carrier-item:hover { background:#f0fdf4; }
+.cdr-av { width:34px; height:34px; border-radius:50%; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.cdr-info { flex:1; min-width:0; }
+.cdr-name { font-size:13px; font-weight:600; color:#111827; }
+.cdr-meta { font-size:11px; color:#6b7280; margin-top:1px; }
+.cdr-tag { font-size:10.5px; font-weight:600; padding:2px 8px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+.tag-carrier { background:#dbeafe; color:#1e40af; }
+.tag-driver  { background:#d1fae5; color:#065f46; }
+.carrier-selected-badge { display:none; align-items:center; gap:6px; margin-top:6px; padding:6px 10px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:7px; font-size:12px; font-weight:500; color:#15803d; }
+.carrier-selected-badge.visible { display:flex; }
+.carrier-selected-badge button { margin-left:auto; background:none; border:none; cursor:pointer; color:#9ca3af; font-size:14px; line-height:1; padding:0; }
+.carrier-selected-badge button:hover { color:#374151; }
+/* three-col form card */
+.three-col-card { background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:20px 24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; }
+.tcol { display:flex; flex-direction:column; gap:12px; }
+.tcol h3 { font-size:15px; font-weight:700; color:#111827; }
+.upload-row { display:flex; gap:6px; align-items:flex-end; }
+.upload-row .f { flex:1; }
+.upload-row .f input { color:#9ca3af; cursor:pointer; }
+.btn-upload { height:36px; width:36px; border-radius:8px; background:#16a34a; color:#fff; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; transition:background .15s; }
+.btn-upload:hover { background:#15803d; }
+.btn-add-ref { display:inline-flex; align-items:center; gap:5px; padding:7px 14px; border:1.5px solid #f59e0b; border-radius:8px; background:#fff; color:#f59e0b; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .1s; align-self:flex-start; }
+.btn-add-ref:hover { background:#fffbeb; }
+/* trip type */
+.type-card { border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr 1fr; }
+.type-col { padding:18px 22px; background:#f9fafb; border-right:1px solid #e5e7eb; display:flex; flex-direction:column; gap:12px; }
+.type-col:last-child { border-right:none; }
+.radio-wrap { display:flex; align-items:center; gap:9px; cursor:pointer; font-size:14px; font-weight:500; color:#374151; }
+.radio-wrap input[type="radio"] { accent-color:#16a34a; width:16px; height:16px; cursor:pointer; }
+.toggle-wrap { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; color:#374151; }
+.toggle { position:relative; width:44px; height:24px; display:inline-block; }
+.toggle input { opacity:0; width:0; height:0; }
+.toggle-track { position:absolute; inset:0; background:#d1d5db; border-radius:12px; cursor:pointer; transition:background .2s; }
+.toggle-track::before { content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+.toggle input:checked + .toggle-track { background:#16a34a; }
+.toggle input:checked + .toggle-track::before { transform:translateX(20px); }
+/* board grid */
+.board-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:14px; }
+.bidding-sub { display:none; }
+.bidding-sub.visible { display:flex; }
+/* tender / lane posting cards */
+.tender-card { background:#f0fdf4; border-color:#bbf7d0; }
+.bid-section-label { font-size:11.5px; font-weight:700; color:#16a34a; text-transform:uppercase; letter-spacing:.6px; margin-bottom:14px; display:flex; align-items:center; gap:6px; }
+.bid-section-label i { font-size:12px; }
+.bid-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+.auto-award-checks { display:flex; flex-wrap:wrap; gap:8px 28px; }
+.aw-check { display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:500; color:#374151; cursor:pointer; user-select:none; }
+.aw-check input[type="checkbox"] { accent-color:#16a34a; width:15px; height:15px; cursor:pointer; flex-shrink:0; }
+.lane-fields-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+/* form footer */
+.form-footer { display:flex; justify-content:flex-end; align-items:center; gap:10px; padding-top:4px; }
+.btn-cancel-form { padding:9px 20px; border:1.5px solid #e5e7eb; border-radius:8px; background:#fff; color:#374151; font-size:13.5px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .15s; }
+.btn-cancel-form:hover { background:#f3f4f6; }
+
+/* ═══════════════════════════════════════════════
+   QUICKMANAGE EDIT FORM STYLE
+═══════════════════════════════════════════════ */
+.qm-page { background:#f0f2f5 !important; padding:0 !important; }
+.qm-wrap { max-width:1060px; margin:0 auto; padding:0 16px 100px; }
+.qm-head { display:flex; align-items:center; justify-content:space-between; padding:14px 0 12px; }
+.qm-h2 { font-size:18px; font-weight:600; color:#111827; margin:0; }
+.qm-btn-save { padding:6px 18px; background:#28a745; color:#fff; border:none; border-radius:4px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .1s; }
+.qm-btn-save:hover { background:#1e7e34; }
+.qm-btn-cancel2 { padding:6px 18px; background:#fff; color:#374151; border:1px solid #ccc; border-radius:4px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .1s; }
+.qm-btn-cancel2:hover { background:#f9fafb; }
+.qm-card { background:#fff; border:1px solid #ddd; border-radius:4px; padding:12px 16px; margin-bottom:10px; }
+.qm-grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.qm-f { display:flex; flex-direction:column; gap:2px; }
+.qm-f label { font-size:11px; color:#6b7280; }
+.qm-f input, .qm-f select { height:30px; border:1px solid #d1d5db; border-radius:3px; padding:0 8px; font-size:13px; color:#111827; background:#fff; outline:none; font-family:inherit; transition:border-color .15s; width:100%; box-sizing:border-box; }
+.qm-f input:focus, .qm-f select:focus { border-color:#2563eb; box-shadow:0 0 0 2px rgba(37,99,235,.1); }
+.qm-f input::placeholder { color:#bbb; }
+.qm-f input:disabled, .qm-f select:disabled { opacity:.5; background:#f5f5f5; }
+.qm-req { color:#ef4444; }
+.qm-sec-title { font-size:11.5px; font-weight:700; color:#374151; margin-bottom:10px; text-transform:uppercase; letter-spacing:.4px; }
+/* dollar prefix */
+.qm-dollar { background:#f5f5f5; border:1px solid #d1d5db; border-right:none; border-radius:3px 0 0 3px; padding:0 8px; font-size:12px; color:#374151; height:30px; display:flex; align-items:center; flex-shrink:0; }
+.qm-dollar-wrap { display:flex; }
+.qm-dollar-wrap input { border-radius:0 3px 3px 0; flex:1; }
+/* inline × */
+.qm-inline-x { height:30px; min-width:28px; border:1px solid #d1d5db; border-left:none; background:#fff; border-radius:0 3px 3px 0; padding:0 6px; color:#9ca3af; cursor:pointer; font-size:15px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+/* input with clear */
+.qm-input-wrap { position:relative; display:flex; align-items:center; }
+.qm-input-wrap input { padding-right:26px; width:100%; box-sizing:border-box; }
+.qm-x-abs { position:absolute; right:6px; background:none; border:none; color:#9ca3af; cursor:pointer; font-size:16px; padding:0; line-height:1; font-family:inherit; }
+.qm-x-abs:hover { color:#374151; }
+/* Documents */
+.qm-doc-row { display:flex; align-items:center; gap:6px; padding:5px 0; border-bottom:1px solid #f3f4f6; }
+.qm-doc-row:last-child { border-bottom:none; }
+.qm-doc-lbl { font-size:11px; font-weight:500; color:#374151; flex:0 0 110px; }
+.qm-doc-val { font-size:11px; color:#2563eb; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; align-items:center; gap:4px; }
+.qm-doc-val .pdf-chip { background:#dc2626; color:#fff; font-size:9px; font-weight:700; padding:1px 4px; border-radius:2px; flex-shrink:0; }
+.qm-doc-gray { color:#9ca3af !important; }
+.qm-upload-btn { display:flex; align-items:center; justify-content:center; width:26px; height:26px; background:#e8f5e9; border:1px solid #c8e6c9; border-radius:3px; color:#2e7d32; cursor:pointer; flex-shrink:0; font-size:12px; }
+/* Trip type bar */
+.qm-type-bar { display:flex; background:#fff; border:1px solid #ddd; border-radius:4px; overflow:hidden; margin-bottom:10px; }
+.qm-type-opt { display:flex; align-items:center; gap:6px; padding:8px 18px; border-right:1px solid #ddd; cursor:pointer; font-size:13px; color:#374151; user-select:none; transition:background .1s; white-space:nowrap; }
+.qm-type-opt:last-child { border-right:none; }
+.qm-type-opt:hover { background:#f5f5f5; }
+.qm-type-opt.qm-sel { background:#28a745; color:#fff !important; font-weight:600; }
+.qm-type-opt.qm-sel:hover { background:#1e7e34; }
+.qm-type-radio { accent-color:#28a745; width:14px; height:14px; cursor:pointer; }
+/* Stop card */
+.qm-stop { background:#fff; border:1px solid #ddd; border-radius:4px; margin-bottom:10px; overflow:visible; }
+.qm-stop-head { display:flex; align-items:center; gap:8px; padding:7px 12px; background:#f8f8f8; border-bottom:1px solid #e5e7eb; flex-wrap:wrap; }
+.qm-stop-badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:3px; font-size:12px; font-weight:700; color:#fff; flex-shrink:0; }
+.qm-stop-badge.pu { background:#1b5e20; }
+.qm-stop-badge.dl { background:#b71c1c; }
+.qm-head-field { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.qm-head-field label { font-size:11px; color:#6b7280; white-space:nowrap; }
+.qm-head-field input { height:26px; border:1px solid #ddd; border-radius:3px; padding:0 6px; font-size:12px; color:#111827; background:#fff; outline:none; font-family:inherit; box-sizing:border-box; }
+.qm-head-plus { margin-left:auto; height:26px; width:26px; border:1px solid #ccc; border-radius:3px; background:#fff; color:#555; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; line-height:1; font-family:inherit; flex-shrink:0; }
+.qm-stop-del { margin-left:4px; height:26px; width:26px; border:1px solid #fca5a5; border-radius:3px; background:#fff; color:#dc2626; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; flex-shrink:0; }
+.qm-stop-body { display:grid; grid-template-columns:1.15fr 0.85fr; }
+.qm-stop-left { padding:12px 14px; border-right:1px solid #e5e7eb; }
+.qm-stop-right { padding:12px 14px; }
+/* Country radio row */
+.qm-country-row { display:flex; align-items:center; gap:16px; margin-bottom:8px; }
+.qm-radio-lbl { display:flex; align-items:center; gap:4px; font-size:12px; color:#374151; cursor:pointer; }
+.qm-radio-lbl input { accent-color:#2563eb; width:13px; height:13px; cursor:pointer; }
+.qm-radio-lbl.selected { color:#1d4ed8; font-weight:500; }
+/* 3-col sub-grid in stop */
+.qm-3col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px; }
+/* time + tz row */
+.qm-time-row { display:flex; gap:3px; }
+.qm-time-row input[type=time] { flex:1; min-width:0; border-radius:3px 0 0 3px; }
+.qm-time-row .tz-sel { width:58px; border:1px solid #d1d5db; border-left:none; border-radius:0; padding:0 4px; font-size:11px; color:#374151; background:#fff; outline:none; font-family:inherit; height:30px; }
+.qm-time-row .tz-x { border:1px solid #d1d5db; border-left:none; border-radius:0 3px 3px 0; background:#fff; padding:0 6px; font-size:13px; color:#9ca3af; cursor:pointer; height:30px; display:flex; align-items:center; }
+/* right side of stop */
+.qm-inline-radio { display:flex; gap:16px; margin-bottom:8px; }
+.qm-eq-wrap { display:flex; align-items:center; gap:0; }
+.qm-eq-wrap select { border-radius:3px 0 0 3px; flex:1; border-right:none; }
+.qm-eq-wrap .qm-inline-x { border-left:1px solid #d1d5db !important; height:30px; }
+.qm-wq-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+.qm-num-unit { display:flex; }
+.qm-num-unit input[type=number] { flex:1; min-width:0; border-radius:3px 0 0 3px; border-right:none; }
+.qm-num-unit select { width:76px; border:1px solid #d1d5db; border-radius:0 3px 3px 0; padding:0 4px; font-size:11px; color:#374151; background:#fff; outline:none; height:30px; font-family:inherit; }
+.qm-dims { margin-bottom:8px; }
+.qm-dims summary { font-size:12px; font-weight:500; color:#374151; cursor:pointer; padding:4px 0; }
+.qm-dims-grid { padding-top:6px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.qm-special-instr { margin-bottom:6px; }
+.qm-special-instr textarea { width:100%; height:50px; border:1px solid #d1d5db; border-radius:3px; padding:5px 8px; font-size:12px; font-family:inherit; resize:vertical; box-sizing:border-box; color:#111827; }
+.qm-special-instr textarea:focus { outline:none; border-color:#2563eb; }
+.qm-add-new-link { background:none; border:none; color:#2563eb; font-size:12px; cursor:pointer; padding:0; text-decoration:underline; font-family:inherit; }
+/* Total rates box */
+.qm-total-box { border:1px solid #e5e7eb; border-radius:4px; margin-bottom:12px; overflow:hidden; }
+.qm-total-head { background:#f5f5f5; padding:6px 12px; font-size:11.5px; font-weight:700; color:#374151; border-bottom:1px solid #e5e7eb; text-transform:uppercase; letter-spacing:.3px; }
+.qm-total-row { display:flex; justify-content:space-between; align-items:center; padding:6px 12px; }
+.qm-total-row + .qm-total-row { border-top:1px solid #f3f4f6; }
+.qm-total-amt { font-size:14px; font-weight:700; color:#111827; }
+.qm-total-tag { font-size:11px; color:#6b7280; border:1px solid #ddd; padding:1px 8px; border-radius:3px; }
+/* Bottom bar */
+.qm-bottom-bar { position:sticky; bottom:0; display:flex; align-items:center; gap:8px; padding:12px 16px; background:#f0f2f5; border-top:1px solid #ddd; margin-top:4px; }
+.qm-btn-add-pu { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#1976d2; color:#fff; border:none; border-radius:4px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .1s; }
+.qm-btn-add-pu:hover { background:#1565c0; }
+.qm-btn-add-dl { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#e65100; color:#fff; border:none; border-radius:4px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .1s; }
+.qm-btn-add-dl:hover { background:#bf360c; }
+.btn-action { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border:none; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; transition:background .15s; white-space:nowrap; font-family:inherit; color:#fff; }
+.btn-action-green { background:#16a34a; }
+.btn-action-green:hover { background:#15803d; }
+.btn-action-blue { background:#2563eb; }
+.btn-action-blue:hover { background:#1d4ed8; }
+.btn-action:disabled { opacity:.6; cursor:not-allowed; }
+/* form mode topbar buttons */
+#tb-form-btns { display:none; align-items:center; gap:8px; }
+.req { color:#ef4444; }
+.pac-container { z-index:9999 !important; }
+/* ═══ TENDER / BIDDING UI ═══ */
+.tender-banner { display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:12px; margin-bottom:16px; border:1.5px solid; }
+.tender-banner.tb-scheduled { background:#f8fafc; border-color:#e5e7eb; }
+.tender-banner.tb-open      { background:#f0fdf4; border-color:#bbf7d0; }
+.tender-banner.tb-closed    { background:#fffbeb; border-color:#fde68a; }
+.tender-banner.tb-awarded   { background:#eff6ff; border-color:#bfdbfe; }
+.tender-banner.tb-expired   { background:#fef2f2; border-color:#fecaca; }
+.tb-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.tb-open .tb-icon      { background:#dcfce7; color:#16a34a; }
+.tb-scheduled .tb-icon { background:#f3f4f6; color:#6b7280; }
+.tb-closed .tb-icon    { background:#fef3c7; color:#d97706; }
+.tb-awarded .tb-icon   { background:#dbeafe; color:#2563eb; }
+.tb-expired .tb-icon   { background:#fee2e2; color:#dc2626; }
+.tb-info { flex:1; min-width:0; }
+.tb-title { font-size:14.5px; font-weight:700; color:#111827; }
+.tb-desc  { font-size:12.5px; color:#6b7280; margin-top:3px; }
+.tb-right { text-align:right; flex-shrink:0; }
+.tb-timer { font-size:26px; font-weight:800; color:#16a34a; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+.tb-timer-label { font-size:11px; color:#6b7280; margin-top:3px; text-align:right; }
+.badge-tender-open      { background:#dcfce7; color:#15803d; }
+.badge-tender-scheduled { background:#f3f4f6; color:#374151; }
+.badge-tender-closed    { background:#fef3c7; color:#92400e; }
+.badge-tender-awarded   { background:#dbeafe; color:#1e40af; }
+.badge-tender-expired   { background:#fee2e2; color:#991b1b; }
+.badge-type-regular { background:#f3f4f6; color:#374151; font-size:10.5px; padding:2px 7px; }
+.badge-type-tender  { background:#ede9fe; color:#5b21b6; font-size:10.5px; padding:2px 7px; }
+.tender-info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:12px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:10px; padding:16px; margin-bottom:20px; }
+.ti-cell label { font-size:11px; color:#6b7280; display:block; margin-bottom:3px; }
+.ti-cell .v { font-size:13px; font-weight:600; color:#111827; }
+.bids-table-wrap { overflow-x:auto; }
+.bid-amount { font-size:15px; font-weight:800; color:#111827; }
+.bid-amount.lowest { color:#16a34a; }
+.bid-row-awarded td { background:#f0fdf4 !important; }
+.bid-row-rejected td { opacity:.6; }
+.award-confirm { display:flex; align-items:center; gap:12px; padding:14px 18px; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:10px; margin-bottom:16px; font-size:13.5px; }
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:#fff; border-radius:16px; width:100%; max-width:560px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,.22); }
+.modal-head { padding:20px 24px 16px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:#fff; z-index:1; }
+.modal-head h3 { font-size:16px; font-weight:700; color:#111827; margin:0; }
+.modal-close { background:none; border:none; font-size:22px; color:#6b7280; cursor:pointer; line-height:1; padding:2px 8px; border-radius:6px; transition:background .1s; }
+.modal-close:hover { background:#f3f4f6; color:#111827; }
+.modal-body { padding:20px 24px; }
+.modal-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.modal-footer { padding:16px 24px; border-top:1px solid #e5e7eb; display:flex; justify-content:flex-end; gap:10px; background:#fff; position:sticky; bottom:0; }
+.td-countdown { font-size:11.5px; font-weight:700; color:#16a34a; font-variant-numeric:tabular-nums; display:block; margin-top:3px; }
+/* locked section placeholder */
+.locked-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:20px 12px; background:#f8fafc; border:1.5px dashed #e5e7eb; border-radius:10px; text-align:center; }
+.locked-placeholder i { font-size:22px; color:#d1d5db; }
+.locked-placeholder span { font-size:12px; color:#9ca3af; font-weight:500; line-height:1.5; }
+
+/* ═══ DRIVER ASSIGNMENT SECTION ═══ */
+.assign-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:16px 20px; margin-bottom:14px; }
+.assign-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px; }
+.assign-cell label { font-size:11px; color:#6b7280; display:block; margin-bottom:4px; }
+.assign-driver-btn { display:inline-flex; align-items:center; gap:7px; cursor:pointer; background:none; border:none; padding:0; font-family:inherit; }
+.assign-driver-btn:hover .assign-driver-name { text-decoration:underline; color:#1d4ed8; }
+.assign-driver-av { width:28px; height:28px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.assign-driver-name { font-size:13.5px; font-weight:500; color:#2563eb; }
+.track-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:20px; font-size:12.5px; font-weight:600; }
+.track-pill-waiting { background:#fef3c7; color:#92400e; }
+.track-pill-active  { background:#d1fae5; color:#065f46; }
+.track-pill-none    { background:#f3f4f6; color:#6b7280; }
+
+/* ═══ DRIVER INFO MODAL ═══ */
+.driver-modal-header { display:flex; align-items:center; gap:16px; padding:20px 24px 16px; border-bottom:1px solid #e5e7eb; }
+.driver-modal-av { width:56px; height:56px; border-radius:50%; color:#fff; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.driver-modal-name { font-size:17px; font-weight:700; color:#111827; }
+.driver-modal-sub { font-size:12.5px; color:#6b7280; margin-top:3px; }
+.dinfo-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px; }
+.dinfo-cell label { font-size:11px; color:#6b7280; display:block; margin-bottom:3px; }
+.dinfo-cell .v { font-size:13.5px; font-weight:500; color:#111827; }
+.dinfo-rating { display:flex; align-items:center; gap:5px; }
+.dinfo-rating .stars { color:#f59e0b; font-size:16px; letter-spacing:1px; }
+.send-track-btn { width:100%; padding:10px; background:#2563eb; color:#fff; border:none; border-radius:9px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:8px; transition:background .15s; }
+.send-track-btn:hover { background:#1d4ed8; }
+.send-track-btn:disabled { background:#9ca3af; cursor:not-allowed; }
+
+/* ═══ CANCEL TRIP MODAL ═══ */
+.cancel-modal-icon { width:56px; height:56px; background:#fee2e2; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 14px; }
+.cancel-status-flow { display:flex; align-items:center; gap:8px; padding:12px 16px; background:#f8fafc; border-radius:8px; margin-top:14px; font-size:12.5px; flex-wrap:wrap; }
+.cancel-step { display:flex; align-items:center; gap:5px; color:#6b7280; }
+.cancel-step.active { color:#111827; font-weight:600; }
+.cancel-step.done   { color:#16a34a; font-weight:600; }
+.btn-cancel-trip { padding:8px 14px; background:none; border:1.5px solid #fca5a5; color:#dc2626; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; transition:background .15s; display:inline-flex; align-items:center; gap:6px; }
+.btn-cancel-trip:hover { background:#fee2e2; }
+
+/* ═══ QM OVERVIEW READ-ONLY ═══ */
+.qm-val { font-size:13px; font-weight:500; color:#111827; line-height:1.4; padding:1px 0; }
+.qm-val.placeholder { color:#9ca3af !important; font-weight:400; }
+
+/* ═══ INLINE EDIT MODE ═══ */
+.ov-val-input {
+  height:30px; border:1.5px solid #2563eb; border-radius:3px; padding:0 8px;
+  font-size:13px; color:#111827; background:#fff; outline:none;
+  font-family:inherit; width:100%; box-sizing:border-box;
+  transition:border-color .15s, box-shadow .15s;
+}
+.ov-val-input:focus { border-color:#1d4ed8; box-shadow:0 0 0 2px rgba(37,99,235,.12); }
+#ov-edit-bar {
+  display:none; position:sticky; bottom:0; z-index:100;
+  background:#fff; border-top:2px solid #2563eb;
+  padding:12px 20px; gap:10px; align-items:center;
+  box-shadow:0 -4px 20px rgba(0,0,0,.1);
+}
+#ov-edit-bar.visible { display:flex; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="sidebar">
+  <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Main</div>
+    <a class="nav-item active" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+    <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+    <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+    <a class="nav-item" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">People</div>
+    <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+    <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Operations</div>
+    <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+    <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+    <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+    <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Communication</div>
+    <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+    <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+  </div>
+</aside>
+
+<div class="main">
+
+<!-- ══════════ TOPBAR (adaptive) ══════════ -->
+<header class="topbar">
+  <div class="topbar-title" id="tb-breadcrumb">
+    <a href="trips.html" style="color:var(--text-sm);text-decoration:none">Trips</a>
+    <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text-sm);margin:0 4px"></i>
+    <span id="tb-crumb">#TRP-2841</span>
+  </div>
+  <div class="topbar-actions">
+    <!-- form mode buttons (shown in create/edit) -->
+    <div id="tb-form-btns">
+      <button class="btn btn-secondary" onclick="cancelForm()">Cancel</button>
+      <button class="btn btn-secondary btn-sm" id="btn-save-draft" onclick="saveDraft()">
+        <i class="fa-solid fa-floppy-disk"></i> Save Draft
+      </button>
+      <button class="btn-action btn-action-green" id="btn-publish" onclick="handleFormAction()">
+        <i class="fa-solid fa-plus"></i> Publish Trip
+      </button>
+      <button class="btn-action btn-action-blue" id="btn-update" onclick="handleFormAction()" style="display:none">
+        <i class="fa-solid fa-check"></i> Update Trip
+      </button>
+    </div>
+    <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+    <div class="avatar">AD</div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VIEW MODE
+══════════════════════════════════════════════════════ -->
+<div id="view-section" class="page-content">
+
+  <!-- Detail header -->
+  <div class="detail-header">
+    <div class="detail-avatar" style="background:var(--primary);font-size:20px"><i class="fa-solid fa-truck-fast"></i></div>
+    <div class="detail-info">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="detail-name" id="view-trip-id">Trip #TRP-2841</div>
+        <span class="badge badge-tender-open" id="trip-main-badge">Bidding Open</span>
+        <span class="badge badge-type-tender" id="view-type-badge">Tender · Bid</span>
+      </div>
+      <div class="detail-sub" id="view-trip-sub">Chicago, IL → Dallas, TX &nbsp;·&nbsp; 1,148 mi &nbsp;·&nbsp; Dry Van 53'</div>
+      <div class="detail-meta" id="view-trip-meta">
+        <div class="detail-meta-item"><i class="fa-solid fa-box"></i> <span id="meta-customer">Amazon Logistics</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-truck"></i> <span id="meta-carrier">Swift Transport</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-id-badge"></i> <span id="meta-driver">Robert Chen</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-dollar-sign"></i> <span id="meta-rate">$2,450</span></div>
+        <div class="detail-meta-item"><i class="fa-solid fa-calendar"></i> Pickup: <span id="meta-pickup">May 2, 2026</span></div>
+      </div>
+    </div>
+    <div class="detail-actions" id="view-detail-actions">
+      <button class="btn btn-secondary" id="btn-edit-view" onclick="enterOverviewEdit()"><i class="fa-solid fa-pen"></i> Edit</button>
+      <button class="btn-cancel-trip" id="btn-cancel-trip" onclick="openCancelModal()"><i class="fa-solid fa-xmark"></i> Cancel Trip</button>
+    </div>
+  </div>
+
+  <!-- Tabs card -->
+  <div class="card">
+    <div class="card-header" style="padding-bottom:0;border-bottom:none">
+      <div class="tabs" style="width:100%;margin-bottom:0">
+        <button class="tab-btn active" onclick="switchTab(this,'overview')"><i class="fa-solid fa-circle-info"></i> Overview</button>
+        <button class="tab-btn" onclick="switchTab(this,'tracking')"><i class="fa-solid fa-location-dot"></i> Tracking</button>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <!-- ── OVERVIEW ── -->
+      <div id="tab-overview" class="tab-pane active">
+        <div style="background:#f0f2f5;margin:-20px;padding:14px 16px 28px;">
+
+          <!-- Booked For -->
+          <div class="qm-card">
+            <div class="qm-f" style="max-width:360px;">
+              <label>Booked For</label>
+              <div class="qm-val" id="ov-booked-for">Amazon Logistics</div>
+            </div>
+          </div>
+
+          <!-- Bill To / Remit / Shipment Type -->
+          <div class="qm-card">
+            <div class="qm-grid-3">
+              <div class="qm-f">
+                <label>Bill To (Booked From)</label>
+                <div class="qm-val" id="ov-bill-to">Nolan Transportation Group</div>
+              </div>
+              <div class="qm-f">
+                <label>Remit Payment To</label>
+                <div class="qm-val" id="ov-remit">RTS</div>
+              </div>
+              <div class="qm-f">
+                <label>Shipment Type</label>
+                <div class="qm-val" id="ov-shipment-type">Full Truckload</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Representative / Booked By -->
+          <div class="qm-card">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="qm-f">
+                <label>Representative</label>
+                <div class="qm-val" id="ov-rep">Terry Wilson</div>
+              </div>
+              <div class="qm-f">
+                <label>Booked By</label>
+                <div class="qm-val" id="ov-booked-by">Admin Dispatcher</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reference / Payments / Total+Docs -->
+          <div class="qm-card" style="padding:0;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
+
+              <div style="padding:14px 16px;border-right:1px solid #e5e7eb;">
+                <div class="qm-sec-title">Reference #'s</div>
+                <div class="qm-f" style="margin-bottom:9px;">
+                  <label>Reference #</label>
+                  <div class="qm-val" id="ov-ref">REF-2841</div>
+                </div>
+                <div class="qm-f" style="margin-bottom:9px;">
+                  <label>PO #</label>
+                  <div class="qm-val" id="ov-po">PO-9876</div>
+                </div>
+                <div class="qm-f">
+                  <label>Other #</label>
+                  <div class="qm-val placeholder" id="ov-other">—</div>
+                </div>
+              </div>
+
+              <div style="padding:14px 16px;border-right:1px solid #e5e7eb;">
+                <div class="qm-sec-title">Payments</div>
+                <div class="qm-f">
+                  <label>Hauling Rate</label>
+                  <div class="qm-val" id="ov-rate">$2,200.00</div>
+                </div>
+              </div>
+
+              <div style="padding:14px 16px;">
+                <div class="qm-total-box">
+                  <div class="qm-total-head">Total Rates</div>
+                  <div class="qm-total-row">
+                    <span class="qm-total-amt" id="ov-inv-total">$2,200.00</span>
+                    <span class="qm-total-tag">Invoicing</span>
+                  </div>
+                  <div class="qm-total-row">
+                    <span class="qm-total-amt" id="ov-asgn-total">$2,200.00</span>
+                    <span class="qm-total-tag">Assignees</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Trip Type Bar (read-only) -->
+          <div class="qm-type-bar" style="pointer-events:none;user-select:none;">
+            <div class="qm-type-opt qm-sel" id="ov-opt-one-way">
+              <i class="fa-solid fa-arrow-right" style="font-size:12px;"></i> One Way
+            </div>
+            <div class="qm-type-opt" id="ov-opt-round-trip">
+              <i class="fa-solid fa-rotate" style="font-size:12px;"></i> Round Trip
+            </div>
+            <div class="qm-type-opt qm-sel" id="ov-opt-solo">
+              <i class="fa-solid fa-user" style="font-size:12px;"></i> Solo
+            </div>
+            <div class="qm-type-opt" id="ov-opt-team">
+              <i class="fa-solid fa-users" style="font-size:12px;"></i> Team
+            </div>
+            <div class="qm-type-opt" id="ov-opt-lot-back">
+              <i class="fa-solid fa-rotate-left" style="font-size:12px;"></i> LOT Back
+            </div>
+          </div>
+
+          <!-- Stops (dynamically rendered by renderOverviewQM; static fallback for TRP-2841) -->
+          <div id="ov-stops-list">
+
+            <div class="qm-stop">
+              <div class="qm-stop-head">
+                <div class="qm-stop-badge pu"><span>1</span> Pickup</div>
+                <span style="font-size:12px;color:#374151;font-weight:500;margin-left:4px;">742 Industrial Dr</span>
+                <span class="badge badge-active" style="margin-left:auto">Picked Up</span>
+              </div>
+              <div class="qm-stop-body">
+                <div class="qm-stop-left">
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Shipper</label><div class="qm-val">742 Industrial Dr</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Address</label><div class="qm-val">742 Industrial Dr, Chicago, IL 60601</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>City</label><div class="qm-val">Chicago</div></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                    <div class="qm-f"><label>Phone</label><div class="qm-val placeholder">—</div></div>
+                    <div class="qm-f"><label>Appt Date</label><div class="qm-val">May 2, 2026</div></div>
+                  </div>
+                  <div class="qm-f"><label>Appt Time</label><div class="qm-val">6:00 AM</div></div>
+                </div>
+                <div class="qm-stop-right">
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Load Type</label><div class="qm-val">General</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Equipment Type</label><div class="qm-val">Dry Van 53'</div></div>
+                  <div class="qm-wq-row" style="margin-bottom:8px;">
+                    <div class="qm-f"><label>Weight</label><div class="qm-val">42,000 lbs</div></div>
+                    <div class="qm-f"><label>Quantity</label><div class="qm-val placeholder">—</div></div>
+                  </div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Reference #</label><div class="qm-val">PU-001</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Load Status</label><div class="qm-val">Full</div></div>
+                  <div class="qm-f"><label>Special Instructions</label><div class="qm-val placeholder">—</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qm-stop">
+              <div class="qm-stop-head">
+                <div class="qm-stop-badge dl"><span>2</span> Delivery</div>
+                <span style="font-size:12px;color:#374151;font-weight:500;margin-left:4px;">1500 Mockingbird Ln</span>
+                <span class="badge badge-in-transit" style="margin-left:auto">Pending</span>
+              </div>
+              <div class="qm-stop-body">
+                <div class="qm-stop-left">
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Consignee</label><div class="qm-val">1500 Mockingbird Ln</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Address</label><div class="qm-val">1500 Mockingbird Ln, Dallas, TX 75235</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>City</label><div class="qm-val">Dallas</div></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                    <div class="qm-f"><label>Phone</label><div class="qm-val placeholder">—</div></div>
+                    <div class="qm-f"><label>Appt Date</label><div class="qm-val">May 4, 2026</div></div>
+                  </div>
+                  <div class="qm-f"><label>Appt Time</label><div class="qm-val">2:00 PM</div></div>
+                </div>
+                <div class="qm-stop-right">
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Load Type</label><div class="qm-val">General</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Equipment Type</label><div class="qm-val">Dry Van 53'</div></div>
+                  <div class="qm-wq-row" style="margin-bottom:8px;">
+                    <div class="qm-f"><label>Weight</label><div class="qm-val placeholder">—</div></div>
+                    <div class="qm-f"><label>Quantity</label><div class="qm-val placeholder">—</div></div>
+                  </div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Reference #</label><div class="qm-val">DL-001</div></div>
+                  <div class="qm-f" style="margin-bottom:8px;"><label>Load Status</label><div class="qm-val">Empty</div></div>
+                  <div class="qm-f"><label>Special Instructions</label><div class="qm-val placeholder">—</div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TRACKING ── -->
+      <div id="tab-tracking" class="tab-pane">
+        <div style="border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;margin-bottom:14px">
+          <div class="map-hint"><i class="fa-solid fa-circle-info" style="color:var(--primary)"></i> Click any marker for details &nbsp;·&nbsp; Green = completed &nbsp;·&nbsp; Blue = remaining</div>
+          <div id="tracking-map"></div>
+          <div class="track-stats">
+            <div class="ts"><div class="ts-label">Total Route</div><div class="ts-val">1,148 mi</div></div>
+            <div class="ts"><div class="ts-label">Est. Delivery</div><div class="ts-val">May 4 · 2:00 PM</div></div>
+            <div class="ts"><div class="ts-label">Progress</div><div class="ts-val neutral">~47%</div></div>
+            <div class="ts"><div class="ts-label">Remaining</div><div class="ts-val neutral">~620 mi</div></div>
+          </div>
+        </div>
+        <div class="truck-pos">
+          <div class="truck-pos-av">🚛</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600;color:#1e40af">Current Position: Little Rock, AR</div><div style="font-size:12px;color:var(--text-sm);margin-top:2px">Driver: Robert Chen &nbsp;·&nbsp; Swift Transport &nbsp;·&nbsp; Speed: 62 mph &nbsp;·&nbsp; Last ping: May 3 · 8:00 AM</div></div>
+          <span class="badge badge-active">On Track</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Event</th><th>Location</th><th>Driver Notes</th></tr></thead>
+            <tbody>
+              <tr><td>May 2 · 6:00 AM</td><td><span class="badge badge-info">Arrived</span></td><td>Chicago, IL</td><td>Arrived at pickup, dock check-in complete</td></tr>
+              <tr><td>May 2 · 6:45 AM</td><td><span class="badge badge-active">Departed</span></td><td>Chicago, IL</td><td>Load secured, on-time departure</td></tr>
+              <tr><td>May 2 · 10:20 AM</td><td><span class="badge badge-info">Check-in</span></td><td>Joliet, IL</td><td>I-80 W, traffic clear</td></tr>
+              <tr><td>May 2 · 3:15 PM</td><td><span class="badge badge-info">Check-in</span></td><td>St. Louis, MO</td><td>30-min rest stop, fueled +180 gal</td></tr>
+              <tr><td>May 3 · 8:00 AM</td><td><span class="badge badge-info">Check-in</span></td><td>Little Rock, AR</td><td>Fueling stop, all systems good</td></tr>
+              <tr><td style="color:var(--text-sm)">May 4 · 2:00 PM</td><td><span class="badge badge-secondary">Expected</span></td><td style="color:var(--text-sm)">Dallas, TX</td><td style="color:var(--text-sm)">Estimated delivery window</td></tr>
+            </tbody>
+          </table>
+        <div style="border-top:1px solid #e5e7eb;margin-top:20px;padding-top:20px">
+          <div style="font-size:13px;font-weight:600;color:#374151;margin-bottom:14px"><i class="fa-solid fa-comments" style="color:var(--primary);margin-right:6px"></i>Chat</div>
+          <div style="display:flex;flex-direction:column;gap:12px;max-height:380px;overflow-y:auto;padding:4px 0">
+            <div class="msg"><div class="msg-av" style="background:var(--primary)">JW</div><div><div class="msg-bubble">Hi, just checking on the load status for trip #TRP-2841?</div><div class="msg-time">May 2 · 9:00 AM</div></div></div>
+            <div class="msg own"><div class="msg-av" style="background:#475569">AD</div><div><div class="msg-bubble">Hi James! Robert Chen picked up at 6:45 AM. Currently in transit, estimated delivery May 4th by 2 PM.</div><div class="msg-time">May 2 · 9:02 AM · Seen</div></div></div>
+            <div class="msg"><div class="msg-av" style="background:var(--primary)">JW</div><div><div class="msg-bubble">Perfect, thank you! Is there a tracking link I can share with our warehouse team?</div><div class="msg-time">May 2 · 9:04 AM</div></div></div>
+            <div class="msg own"><div class="msg-av" style="background:#475569">AD</div><div><div class="msg-bubble">Yes, here's the live tracking: track.novacore.io/TRP-2841 — updates every 15 min via ELD.</div><div class="msg-time">May 2 · 9:06 AM · Seen</div></div></div>
+            <div class="msg"><div class="msg-av" style="background:var(--primary)">JW</div><div><div class="msg-bubble">Great, thanks for the update!</div><div class="msg-time">May 2 · 9:07 AM</div></div></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:14px">
+            <input type="text" placeholder="Type a message…" style="flex:1;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13.5px;outline:none" />
+            <button class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Driver Info Modal -->
+  <div id="driver-info-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width:500px">
+      <div class="driver-modal-header">
+        <div class="driver-modal-av" id="dmodal-av" style="background:#f59e0b">RC</div>
+        <div>
+          <div class="driver-modal-name" id="dmodal-name">Robert Chen</div>
+          <div class="driver-modal-sub" id="dmodal-sub">CDL-A · Swift Transport Inc.</div>
+        </div>
+        <button class="modal-close" style="margin-left:auto" onclick="closeDriverModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dinfo-grid">
+          <div class="dinfo-cell"><label>Phone</label><div class="v" id="dmodal-phone">(312) 555-0142</div></div>
+          <div class="dinfo-cell"><label>CDL Class</label><div class="v" id="dmodal-cdl">CDL-A</div></div>
+          <div class="dinfo-cell"><label>Rating</label><div class="v dinfo-rating"><span class="stars" id="dmodal-stars">★★★★★</span><span id="dmodal-rating">4.8</span></div></div>
+          <div class="dinfo-cell"><label>Completed Loads</label><div class="v" id="dmodal-loads">347</div></div>
+          <div class="dinfo-cell"><label>Medical Cert</label><div class="v" id="dmodal-medical">Valid · Jun 10, 2027</div></div>
+          <div class="dinfo-cell"><label>Last DOT Inspection</label><div class="v" id="dmodal-dot">Jan 15, 2026 · Passed</div></div>
+          <div class="dinfo-cell"><label>Carrier</label><div class="v" id="dmodal-carrier">Swift Transport Inc.</div></div>
+          <div class="dinfo-cell"><label>License State</label><div class="v" id="dmodal-state">Illinois</div></div>
+        </div>
+        <div style="border-top:1px solid #e5e7eb;padding-top:16px">
+          <div style="font-size:12px;color:#6b7280;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Tracking</div>
+          <div id="dmodal-track-status" style="margin-bottom:12px">
+            <span class="track-pill track-pill-none"><i class="fa-solid fa-location-dot"></i> Not Started</span>
+          </div>
+          <button class="send-track-btn" id="dmodal-track-btn" onclick="sendTracking()">
+            <i class="fa-solid fa-location-arrow"></i> Send Tracking Request
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Trip Modal -->
+  <div id="cancel-trip-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width:460px">
+      <div class="modal-head">
+        <h3 style="color:#dc2626"><i class="fa-solid fa-triangle-exclamation" style="margin-right:8px"></i>Cancel Trip</h3>
+        <button class="modal-close" onclick="closeCancelModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center;margin-bottom:18px">
+          <div style="width:56px;height:56px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px">🚫</div>
+          <div style="font-size:15px;font-weight:600;color:#111827">Cancel Trip <span id="cancel-trip-id">#TRP-2841</span>?</div>
+          <div style="font-size:13px;color:#6b7280;margin-top:6px">This will cancel the trip and notify all assigned parties. This action requires admin approval.</div>
+        </div>
+        <div class="cancel-status-flow" id="cancel-flow" style="display:none">
+          <span class="cancel-step" id="cstep-1"><i class="fa-solid fa-clock"></i> Waiting for Approval</span>
+          <span style="color:#d1d5db">→</span>
+          <span class="cancel-step" id="cstep-2"><i class="fa-solid fa-circle-check"></i> Approved</span>
+          <span style="color:#d1d5db">→</span>
+          <span class="cancel-step" id="cstep-3"><i class="fa-solid fa-ban"></i> Cancelled</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-modal-no" onclick="closeCancelModal()">No, Keep Trip</button>
+        <button class="btn" id="cancel-modal-yes" onclick="confirmCancelTrip()" style="background:#dc2626;color:#fff;border:none"><i class="fa-solid fa-xmark"></i> Yes, Cancel Trip</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Inline overview edit bar -->
+<div id="ov-edit-bar">
+  <i class="fa-solid fa-pen" style="color:#2563eb;font-size:14px;flex-shrink:0"></i>
+  <span style="font-size:13px;font-weight:500;color:#374151">Editing trip details</span>
+  <div style="flex:1"></div>
+  <button class="btn btn-secondary" onclick="discardOverviewEdit()">Discard</button>
+  <button class="btn btn-primary" onclick="saveOverviewEdit()"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+</div>
+
+</div><!-- /view-section -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     FORM MODE  (create / edit)
+══════════════════════════════════════════════════════ -->
+<div id="form-section" class="page-content qm-page" style="display:none">
+<div class="qm-wrap">
+
+  <!-- ── Title bar ── -->
+  <div class="qm-head">
+    <h2 class="qm-h2" id="qm-form-title">Edit Trip</h2>
+    <div style="display:flex;gap:8px;">
+      <button class="qm-btn-cancel2" onclick="cancelForm()">Cancel</button>
+      <button class="qm-btn-save" onclick="handleFormAction()">Save</button>
+    </div>
+  </div>
+
+  <!-- ── Booked For ── -->
+  <div class="qm-card">
+    <div class="qm-f" style="max-width:360px;">
+      <label>Booked For <span class="qm-req">*</span></label>
+      <select id="qm-booked-for">
+        <option>STRAIGHT CARGO LLC</option>
+        <option>NovaCORE Freight</option>
+        <option>Swift Transport Inc.</option>
+        <option>MegaTrade LLC</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ── Bill To / Remit / Shipment Type ── -->
+  <div class="qm-card">
+    <div class="qm-grid-3">
+      <div class="qm-f">
+        <label>Bill To (Booked From) <span class="qm-req">*</span></label>
+        <div class="qm-input-wrap">
+          <input type="text" id="qm-bill-to" value="Nolan Transportation Group" />
+          <button class="qm-x-abs" onclick="this.previousElementSibling.value=''">×</button>
+        </div>
+      </div>
+      <div class="qm-f">
+        <label>Remit Payment To <span class="qm-req">*</span></label>
+        <div class="qm-input-wrap">
+          <input type="text" id="qm-remit" value="RTS" />
+          <button class="qm-x-abs" onclick="this.previousElementSibling.value=''">×</button>
+        </div>
+      </div>
+      <div class="qm-f">
+        <label>Shipment Type <span class="qm-req">*</span></label>
+        <div class="qm-input-wrap">
+          <input type="text" id="qm-shipment-type" value="Full Truckload" />
+          <button class="qm-x-abs" onclick="this.previousElementSibling.value=''">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Representative / Booked By ── -->
+  <div class="qm-card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="qm-f">
+        <label>Representative</label>
+        <select id="qm-rep">
+          <option value="">Select Representative</option>
+          <option>Terry Wilson</option><option>John Smith</option><option>Maria Davis</option>
+        </select>
+      </div>
+      <div class="qm-f">
+        <label>Booked By <span class="qm-req">*</span></label>
+        <div class="qm-input-wrap">
+          <input type="text" id="qm-booked-by" value="Terry Wilson" />
+          <button class="qm-x-abs" onclick="this.previousElementSibling.value=''">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Reference / Payments / Total+Docs ── -->
+  <div class="qm-card" style="padding:0;overflow:hidden;">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
+
+      <!-- Reference #'s -->
+      <div style="padding:14px 16px;border-right:1px solid #e5e7eb;">
+        <div class="qm-sec-title">Reference #'s</div>
+        <div class="qm-f" style="margin-bottom:9px;">
+          <label>Reference # <span class="qm-req">*</span></label>
+          <input type="text" id="qm-ref" value="8739268" />
+        </div>
+        <div class="qm-f" style="margin-bottom:9px;">
+          <label>PO #</label>
+          <input type="text" id="qm-po" placeholder="Enter Reference #" />
+        </div>
+        <div class="qm-f">
+          <label>Other #</label>
+          <input type="text" id="qm-other-ref" placeholder="Enter Reference #" />
+        </div>
+      </div>
+
+      <!-- Payments -->
+      <div style="padding:14px 16px;border-right:1px solid #e5e7eb;">
+        <div class="qm-sec-title">Payments</div>
+        <div class="qm-f">
+          <label>Hauling Rate <span class="qm-req">*</span></label>
+          <div class="qm-dollar-wrap">
+            <span class="qm-dollar">$</span>
+            <input type="number" id="qm-rate" value="6800" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Rates + Documents -->
+      <div style="padding:14px 16px;">
+        <div class="qm-total-box">
+          <div class="qm-total-head">Total Rates</div>
+          <div class="qm-total-row">
+            <span class="qm-total-amt" id="qm-inv-total">$6,800.00</span>
+            <span class="qm-total-tag">Invoicing</span>
+          </div>
+          <div class="qm-total-row">
+            <span class="qm-total-amt" id="qm-asgn-total">$6,800.00</span>
+            <span class="qm-total-tag">Assignees</span>
+          </div>
+        </div>
+        <div class="qm-sec-title">Documents</div>
+        <div class="qm-doc-row">
+          <span class="qm-doc-lbl">Rate Confirmation</span>
+          <div class="qm-doc-val">
+            <span>Load-47782...</span>
+            <span class="pdf-chip">PDF</span>
+          </div>
+          <label class="qm-upload-btn" title="Upload"><i class="fa-solid fa-arrow-up-from-bracket"></i><input type="file" style="display:none" accept=".pdf,.png,.jpg" /></label>
+        </div>
+        <div class="qm-doc-row">
+          <span class="qm-doc-lbl">BOL/POD</span>
+          <span class="qm-doc-val qm-doc-gray">Upload BOL/POD Files</span>
+          <label class="qm-upload-btn" title="Upload"><i class="fa-solid fa-arrow-up-from-bracket"></i><input type="file" style="display:none" accept=".pdf,.png,.jpg" /></label>
+        </div>
+        <div class="qm-doc-row">
+          <span class="qm-doc-lbl">Other Files</span>
+          <span class="qm-doc-val qm-doc-gray">Upload Other Files</span>
+          <label class="qm-upload-btn" title="Upload"><i class="fa-solid fa-arrow-up-from-bracket"></i><input type="file" style="display:none" /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Trip Type Bar ── -->
+  <div class="qm-type-bar" id="qm-type-bar">
+    <label class="qm-type-opt" onclick="qmSelectType(this)">
+      <input type="radio" class="qm-type-radio" name="qm-dir" value="one-way" checked /> One Way
+    </label>
+    <label class="qm-type-opt" onclick="qmSelectType(this)">
+      <input type="radio" class="qm-type-radio" name="qm-dir" value="round-trip" /> Round Trip
+    </label>
+    <label class="qm-type-opt qm-sel" id="qm-solo-lbl" onclick="qmSelectDriverType(this)">
+      <input type="radio" class="qm-type-radio" name="qm-drv" value="solo" checked /> Solo
+    </label>
+    <label class="qm-type-opt" id="qm-team-lbl" onclick="qmSelectDriverType(this)">
+      <input type="radio" class="qm-type-radio" name="qm-drv" value="team" /> Team
+    </label>
+    <label class="qm-type-opt" onclick="qmSelectType(this)">
+      <input type="radio" class="qm-type-radio" name="qm-dir" value="lot-back" /> LOT Back
+    </label>
+  </div>
+
+  <!-- ── Stops List ── -->
+  <div id="qm-stops-list"></div>
+
+  <!-- ── Bottom Bar ── -->
+  <div class="qm-bottom-bar">
+    <button class="qm-btn-add-pu" onclick="qmAddStop('pickup')"><i class="fa-solid fa-plus"></i> Add Pickup</button>
+    <button class="qm-btn-add-dl" onclick="qmAddStop('delivery')"><i class="fa-solid fa-plus"></i> Add Delivery</button>
+    <div style="flex:1;"></div>
+    <button class="qm-btn-cancel2" onclick="cancelForm()">Cancel</button>
+    <button class="qm-btn-save" onclick="handleFormAction()">Save</button>
+  </div>
+
+</div>
+</div><!-- /form-section -->
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════════════
+   TRIPS DATABASE
+═══════════════════════════════════════════════ */
+const TRIPS_DB = {
+  'TRP-2841': {
+    id:'TRP-2841', customer:'Amazon Logistics', loadId:'LD-45011', createdBy:'Admin Dispatcher',
+    carrier:'Swift Transport Inc.', carrierId:1, driver:'Robert Chen', driverId:7,
+    truck:"Dry Van 53' · Unit 001", trailer:'TR-4421', rate:2450, hauling:2200,
+    status:'in-transit', isTender:true, boardType:'bidding', biddingType:'bid',
+    origin:'Chicago, IL', destination:'Dallas, TX', distance:'1,148 mi', eta:'17h 30m',
+    ref:'REF-2841', po:'PO-9876', other:'', cargo:'General', truckType:"Dry Van 53'",
+    weight:'42,000', volume:'86',
+    stops:[
+      { type:'pickup',   location:'742 Industrial Dr, Chicago, IL 60601',    t1:'2026-05-02T06:00', t2:'2026-05-02T06:45', wt:'42,000 lbs', st:'Full',  ref:'PU-001', badgeText:'Picked Up', badgeCls:'badge-active' },
+      { type:'delivery', location:'1500 Mockingbird Ln, Dallas, TX 75235',   t1:'2026-05-04T14:00', t2:'',                  wt:'—',          st:'Empty', ref:'DL-001', badgeText:'Pending',   badgeCls:'badge-in-transit' }
+    ],
+    tender:{
+      status:'open', postDate:'2026-05-02T09:00', opensAt:'2026-05-02T09:00', closesAt:'2026-05-04T09:00',
+      duration:'48 hours', autoAward:true, autoAwardRules:['lowest-bid'], awardedCarrier:null,
+      bids:[
+        {id:1,carrier:'Werner Enterprises',carrierId:3,initials:'WE',color:'#7c3aed',driver:'Tom Rivera',   truck:"Dry Van 53'",trailer:'TR-8821',amount:2200,estPickup:'2026-05-05T07:00',rating:4.8,completedLoads:412,note:'Available immediately, can pick up early if needed.',submittedAt:'2026-05-02T10:15',status:'pending'},
+        {id:2,carrier:'JB Hunt Transport',  carrierId:2,initials:'JH',color:'#2563eb',driver:'Alex Kim',    truck:"Dry Van 53'",trailer:'TR-6614',amount:2350,estPickup:'2026-05-05T08:00',rating:4.9,completedLoads:634,note:'',                                              submittedAt:'2026-05-02T11:30',status:'pending'},
+        {id:3,carrier:'Knight-Swift',       carrierId:4,initials:'KS',color:'#0891b2',driver:'David Park',  truck:"Dry Van 53'",trailer:'TR-4492',amount:2100,estPickup:'2026-05-05T09:00',rating:4.5,completedLoads:289,note:'Preferred route, competitive price.',           submittedAt:'2026-05-02T12:45',status:'pending'}
+      ]
+    }
+  },
+  'TRP-2840': {
+    id:'TRP-2840', customer:'Walmart Supply', loadId:'LD-44920', createdBy:'Admin Dispatcher',
+    carrier:'Werner Enterprises', carrierId:3, driver:'Maria Garcia', driverId:10,
+    truck:"Reefer 48' · Unit 012", trailer:'TR-1120', rate:1820, hauling:1680,
+    status:'delivered', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Memphis, TN', destination:'Atlanta, GA', distance:'396 mi', eta:'5h 45m',
+    ref:'REF-2840', po:'PO-7214', other:'', cargo:'Refrigerated', truckType:"Reefer 48'",
+    weight:'38,500', volume:'72',
+    stops:[
+      { type:'pickup',   location:'2300 Lamar Ave, Memphis, TN 38114',         t1:'2026-05-01T05:30', t2:'2026-05-01T06:10', wt:'38,500 lbs', st:'Full',     ref:'PU-440', badgeText:'Picked Up',  badgeCls:'badge-active' },
+      { type:'delivery', location:'1800 Fulton Industrial Blvd, Atlanta, GA 30336', t1:'2026-05-02T11:00', t2:'2026-05-02T11:55', wt:'38,500 lbs', st:'Empty', ref:'DL-440', badgeText:'Delivered', badgeCls:'badge-active' }
+    ]
+  },
+  'TRP-2839': {
+    id:'TRP-2839', customer:'Home Depot', loadId:'LD-44807', createdBy:'Admin Dispatcher',
+    carrier:'JB Hunt', carrierId:2, driver:'Alex Kim', driverId:8,
+    truck:"Flatbed 48' · Unit 004", trailer:'TR-2281', rate:1340, hauling:1200,
+    status:'delivered', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Phoenix, AZ', destination:'Los Angeles, CA', distance:'372 mi', eta:'5h 20m',
+    ref:'REF-2839', po:'PO-6801', other:'', cargo:'Building Materials', truckType:"Flatbed 48'",
+    weight:'44,000', volume:'90',
+    stops:[
+      { type:'pickup',   location:'4710 E Washington St, Phoenix, AZ 85034',     t1:'2026-05-01T07:00', t2:'2026-05-01T07:45', wt:'44,000 lbs', st:'Full',  ref:'PU-389', badgeText:'Picked Up',  badgeCls:'badge-active' },
+      { type:'delivery', location:'12400 S Garfield Ave, Los Angeles, CA 90242', t1:'2026-05-02T12:00', t2:'2026-05-02T12:40', wt:'—',          st:'Empty', ref:'DL-389', badgeText:'Delivered', badgeCls:'badge-active' }
+    ]
+  },
+  'TRP-2838': {
+    id:'TRP-2838', customer:'Target Corp', loadId:'LD-44695', createdBy:'Admin Dispatcher',
+    carrier:'Knight-Swift', carrierId:4, driver:'David Park', driverId:12,
+    truck:"Dry Van 53' · Unit 008", trailer:'TR-6612', rate:3200, hauling:2900,
+    status:'disputed', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Columbus, OH', destination:'New York, NY', distance:'503 mi', eta:'7h 20m',
+    ref:'REF-2838', po:'PO-5542', other:'', cargo:'General', truckType:"Dry Van 53'",
+    weight:'41,000', volume:'84',
+    stops:[
+      { type:'pickup',   location:'3500 Morse Rd, Columbus, OH 43231',         t1:'2026-04-30T08:00', t2:'2026-04-30T08:55', wt:'41,000 lbs', st:'Full',  ref:'PU-288', badgeText:'Picked Up', badgeCls:'badge-active' },
+      { type:'delivery', location:'550 West 33rd St, New York, NY 10001',       t1:'2026-05-02T15:00', t2:'',                  wt:'—',          st:'Empty', ref:'DL-288', badgeText:'Disputed', badgeCls:'badge-disputed' }
+    ]
+  },
+  'TRP-2837': {
+    id:'TRP-2837', customer:'Costco Wholesale', loadId:'LD-44580', createdBy:'Admin Dispatcher',
+    carrier:'Old Dominion', carrierId:5, driver:'Lisa Johnson', driverId:13,
+    truck:"Dry Van 53' · Unit 011", trailer:'TR-3310', rate:680, hauling:580,
+    status:'cancelled', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Seattle, WA', destination:'Portland, OR', distance:'174 mi', eta:'2h 40m',
+    ref:'REF-2837', po:'PO-4411', other:'', cargo:'General', truckType:"Dry Van 53'",
+    weight:'22,000', volume:'45',
+    stops:[
+      { type:'pickup',   location:'999 Lake Washington Blvd, Seattle, WA 98122',   t1:'2026-04-30T09:00', t2:'', wt:'—', st:'—', ref:'PU-237', badgeText:'Cancelled', badgeCls:'badge-cancelled' },
+      { type:'delivery', location:'8800 N Burgard Rd, Portland, OR 97203',         t1:'2026-04-30T12:00', t2:'', wt:'—', st:'—', ref:'DL-237', badgeText:'Cancelled', badgeCls:'badge-cancelled' }
+    ]
+  },
+  'TRP-2836': {
+    id:'TRP-2836', customer:'Kroger Co.', loadId:'LD-44460', createdBy:'Admin Dispatcher',
+    carrier:'Swift Transport Inc.', carrierId:1, driver:'Sarah Patel', driverId:9,
+    truck:"Reefer 53' · Unit 003", trailer:'TR-9901', rate:1100, hauling:980,
+    status:'delivered', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Cincinnati, OH', destination:'Nashville, TN', distance:'267 mi', eta:'3h 55m',
+    ref:'REF-2836', po:'PO-3980', other:'', cargo:'Refrigerated', truckType:"Reefer 53'",
+    weight:'36,000', volume:'68',
+    stops:[
+      { type:'pickup',   location:'1400 Harrison Ave, Cincinnati, OH 45214',  t1:'2026-04-29T06:00', t2:'2026-04-29T06:40', wt:'36,000 lbs', st:'Full',  ref:'PU-136', badgeText:'Picked Up',  badgeCls:'badge-active' },
+      { type:'delivery', location:'3200 Gallatin Pike, Nashville, TN 37216',  t1:'2026-04-30T10:00', t2:'2026-04-30T10:35', wt:'—',          st:'Empty', ref:'DL-136', badgeText:'Delivered', badgeCls:'badge-active' }
+    ]
+  },
+  'TRP-2835': {
+    id:'TRP-2835', customer:'Best Buy', loadId:'LD-44340', createdBy:'Admin Dispatcher',
+    carrier:'Werner Enterprises', carrierId:3, driver:'Tom Rivera', driverId:11,
+    truck:"Dry Van 53' · Unit 006", trailer:'TR-5540', rate:2100, hauling:1900,
+    status:'in-transit', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Minneapolis, MN', destination:'Denver, CO', distance:'920 mi', eta:'13h 10m',
+    ref:'REF-2835', po:'PO-3310', other:'', cargo:'Electronics', truckType:"Dry Van 53'",
+    weight:'39,000', volume:'80',
+    stops:[
+      { type:'pickup',   location:'1000 Lake St, Minneapolis, MN 55408',   t1:'2026-04-29T07:00', t2:'2026-04-29T07:50', wt:'39,000 lbs', st:'Full',  ref:'PU-035', badgeText:'Picked Up', badgeCls:'badge-active' },
+      { type:'delivery', location:'4400 E 48th Ave, Denver, CO 80216',     t1:'2026-05-01T20:00', t2:'',                  wt:'—',          st:'Empty', ref:'DL-035', badgeText:'Pending',   badgeCls:'badge-in-transit' }
+    ]
+  },
+  'TRP-2834': {
+    id:'TRP-2834', customer:"Lowe's Companies", loadId:'LD-44210', createdBy:'Admin Dispatcher',
+    carrier:'JB Hunt', carrierId:2, driver:'Mike Torres', driverId:8,
+    truck:"Flatbed 40' · Unit 002", trailer:'TR-7720', rate:1750, hauling:1580,
+    status:'delivered', isTender:false, boardType:'book-now', biddingType:'',
+    origin:'Charlotte, NC', destination:'Miami, FL', distance:'652 mi', eta:'9h 30m',
+    ref:'REF-2834', po:'PO-2240', other:'', cargo:'Building Materials', truckType:"Flatbed 40'",
+    weight:'43,000', volume:'88',
+    stops:[
+      { type:'pickup',   location:'7800 University City Blvd, Charlotte, NC 28213', t1:'2026-04-28T06:30', t2:'2026-04-28T07:15', wt:'43,000 lbs', st:'Full',  ref:'PU-834', badgeText:'Picked Up',  badgeCls:'badge-active' },
+      { type:'delivery', location:'9000 NW 79th Ave, Miami, FL 33166',             t1:'2026-04-30T16:00', t2:'2026-04-30T16:45', wt:'—',          st:'Empty', ref:'DL-834', badgeText:'Delivered', badgeCls:'badge-active' }
+    ]
+  },
+  'TRP-2842': {
+    id:'TRP-2842', customer:'Target Corp', loadId:'LD-45120', createdBy:'Admin Dispatcher',
+    carrier:'—', carrierId:null, driver:'—', driverId:null,
+    truck:'—', trailer:'—', rate:null, hauling:null,
+    status:'bidding-open', isTender:true, boardType:'bidding', biddingType:'bid',
+    origin:'Chicago, IL', destination:'Houston, TX', distance:'1,089 mi', eta:'15h 40m',
+    ref:'—', po:'—', other:'', cargo:'General', truckType:"Dry Van 53'",
+    weight:'40,000', volume:'82',
+    stops:[
+      { type:'pickup',   location:'600 W Fulton St, Chicago, IL 60661',    t1:'2026-05-05T08:00', t2:'', wt:'40,000 lbs', st:'Full',  ref:'—', badgeText:'Scheduled', badgeCls:'badge-pending' },
+      { type:'delivery', location:'1200 E T C Jester Blvd, Houston, TX 77008', t1:'2026-05-08T14:00', t2:'', wt:'—', st:'Empty', ref:'—', badgeText:'Scheduled', badgeCls:'badge-pending' }
+    ],
+    tender:{
+      status:'open', postDate:'2026-05-02T08:00', opensAt:'2026-05-02T08:00', closesAt:'2026-05-04T09:00',
+      duration:'49 hours', autoAward:true, autoAwardRules:['lowest-bid'], awardedCarrier:null, bids:[]
+    }
+  },
+  'TRP-2843': {
+    id:'TRP-2843', customer:"Lowe's Companies", loadId:'LD-45190', createdBy:'Admin Dispatcher',
+    carrier:'—', carrierId:null, driver:'—', driverId:null,
+    truck:'—', trailer:'—', rate:null, hauling:null,
+    status:'scheduled', isTender:true, boardType:'bidding', biddingType:'bid',
+    origin:'Atlanta, GA', destination:'Charlotte, NC', distance:'245 mi', eta:'3h 35m',
+    ref:'—', po:'—', other:'', cargo:'Building Materials', truckType:"Flatbed 48'",
+    weight:'42,000', volume:'86',
+    stops:[
+      { type:'pickup',   location:'1800 Marietta Blvd NW, Atlanta, GA 30318',  t1:'2026-05-07T09:00', t2:'', wt:'42,000 lbs', st:'Full',  ref:'—', badgeText:'Scheduled', badgeCls:'badge-pending' },
+      { type:'delivery', location:'3701 I-85 Service Rd N, Charlotte, NC 28206',t1:'2026-05-09T12:30', t2:'', wt:'—',          st:'Empty', ref:'—', badgeText:'Scheduled', badgeCls:'badge-pending' }
+    ],
+    tender:{
+      status:'scheduled', postDate:'2026-05-03T08:00', opensAt:'2026-05-05T08:00', closesAt:'2026-05-06T08:00',
+      duration:'24 hours', autoAward:false, autoAwardRules:[], awardedCarrier:null, bids:[]
+    }
+  }
+};
+
+/* ═══════════════════════════════════════════════
+   DRIVERS DATABASE
+═══════════════════════════════════════════════ */
+const DRIVERS_DB = {
+  7:  { name:'Robert Chen',   initials:'RC', color:'#f59e0b', cdl:'CDL-A', carrier:'Swift Transport Inc.', phone:'(312) 555-0142', rating:4.8, loads:347, medical:'Valid · Jun 10, 2027',  dot:'Jan 15, 2026 · Passed', state:'Illinois' },
+  8:  { name:'Alex Kim',      initials:'AK', color:'#06b6d4', cdl:'CDL-A', carrier:'JB Hunt Transport',    phone:'(602) 555-0289', rating:4.9, loads:521, medical:'Valid · Mar 22, 2027',  dot:'Feb 10, 2026 · Passed', state:'Arizona' },
+  9:  { name:'Sarah Patel',   initials:'SP', color:'#8b5cf6', cdl:'CDL-B', carrier:'Swift Transport Inc.', phone:'(513) 555-0371', rating:4.6, loads:188, medical:'Expires Jun 10, 2026',  dot:'Dec 5, 2025 · Passed',  state:'Ohio' },
+  10: { name:'Maria Garcia',  initials:'MG', color:'#10b981', cdl:'CDL-A', carrier:'Werner Enterprises',   phone:'(901) 555-0194', rating:4.7, loads:402, medical:'Valid · Nov 30, 2027',  dot:'Mar 1, 2026 · Passed',  state:'Tennessee' },
+  11: { name:'Tom Rivera',    initials:'TR', color:'#6366f1', cdl:'CDL-A', carrier:'Werner Enterprises',   phone:'(612) 555-0458', rating:4.8, loads:376, medical:'Valid · Aug 14, 2027',  dot:'Jan 28, 2026 · Passed', state:'Minnesota' },
+  12: { name:'David Park',    initials:'DP', color:'#ec4899', cdl:'CDL-A', carrier:'Knight-Swift',         phone:'(614) 555-0267', rating:4.5, loads:261, medical:'Valid · Apr 5, 2027',   dot:'Nov 20, 2025 · Passed', state:'Ohio' },
+  13: { name:'Lisa Johnson',  initials:'LJ', color:'#14b8a6', cdl:'CDL-A', carrier:'Old Dominion Freight', phone:'(206) 555-0339', rating:4.7, loads:318, medical:'Valid · Sep 18, 2027',  dot:'Feb 22, 2026 · Passed', state:'Washington' }
+};
+
+/* ═══════════════════════════════════════════════
+   CURRENT TRIP STATE
+═══════════════════════════════════════════════ */
+var currentTripId = null;
+var currentTripData = null;
+var trackingStatus = 'none'; // none | waiting | active
+
+/* ═══════════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════════ */
+const MODES = { VIEW: 'view', CREATE: 'create', EDIT: 'edit' };
+let currentMode = MODES.VIEW;
+const TRUCK_AVG_SPEED_KMH = 80;
+
+const CARRIER_LIST = [
+  { id:1,  name:'Swift Transport Inc.',   type:'carrier', mc:'MC-711230',                  initials:'ST', color:'#16a34a' },
+  { id:2,  name:'JB Hunt Transport',      type:'carrier', mc:'MC-523456',                  initials:'JH', color:'#2563eb' },
+  { id:3,  name:'Werner Enterprises',     type:'carrier', mc:'MC-401982',                  initials:'WE', color:'#7c3aed' },
+  { id:4,  name:'Knight-Swift',           type:'carrier', mc:'MC-612345',                  initials:'KS', color:'#0891b2' },
+  { id:5,  name:'Old Dominion Freight',   type:'carrier', mc:'MC-284901',                  initials:'OD', color:'#d97706' },
+  { id:6,  name:'Pacific Star Logistics', type:'carrier', mc:'MC-610234',                  initials:'PS', color:'#dc2626' },
+  { id:7,  name:'Robert Chen',            type:'driver',  mc:'CDL-A · Swift Transport',   initials:'RC', color:'#f59e0b' },
+  { id:8,  name:'Alex Kim',               type:'driver',  mc:'CDL-A · JB Hunt',           initials:'AK', color:'#06b6d4' },
+  { id:9,  name:'Sarah Patel',            type:'driver',  mc:'CDL-B · Swift Transport',   initials:'SP', color:'#8b5cf6' },
+  { id:10, name:'Maria Garcia',           type:'driver',  mc:'CDL-A · Werner Enterprises',initials:'MG', color:'#10b981' },
+  { id:11, name:'Tom Rivera',             type:'driver',  mc:'CDL-A · Werner Enterprises',initials:'TR', color:'#6366f1' },
+  { id:12, name:'David Park',             type:'driver',  mc:'CDL-A · Knight-Swift',      initials:'DP', color:'#ec4899' },
+  { id:13, name:'Lisa Johnson',           type:'driver',  mc:'CDL-A · Old Dominion',      initials:'LJ', color:'#14b8a6' },
+];
+
+const COMPANY_TRUCKS = [
+  { id:'TRK-001', label:"Dry Van 53' · Unit 001 · IL-4829X",  type:"Dry Van 53'",   unit:'001', plate:'IL-4829X' },
+  { id:'TRK-002', label:"Dry Van 53' · Unit 002 · IL-7731Z",  type:"Dry Van 53'",   unit:'002', plate:'IL-7731Z' },
+  { id:'TRK-003', label:"Reefer 53' · Unit 003 · TX-8820B",   type:"Reefer 53'",    unit:'003', plate:'TX-8820B' },
+  { id:'TRK-004', label:"Flatbed 48' · Unit 004 · IL-3301M",  type:"Flatbed 48'",   unit:'004', plate:'IL-3301M' },
+  { id:'TRK-005', label:"Step Deck 48' · Unit 005 · MN-5510K",type:"Step Deck 48'", unit:'005', plate:'MN-5510K' },
+  { id:'TRK-006', label:"Dry Van 53' · Unit 006 · OH-9924T",  type:"Dry Van 53'",   unit:'006', plate:'OH-9924T' },
+];
+
+const LOAD_STATUS_OPTIONS = `
+  <option value="full">Full</option>
+  <option value="partial">Partial</option>
+  <option value="empty">Empty</option>
+  <option value="without-trailer">Without Trailer</option>
+  <option value="trailer-move">Trailer Move</option>
+`;
+
+const TRIP_DATA = {
+  customer:'Amazon Logistics', loadId:'LD-45011', createdBy:'Admin Dispatcher', carrierId:1,
+  stops:[
+    { type:'pickup',   location:'742 Industrial Dr, Chicago, IL 60601',      t1:'2026-05-02T06:00', t2:'2026-05-02T06:45', wt:'42', st:'full',  ref:'PU-001' },
+    { type:'delivery', location:'1500 Mockingbird Ln, Dallas, TX 75235',     t1:'2026-05-04T14:00', t2:'',                  wt:'',   st:'empty', ref:'DL-001' }
+  ],
+  ref:'REF-2841', po:'PO-9876', other:'',
+  rate:'2200', accessorials:'Fuel Surcharge', verifyFee:'30',
+  tripDir:'one-way', tripDrv:'solo', lotBack:false,
+  boardType:'bidding', biddingType:'bid',
+  cargo:'General', truck:'Dry Van', weight:'42', volume:'86',
+  tender:{
+    status:'open',
+    postDate:'2026-05-02T09:00',
+    opensAt:'2026-05-02T09:00',
+    closesAt:'2026-05-04T09:00',
+    duration:'48 hours',
+    autoAward:true,
+    autoAwardRules:['lowest-bid'],
+    awardedCarrier:null,
+    bids:[
+      {id:1,carrier:'Werner Enterprises',carrierId:3,initials:'WE',color:'#7c3aed',driver:'Tom Rivera',truck:"Dry Van 53'",trailer:'TR-8821',amount:2200,estPickup:'2026-05-05T07:00',rating:4.8,completedLoads:412,note:'Available immediately, can pick up early if needed.',submittedAt:'2026-05-02T10:15',status:'pending'},
+      {id:2,carrier:'JB Hunt Transport',carrierId:2,initials:'JH',color:'#2563eb',driver:'Alex Kim',truck:"Dry Van 53'",trailer:'TR-6614',amount:2350,estPickup:'2026-05-05T08:00',rating:4.9,completedLoads:634,note:'',submittedAt:'2026-05-02T11:30',status:'pending'},
+      {id:3,carrier:'Knight-Swift',carrierId:4,initials:'KS',color:'#0891b2',driver:'David Park',truck:"Dry Van 53'",trailer:'TR-4492',amount:2100,estPickup:'2026-05-05T09:00',rating:4.5,completedLoads:289,note:'Preferred route, competitive price.',submittedAt:'2026-05-02T12:45',status:'pending'}
+    ]
+  }
+};
+
+/* ═══════════════════════════════════════════════
+   TRIP LOADING FROM URL PARAM
+═══════════════════════════════════════════════ */
+function loadCurrentTrip() {
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id');
+  if (!id) return; // no id = default static TRP-2841 state
+
+  // Check static DB first
+  var trip = TRIPS_DB[id] || null;
+
+  // Fallback: check localStorage created trips
+  if (!trip) {
+    var created = JSON.parse(localStorage.getItem('nova_created_trips') || '[]');
+    var found = created.find(function(t){ return t.id === id; });
+    if (found) {
+      trip = buildTripFromCreated(found);
+    }
+  }
+
+  if (!trip) {
+    document.getElementById('view-trip-id').textContent = 'Trip #' + id + ' — Not Found';
+    return;
+  }
+
+  // Override status with localStorage if user changed it
+  var storedStatus = localStorage.getItem('nova_trip_status_' + id);
+  if (storedStatus) trip.status = storedStatus;
+
+  currentTripId = id;
+  currentTripData = trip;
+  renderTripView(trip);
+}
+
+function buildTripFromCreated(t) {
+  // Build a minimal trip object from localStorage created trip
+  return {
+    id: t.id,
+    customer: t.customer || '—',
+    loadId: '—', createdBy: 'Admin Dispatcher',
+    carrier: t.carrier || '—', carrierId: null,
+    driver: '—', driverId: null,
+    truck: t.truck || '—', trailer: '—',
+    rate: t.rate ? parseFloat(t.rate) : null, hauling: null,
+    status: t.isTender ? 'bidding-open' : 'pending',
+    isTender: t.isTender || false,
+    boardType: t.boardType || 'book-now', biddingType: t.biddingType || '',
+    origin: t.origin || '—', destination: t.destination || '—',
+    distance: '—', eta: '—',
+    ref: '—', po: '—', other: '',
+    cargo: '—', truckType: t.truck || '—', weight: '—', volume: '—',
+    stops: [
+      { type:'pickup',   location: t.origin || '—',      t1: t.pickup || '',   t2: '', wt:'—', st:'—', ref:'—', badgeText:'Scheduled', badgeCls:'badge-pending' },
+      { type:'delivery', location: t.destination || '—', t1: t.delivery || '', t2: '', wt:'—', st:'—', ref:'—', badgeText:'Scheduled', badgeCls:'badge-pending' }
+    ],
+    tender: t.isTender ? { status:'open', postDate: t.createdAt, opensAt: t.createdAt, closesAt: '', duration:'—', autoAward:false, autoAwardRules:[], awardedCarrier:null, bids:[] } : null
+  };
+}
+
+function fmtDateTime(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) + ' · ' + d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+
+function renderTripView(trip) {
+  // Clear any existing tender locks first so elements are restored to original HTML
+  // before we overwrite them with new trip data
+  IS_TENDER = false;
+  applyTenderVisibility();   // restores any saved dataset.orig content
+
+  // ── Status badge config ──
+  var STATUS_CFG = {
+    'in-transit':   { cls:'badge-in-transit',      text:'In Transit' },
+    'delivered':    { cls:'badge-delivered',        text:'Delivered' },
+    'cancelled':    { cls:'badge-cancelled',        text:'Cancelled' },
+    'disputed':     { cls:'badge-disputed',         text:'Disputed' },
+    'pending':      { cls:'badge-pending',          text:'Pending' },
+    'booked':       { cls:'badge-active',           text:'Booked' },
+    'awarded':      { cls:'badge-tender-awarded',   text:'Awarded' },
+    'bidding-open': { cls:'badge-tender-open',      text:'Bidding Open' },
+    'scheduled':    { cls:'badge-tender-scheduled', text:'Scheduled' }
+  };
+  var sc = STATUS_CFG[trip.status] || { cls:'badge-pending', text: trip.status || 'Unknown' };
+
+  // ── Detail header ──
+  var tripIdEl = document.getElementById('view-trip-id');
+  if (tripIdEl) tripIdEl.textContent = 'Trip #' + trip.id;
+
+  var mainBadge = document.getElementById('trip-main-badge');
+  if (mainBadge) { mainBadge.className = 'badge ' + sc.cls; mainBadge.textContent = sc.text; }
+
+  var typeBadge = document.getElementById('view-type-badge');
+  if (typeBadge) {
+    if (trip.isTender) { typeBadge.className = 'badge badge-type-tender'; typeBadge.textContent = 'Tender · Bid'; }
+    else { typeBadge.className = 'badge badge-type-regular'; typeBadge.textContent = 'Regular'; }
+  }
+
+  var subEl = document.getElementById('view-trip-sub');
+  if (subEl) subEl.innerHTML = trip.origin + ' &nbsp;→&nbsp; ' + trip.destination + ' &nbsp;·&nbsp; ' + trip.distance + ' &nbsp;·&nbsp; ' + trip.truckType;
+
+  // Meta items
+  setText('meta-customer', trip.customer);
+  setText('meta-carrier', trip.carrier !== '—' ? trip.carrier : 'Unassigned');
+  setText('meta-driver', trip.driver !== '—' ? trip.driver : 'Unassigned');
+  setText('meta-rate', trip.rate ? '$' + trip.rate.toLocaleString() : '—');
+  setText('meta-pickup', trip.stops && trip.stops[0] ? fmtDate(trip.stops[0].t1) : '—');
+
+  // Breadcrumb
+  var crumb = document.getElementById('tb-crumb');
+  if (crumb) crumb.textContent = '#' + trip.id;
+
+  // Cancel trip ID in modal
+  setText('cancel-trip-id', '#' + trip.id);
+
+
+
+  // Show/hide cancel button for non-cancelled trips
+  var cancelBtn = document.getElementById('btn-cancel-trip');
+  if (cancelBtn) cancelBtn.style.display = (trip.status === 'cancelled' || trip.status === 'delivered') ? 'none' : '';
+
+  // ── Route stats ──
+  setText('view-distance', trip.distance);
+  setText('view-eta', trip.eta);
+  setText('view-stops-count', trip.stops ? trip.stops.length : '2');
+
+  // ── Stops ──
+  if (trip.stops && trip.stops.length >= 1) {
+    var s1 = trip.stops[0];
+    setText('stop1-loc', s1.location);
+    setText('stop1-t1', fmtDateTime(s1.t1));
+    setText('stop1-t2', fmtDateTime(s1.t2));
+    setText('stop1-wt', s1.wt || '—');
+    setText('stop1-st', s1.st || '—');
+    setText('stop1-ref', s1.ref || '—');
+    var b1 = document.getElementById('stop1-badge');
+    if (b1) { b1.className = 'badge ' + (s1.badgeCls || 'badge-pending') + ' '; b1.textContent = s1.badgeText || '—'; b1.style.marginLeft='auto'; }
+  }
+  if (trip.stops && trip.stops.length >= 2) {
+    var s2 = trip.stops[1];
+    setText('stop2-loc', s2.location);
+    setText('stop2-t1', fmtDateTime(s2.t1));
+    setText('stop2-t2', fmtDateTime(s2.t2));
+    setText('stop2-wt', s2.wt || '—');
+    setText('stop2-st', s2.st || '—');
+    setText('stop2-ref', s2.ref || '—');
+    var b2 = document.getElementById('stop2-badge');
+    if (b2) { b2.className = 'badge ' + (s2.badgeCls || 'badge-pending') + ' '; b2.textContent = s2.badgeText || '—'; b2.style.marginLeft='auto'; }
+  }
+
+  // ── Info section ──
+  var custLink = document.getElementById('view-customer');
+  if (custLink) custLink.textContent = trip.customer;
+  setText('view-load-id', trip.loadId || '—');
+  setText('view-created-by', trip.createdBy || '—');
+  var carrierLink = document.getElementById('view-carrier-link');
+  if (carrierLink) carrierLink.textContent = trip.carrier;
+  var carrierBadgeText = document.getElementById('view-carrier-badge-text');
+  if (carrierBadgeText) carrierBadgeText.textContent = trip.carrier + ' · Carrier';
+
+  // ── References ──
+  setText('view-ref', trip.ref || '—');
+  setText('view-po', trip.po || '—');
+  setText('view-other', trip.other || '—');
+
+  // ── Payments ──
+  if (trip.hauling) {
+    setText('pay-hauling', '$' + trip.hauling.toLocaleString());
+    var fee = Math.round(trip.rate * 0.03 * 100) / 100;
+    setText('pay-fee', '-$' + fee.toLocaleString());
+    setText('pay-total', '$' + (trip.rate || 0).toLocaleString());
+    setText('pay-net', '$' + ((trip.rate || 0) - fee).toLocaleString());
+  }
+
+  // ── Board settings ──
+  var boardLabels = {'book-now':'Book Now','bidding':'Bidding / Tender','lane':'Lane Posting'};
+  setText('view-board-type', boardLabels[trip.boardType] || trip.boardType || '—');
+  setText('view-cargo', trip.cargo || '—');
+  setText('view-truck-type', trip.truckType || '—');
+  setText('view-weight', trip.weight ? trip.weight + ' lbs' : '—');
+  setText('view-volume', trip.volume ? trip.volume + ' m³' : '—');
+
+  // ── Driver Assignment section ──
+  var assignSection = document.getElementById('assign-section');
+  if (assignSection) {
+    var hasDriver = trip.driverId && DRIVERS_DB[trip.driverId];
+    assignSection.style.display = hasDriver ? '' : 'none';
+    if (hasDriver) {
+      var drv = DRIVERS_DB[trip.driverId];
+      setText('assign-carrier', trip.carrier);
+      setText('assign-driver-name', drv.name);
+      setText('assign-truck', trip.truck || '—');
+      var avEl = document.getElementById('assign-driver-av');
+      if (avEl) { avEl.textContent = drv.initials; avEl.style.background = drv.color; }
+    }
+  }
+
+  // ── Tender / IS_TENDER setup ──
+  IS_TENDER = trip.isTender && trip.boardType === 'bidding';
+  if (trip.tender) {
+    // Overwrite the global TRIP_DATA.tender so existing tender functions work
+    TRIP_DATA.boardType = trip.boardType;
+    TRIP_DATA.biddingType = trip.biddingType;
+    TRIP_DATA.tender = trip.tender;
+  }
+
+  // Apply tender locks for the new trip (will lock refs/docs for open tenders)
+  applyTenderVisibility();
+
+  // ── Timeline: render based on status ──
+  renderTimeline(trip);
+
+  // ── Docs filenames ──
+  setText('doc1-name', 'RateConf_' + trip.id.replace('TRP-','') + '.pdf');
+  setText('doc2-name', 'BOL_' + trip.id + '.pdf');
+
+  // ── QM Overview tab ──
+  renderOverviewQM(trip);
+}
+
+function setText(id, val) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = val || '—';
+}
+
+function renderTimeline(trip) {
+  var statuses = ['in-transit','delivered','cancelled','disputed','booked','awarded'];
+  var isActive  = statuses.includes(trip.status) || trip.status === 'in-transit';
+
+  // Tender timeline vs regular timeline
+  var tlCard = document.querySelector('.card.mb-20');
+  if (!tlCard) return;
+
+  if (!trip.isTender) {
+    // Regular trip: Created → Assigned → In Transit → Delivered
+    var s = trip.status;
+    var doneAll   = s === 'delivered';
+    var doneTrans = doneAll || s === 'in-transit';
+    var doneAssign= doneTrans || s === 'booked' || s === 'assigned';
+    var cancelled  = s === 'cancelled';
+
+    function circle(done, active, icon, cancelled) {
+      var bg = cancelled ? '#dc2626' : done ? 'var(--success)' : active ? 'var(--primary)' : 'var(--border)';
+      var col = (done || active || cancelled) ? '#fff' : 'var(--text-sm)';
+      return '<div style="width:36px;height:36px;border-radius:50%;background:' + bg + ';color:' + col + ';display:flex;align-items:center;justify-content:center;margin:0 auto 8px"><i class="fa-solid ' + icon + '" style="font-size:14px"></i></div>';
+    }
+    function conn(done, cancelled) {
+      var bg = cancelled ? '#dc2626' : done ? 'var(--success)' : 'var(--border)';
+      return '<div style="flex:1;height:2px;background:' + bg + ';margin-top:18px"></div>';
+    }
+    function label(txt, done, active, cancelled) {
+      var col = cancelled ? '#dc2626' : done ? '#111827' : active ? 'var(--primary)' : 'var(--text-sm)';
+      return '<div style="font-size:12px;font-weight:600;color:' + col + '">' + txt + '</div>';
+    }
+    function subLabel(txt) { return '<div style="font-size:11px;color:var(--text-sm)">' + txt + '</div>'; }
+
+    var pu = trip.stops && trip.stops[0] ? fmtDate(trip.stops[0].t1) : '—';
+    var dl = trip.stops && trip.stops[1] ? fmtDate(trip.stops[1].t1) : '—';
+
+    var html = '<div class="card-header"><span class="card-title">Trip Timeline</span></div><div class="card-body"><div style="display:flex;gap:0;align-items:flex-start">';
+    html += '<div style="flex:1;text-align:center">' + circle(true, false, 'fa-check') + label('Created', true, false) + subLabel(fmtDate(trip.stops && trip.stops[0] ? trip.stops[0].t1 : '')) + '</div>';
+    html += conn(doneAssign);
+    html += '<div style="flex:1;text-align:center">' + circle(doneAssign, !doneAssign && !cancelled, 'fa-file-signature') + label('Assigned', doneAssign, !doneAssign && !cancelled) + subLabel(doneAssign ? pu : '—') + '</div>';
+    html += conn(doneTrans, cancelled);
+    html += '<div style="flex:1;text-align:center">' + circle(cancelled, doneTrans && !cancelled, 'fa-truck-fast', cancelled) + label(cancelled ? 'Cancelled' : 'In Transit', cancelled, doneTrans && !cancelled, cancelled) + subLabel(doneTrans ? pu : '—') + '</div>';
+    html += conn(doneAll && !cancelled);
+    html += '<div style="flex:1;text-align:center">' + circle(doneAll && !cancelled, false, 'fa-circle-check') + label('Delivered', doneAll && !cancelled, false) + subLabel(doneAll ? dl : '—') + '</div>';
+    html += '</div></div>';
+    tlCard.innerHTML = html;
+  }
+  // Tender timeline stays as the existing static HTML (already rendered in HTML)
+}
+
+/* ═══════════════════════════════════════════════
+   DRIVER INFO MODAL
+═══════════════════════════════════════════════ */
+function openDriverModal() {
+  var trip = currentTripData || TRIP_DATA;
+  var driverId = trip.driverId;
+  var drv = driverId ? DRIVERS_DB[driverId] : null;
+  if (!drv) return;
+
+  var modal = document.getElementById('driver-info-modal');
+  if (!modal) return;
+
+  var avEl = document.getElementById('dmodal-av');
+  if (avEl) { avEl.textContent = drv.initials; avEl.style.background = drv.color; }
+  setText('dmodal-name', drv.name);
+  setText('dmodal-sub', drv.cdl + ' · ' + drv.carrier);
+  setText('dmodal-phone', drv.phone);
+  setText('dmodal-cdl', drv.cdl);
+
+  // Stars
+  var stars = '';
+  for (var i = 1; i <= 5; i++) stars += i <= Math.round(drv.rating) ? '★' : '☆';
+  var starsEl = document.getElementById('dmodal-stars'); if (starsEl) starsEl.textContent = stars;
+  setText('dmodal-rating', drv.rating);
+  setText('dmodal-loads', drv.loads.toLocaleString());
+  setText('dmodal-medical', drv.medical);
+  setText('dmodal-dot', drv.dot);
+  setText('dmodal-carrier', drv.carrier);
+  setText('dmodal-state', drv.state);
+
+  // Tracking status
+  updateTrackingUI();
+  modal.classList.add('open');
+}
+
+function closeDriverModal() {
+  var m = document.getElementById('driver-info-modal');
+  if (m) m.classList.remove('open');
+}
+
+function sendTracking() {
+  if (trackingStatus !== 'none') return;
+  trackingStatus = 'waiting';
+  updateTrackingUI();
+  setTimeout(function() {
+    trackingStatus = 'active';
+    updateTrackingUI();
+    // Also update the pill in the assignment card
+    var pill = document.getElementById('tracking-pill');
+    if (pill) {
+      pill.className = 'track-pill track-pill-active';
+      pill.innerHTML = '<i class="fa-solid fa-location-dot"></i> Tracking';
+    }
+  }, 5000);
+}
+
+function updateTrackingUI() {
+  var statusEl = document.getElementById('dmodal-track-status');
+  var btn = document.getElementById('dmodal-track-btn');
+  if (!statusEl) return;
+  if (trackingStatus === 'none') {
+    statusEl.innerHTML = '<span class="track-pill track-pill-none"><i class="fa-solid fa-location-dot"></i> Not Started</span>';
+    if (btn) { btn.textContent = ''; btn.innerHTML = '<i class="fa-solid fa-location-arrow"></i> Send Tracking Request'; btn.disabled = false; }
+  } else if (trackingStatus === 'waiting') {
+    statusEl.innerHTML = '<span class="track-pill track-pill-waiting"><i class="fa-solid fa-clock fa-spin"></i> Waiting for Tracking…</span>';
+    if (btn) { btn.innerHTML = '<i class="fa-solid fa-clock"></i> Request Sent…'; btn.disabled = true; }
+  } else {
+    statusEl.innerHTML = '<span class="track-pill track-pill-active"><i class="fa-solid fa-location-dot"></i> Tracking Active</span>';
+    if (btn) { btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tracking Active'; btn.disabled = true; }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CANCEL TRIP MODAL
+═══════════════════════════════════════════════ */
+function openCancelModal() {
+  var m = document.getElementById('cancel-trip-modal');
+  if (m) {
+    // Reset flow display
+    var flow = document.getElementById('cancel-flow');
+    if (flow) flow.style.display = 'none';
+    ['cstep-1','cstep-2','cstep-3'].forEach(function(id){ var el=document.getElementById(id); if(el){el.className='cancel-step';} });
+    var yes = document.getElementById('cancel-modal-yes');
+    if (yes) { yes.disabled = false; yes.innerHTML = '<i class="fa-solid fa-xmark"></i> Yes, Cancel Trip'; }
+    m.classList.add('open');
+  }
+}
+
+function closeCancelModal() {
+  var m = document.getElementById('cancel-trip-modal');
+  if (m) m.classList.remove('open');
+}
+
+function confirmCancelTrip() {
+  var yes = document.getElementById('cancel-modal-yes');
+  var no  = document.getElementById('cancel-modal-no');
+  if (yes) { yes.disabled = true; yes.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing…'; }
+  if (no)  { no.disabled = true; }
+
+  // Show flow
+  var flow = document.getElementById('cancel-flow');
+  if (flow) flow.style.display = 'flex';
+  var step1 = document.getElementById('cstep-1');
+  if (step1) step1.className = 'cancel-step active';
+
+  setTimeout(function() {
+    var step2 = document.getElementById('cstep-2');
+    if (step2) step2.className = 'cancel-step done';
+    if (step1) step1.className = 'cancel-step done';
+  }, 2500);
+
+  setTimeout(function() {
+    var step3 = document.getElementById('cstep-3');
+    if (step3) step3.className = 'cancel-step done';
+
+    // Apply cancelled status
+    var tripId = currentTripId || 'TRP-2841';
+    localStorage.setItem('nova_trip_status_' + tripId, 'cancelled');
+
+    // Update header badge
+    var mainBadge = document.getElementById('trip-main-badge');
+    if (mainBadge) { mainBadge.className = 'badge badge-cancelled'; mainBadge.textContent = 'Cancelled'; }
+
+    // Hide cancel button
+    var cancelBtn = document.getElementById('btn-cancel-trip');
+    if (cancelBtn) cancelBtn.style.display = 'none';
+
+    // Close modal after a beat
+    setTimeout(function() {
+      closeCancelModal();
+      if (no) no.disabled = false;
+    }, 800);
+  }, 5000);
+}
+
+/* ═══════════════════════════════════════════════
+   MODE MANAGEMENT
+═══════════════════════════════════════════════ */
+function initMode() {
+  const p = new URLSearchParams(window.location.search).get('mode');
+  if (p === 'create') enterFormMode(MODES.CREATE);
+  else if (p === 'edit') enterFormMode(MODES.EDIT);
+}
+
+function enterFormMode(mode) {
+  currentMode = mode;
+  document.getElementById('view-section').style.display = 'none';
+  document.getElementById('form-section').style.display = '';
+
+  var formBtns = document.getElementById('tb-form-btns');
+  if (formBtns) formBtns.style.display = 'flex';
+
+  var crumb = document.getElementById('tb-crumb');
+  if (crumb) crumb.textContent = mode === MODES.CREATE ? 'Create Trip' : 'Edit Trip · #TRP-2841';
+
+  var titleEl = document.getElementById('qm-form-title');
+  if (titleEl) titleEl.textContent = mode === MODES.CREATE ? 'Create Trip' : 'Edit Trip # 17604';
+
+  if (mode === MODES.CREATE) {
+    qmRenderDefaultStops([
+      { type:'pickup',   shipper:'', address:'', city:'', state:'', zip:'', date:'', time:'', tz:'EST' },
+      { type:'delivery', shipper:'', address:'', city:'', state:'', zip:'', date:'', time:'', tz:'EST' }
+    ]);
+  } else {
+    qmRenderDefaultStops([
+      { type:'pickup',   shipper:'WTVE-LLC TRUCKING',         address:'2187 Garfield Avenue',       city:'Commerce', state:'California', zip:'90040', date:'2025-08-15', time:'19:00', tz:'EST' },
+      { type:'delivery', shipper:'GFC Cartage',               address:'291 11th Avenue',             city:'Smyrna',   state:'Tennessee', zip:'37167', date:'2025-08-18', time:'08:00', tz:'CST' },
+      { type:'delivery', shipper:'Parcel Delivery Express, INC', address:'6525 Washington Boulevard', city:'Elkridge',  state:'Maryland',  zip:'21075', date:'2025-08-18', time:'07:00', tz:'EST' },
+      { type:'delivery', shipper:'Sarcona Kearny',            address:'48 3RD St # 1',               city:'Kearny',   state:'New Jersey', zip:'07032', date:'2025-08-19', time:'05:00', tz:'EST' }
+    ]);
+  }
+}
+
+function enterViewMode() {
+  currentMode = MODES.VIEW;
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('view-section').style.display = '';
+  document.getElementById('tb-form-btns').style.display = 'none';
+  document.getElementById('tb-crumb').textContent = '#TRP-2841';
+
+  // Reset btn states
+  ['btn-publish','btn-update','footer-action-btn'].forEach(function(id) {
+    const b = document.getElementById(id);
+    if (b) { b.disabled = false; }
+  });
+  document.getElementById('btn-publish').innerHTML = '<i class="fa-solid fa-plus"></i> Publish Trip';
+  document.getElementById('btn-update').innerHTML  = '<i class="fa-solid fa-check"></i> Update Trip';
+}
+
+function enterEditMode() { enterFormMode(MODES.EDIT); }
+
+function cancelForm() {
+  if (currentMode === MODES.CREATE) window.location.href = 'trips.html';
+  else enterViewMode();
+}
+
+/* ═══════════════════════════════════════════════
+   QUICKMANAGE STOP BUILDER
+═══════════════════════════════════════════════ */
+var US_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware',
+  'Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana',
+  'Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana',
+  'Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina',
+  'North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina',
+  'South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia',
+  'Wisconsin','Wyoming'];
+
+function qmStateOptions(sel) {
+  return US_STATES.map(function(s){
+    return '<option' + (s === sel ? ' selected' : '') + '>' + s + '</option>';
+  }).join('');
+}
+
+function qmBuildStop(type, num, d) {
+  d = d || {};
+  var isPU = type === 'pickup';
+  var badgeCls = isPU ? 'pu' : 'dl';
+  var typeLbl  = isPU ? 'Pickup' : 'Delivery';
+  var fieldLbl = isPU ? 'Shipper' : 'Consignee';
+  var canDel   = num > 1;
+
+  return '<div class="qm-stop" data-type="' + type + '">' +
+    '<div class="qm-stop-head">' +
+      '<div class="qm-stop-badge ' + badgeCls + '"><span class="qm-snum">' + num + '</span> ' + typeLbl + '</div>' +
+      '<div class="qm-head-field"><label>Appointment #</label><input type="text" value="' + (d.appt || 'N/A') + '" style="width:72px;" /></div>' +
+      '<div class="qm-head-field"><label>BOL #</label><input type="text" placeholder="Enter Number" style="width:110px;" value="' + (d.bol || '') + '" /></div>' +
+      '<div class="qm-head-field" style="flex:1;min-width:100px;"><label>Commodity</label><input type="text" placeholder="Enter Commodity Name" value="' + (d.commodity || '') + '" /></div>' +
+      '<div class="qm-head-field"><label>Load Value</label>' +
+        '<div style="display:flex;">' +
+          '<span style="background:#f5f5f5;border:1px solid #ddd;border-right:none;border-radius:3px 0 0 3px;padding:0 6px;font-size:12px;color:#555;height:26px;display:flex;align-items:center;">$</span>' +
+          '<input type="number" value="' + (d.loadValue || '0.00') + '" step="0.01" min="0" style="width:68px;border-radius:0 3px 3px 0;height:26px;border:1px solid #ddd;padding:0 6px;font-size:12px;font-family:inherit;outline:none;" />' +
+        '</div>' +
+      '</div>' +
+      '<button class="qm-head-plus" title="Add commodity row">+</button>' +
+      (canDel ? '<button class="qm-stop-del" onclick="qmRemoveStop(this)" title="Remove stop"><i class="fa-solid fa-trash-can"></i></button>' : '') +
+    '</div>' +
+    '<div class="qm-stop-body">' +
+      /* LEFT */
+      '<div class="qm-stop-left">' +
+        '<div class="qm-f" style="margin-bottom:8px;">' +
+          '<label>' + fieldLbl + ' <span class="qm-req">*</span></label>' +
+          '<input type="text" value="' + (d.shipper || '') + '" placeholder="' + fieldLbl + ' name..." />' +
+        '</div>' +
+        '<div class="qm-f" style="margin-bottom:8px;">' +
+          '<label>Address <span class="qm-req">*</span></label>' +
+          '<input type="text" value="' + (d.address || '') + '" placeholder="Street address..." />' +
+        '</div>' +
+        '<div class="qm-f" style="margin-bottom:8px;">' +
+          '<label>Address 2</label>' +
+          '<input type="text" placeholder="Ste #, Unit #" />' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px;">' +
+          '<div class="qm-f"><label>City <span class="qm-req">*</span></label><input type="text" value="' + (d.city || '') + '" /></div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+          '<div class="qm-f"><label>Phone</label><input type="tel" placeholder="Enter Phone #" /></div>' +
+          '<div class="qm-f"><label>Appt Date <span class="qm-req">*</span></label><input type="date" value="' + (d.date || '') + '" /></div>' +
+        '</div>' +
+        '<div class="qm-f" style="margin-bottom:8px;">' +
+          '<label>Appt Time <span class="qm-req">*</span></label>' +
+          '<input type="time" value="' + (d.time || '') + '" style="max-width:160px;" />' +
+        '</div>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#6b7280;cursor:pointer;margin-top:6px;">' +
+          '<input type="checkbox" /> Date/Time Range' +
+        '</label>' +
+      '</div>' +
+      /* RIGHT */
+      '<div class="qm-stop-right">' +
+        '<div class="qm-f" style="margin-bottom:8px;">' +
+          '<label>Load Type</label>' +
+          '<select style="width:130px;"><option>Dry</option><option>Refrigerated</option><option>Hazmat</option><option>Oversized</option><option>Liquid</option></select>' +
+        '</div>' +
+        '<div class="qm-inline-radio">' +
+          '<label class="qm-radio-lbl"><input type="radio" name="s' + num + '-hook" checked /> Drop &amp; Hook</label>' +
+          '<label class="qm-radio-lbl"><input type="radio" name="s' + num + '-hook" /> Live</label>' +
+        '</div>' +
+        '<div class="qm-f" style="margin-bottom:6px;">' +
+          '<label>Equipment Type</label>' +
+          '<div class="qm-eq-wrap">' +
+            '<select><option>Dry Van 53\'</option><option>Reefer 53\'</option><option>Flatbed 48\'</option><option>Step Deck</option><option>Tanker</option></select>' +
+            '<button class="qm-inline-x" style="border-left:1px solid #d1d5db !important;">×</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="qm-inline-radio">' +
+          '<label class="qm-radio-lbl"><input type="radio" name="s' + num + '-eqtype" /> Provided</label>' +
+          '<label class="qm-radio-lbl"><input type="radio" name="s' + num + '-eqtype" checked /> Required</label>' +
+        '</div>' +
+        '<div class="qm-f" style="margin-bottom:8px;">' +
+          '<label>Equipment</label>' +
+          '<select><option value="">Select Trailer</option><option>TRL-1082</option><option>TRL-0874</option><option>TRL-2210</option></select>' +
+        '</div>' +
+        '<div class="qm-wq-row">' +
+          '<div class="qm-f"><label>Weight</label><div class="qm-num-unit"><input type="number" value="0" min="0" /><select><option>Measure</option><option>lbs</option><option>tons</option><option>kg</option></select></div></div>' +
+          '<div class="qm-f"><label>Quantity</label><div class="qm-num-unit"><input type="number" value="0" min="0" /><select><option>Measure</option><option>pcs</option><option>pallets</option><option>boxes</option></select></div></div>' +
+        '</div>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#374151;cursor:pointer;margin-bottom:8px;">' +
+          '<input type="checkbox" style="accent-color:#2563eb;" /> Tarps Required' +
+        '</label>' +
+        '<details class="qm-dims">' +
+          '<summary>Load Dimensions</summary>' +
+          '<div class="qm-dims-grid">' +
+            '<div class="qm-f"><label>Length</label><input type="number" placeholder="0" /></div>' +
+            '<div class="qm-f"><label>Width</label><input type="number" placeholder="0" /></div>' +
+            '<div class="qm-f"><label>Height</label><input type="number" placeholder="0" /></div>' +
+          '</div>' +
+        '</details>' +
+        '<div class="qm-special-instr">' +
+          '<label style="font-size:11px;color:#6b7280;display:block;margin-bottom:3px;">Special Instructions For Drivers</label>' +
+          '<textarea placeholder="Special instructions for this stop..."></textarea>' +
+        '</div>' +
+        '<button class="qm-add-new-link">Add New ?</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function qmRenderDefaultStops(stopsData) {
+  var list = document.getElementById('qm-stops-list');
+  if (!list) return;
+  list.innerHTML = '';
+  stopsData.forEach(function(d, i) {
+    list.innerHTML += qmBuildStop(d.type, i + 1, d);
+  });
+}
+
+function qmAddStop(type) {
+  var list = document.getElementById('qm-stops-list');
+  if (!list) return;
+  var num = list.querySelectorAll('.qm-stop').length + 1;
+  list.innerHTML += qmBuildStop(type, num, {});
+  list.lastElementChild.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function qmRemoveStop(btn) {
+  var stop = btn.closest('.qm-stop');
+  if (!stop) return;
+  stop.remove();
+  qmRenumberStops();
+}
+
+function qmRenumberStops() {
+  var stops = document.querySelectorAll('#qm-stops-list .qm-stop');
+  stops.forEach(function(s, i) {
+    var numEl = s.querySelector('.qm-snum');
+    if (numEl) numEl.textContent = i + 1;
+  });
+}
+
+function qmSelectType(lbl) {
+  lbl.closest('.qm-type-bar').querySelectorAll('.qm-type-opt').forEach(function(o) {
+    var r = o.querySelector('input[name="qm-dir"]');
+    if (r) o.classList.remove('qm-sel');
+  });
+  if (lbl.querySelector('input[name="qm-dir"]')) lbl.classList.add('qm-sel');
+}
+
+function qmSelectDriverType(lbl) {
+  document.querySelectorAll('[id="qm-solo-lbl"],[id="qm-team-lbl"]').forEach(function(o) { o.classList.remove('qm-sel'); });
+  lbl.classList.add('qm-sel');
+}
+
+/* ═══════════════════════════════════════════════
+   INLINE OVERVIEW EDIT
+═══════════════════════════════════════════════ */
+var _ovOriginals = null;
+
+function enterOverviewEdit() {
+  var tab = document.getElementById('tab-overview');
+  if (!tab) return;
+
+  // Guard: don't enter twice
+  if (tab.querySelector('.ov-val-input')) return;
+
+  // Capture originals for discard
+  _ovOriginals = {};
+  tab.querySelectorAll('.qm-val').forEach(function(el) {
+    _ovOriginals[el.id || Math.random()] = el.textContent.trim();
+    el._origText = el.textContent.trim();
+  });
+
+  // Convert each .qm-val → <input class="ov-val-input">
+  tab.querySelectorAll('.qm-val').forEach(function(el) {
+    var raw = el.textContent.trim();
+    var val = (raw === '—') ? '' : raw;
+    var inp = document.createElement('input');
+    inp.type  = 'text';
+    inp.value = val;
+    inp.className = 'ov-val-input';
+    inp.placeholder = '—';
+    el.style.display = 'none';
+    el.parentNode.insertBefore(inp, el.nextSibling);
+  });
+
+  // Enable trip-type bar clicks (read-only → interactive)
+  var typeBar = tab.querySelector('.qm-type-bar');
+  if (typeBar) {
+    typeBar.style.pointerEvents = '';
+    typeBar.style.userSelect    = '';
+    typeBar.querySelectorAll('.qm-type-opt').forEach(function(opt) {
+      opt.addEventListener('click', _ovTypeClick);
+    });
+  }
+
+  // Show sticky bar
+  var bar = document.getElementById('ov-edit-bar');
+  if (bar) bar.classList.add('visible');
+
+  // Dim the edit button so it's clear editing is active
+  var btn = document.getElementById('btn-edit-view');
+  if (btn) btn.disabled = true;
+}
+
+function _ovTypeClick() {
+  var bar = this.closest('.qm-type-bar');
+  if (!bar) return;
+  // Toggle within the two groups: direction (one-way / round-trip / lot-back) and driver (solo / team)
+  var isDir = (this.id === 'ov-opt-one-way' || this.id === 'ov-opt-round-trip' || this.id === 'ov-opt-lot-back');
+  var isDrv = (this.id === 'ov-opt-solo' || this.id === 'ov-opt-team');
+  if (isDir) {
+    ['ov-opt-one-way','ov-opt-round-trip','ov-opt-lot-back'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.classList.remove('qm-sel');
+    });
+  } else if (isDrv) {
+    ['ov-opt-solo','ov-opt-team'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.classList.remove('qm-sel');
+    });
+  }
+  this.classList.add('qm-sel');
+}
+
+function _ovRestoreReadOnly() {
+  var tab = document.getElementById('tab-overview');
+  if (!tab) return;
+
+  // Remove inputs, restore qm-val visibility
+  tab.querySelectorAll('.ov-val-input').forEach(function(inp) {
+    inp.remove();
+  });
+  tab.querySelectorAll('.qm-val').forEach(function(el) {
+    el.style.display = '';
+  });
+
+  // Lock trip-type bar again
+  var typeBar = tab.querySelector('.qm-type-bar');
+  if (typeBar) {
+    typeBar.style.pointerEvents = 'none';
+    typeBar.style.userSelect    = 'none';
+    typeBar.querySelectorAll('.qm-type-opt').forEach(function(opt) {
+      opt.removeEventListener('click', _ovTypeClick);
+    });
+  }
+
+  // Hide bar, re-enable edit button
+  var bar = document.getElementById('ov-edit-bar');
+  if (bar) bar.classList.remove('visible');
+  var btn = document.getElementById('btn-edit-view');
+  if (btn) btn.disabled = false;
+
+  _ovOriginals = null;
+}
+
+function saveOverviewEdit() {
+  var tab = document.getElementById('tab-overview');
+  if (!tab) return;
+
+  // Write input values back to their sibling .qm-val div
+  tab.querySelectorAll('.ov-val-input').forEach(function(inp) {
+    // The hidden .qm-val sits immediately before this input (previousElementSibling)
+    var qv = inp.previousElementSibling;
+    if (qv && qv.classList.contains('qm-val')) {
+      var newVal = inp.value.trim();
+      qv.textContent = newVal || '—';
+      if (!newVal) {
+        qv.classList.add('placeholder');
+        qv.style.color = '';
+      } else {
+        qv.classList.remove('placeholder');
+        qv.style.color = '';
+      }
+    }
+  });
+
+  _ovRestoreReadOnly();
+}
+
+function discardOverviewEdit() {
+  var tab = document.getElementById('tab-overview');
+  if (!tab) return;
+
+  // Restore original text to each .qm-val before re-showing
+  tab.querySelectorAll('.qm-val').forEach(function(el) {
+    if (el._origText !== undefined) {
+      el.textContent = el._origText;
+      if (el._origText === '—') {
+        el.classList.add('placeholder');
+      } else {
+        el.classList.remove('placeholder');
+      }
+      delete el._origText;
+    }
+  });
+
+  _ovRestoreReadOnly();
+}
+
+/* ═══════════════════════════════════════════════
+   QM OVERVIEW — READ-ONLY STOP BUILDER
+═══════════════════════════════════════════════ */
+function qmBuildStopView(stop, num, trip) {
+  var isPU = stop.type === 'pickup';
+  var badgeCls = isPU ? 'pu' : 'dl';
+  var typeLbl  = isPU ? 'Pickup' : 'Delivery';
+  var fieldLbl = isPU ? 'Shipper' : 'Consignee';
+
+  // Parse date/time from t1
+  var dateStr = '—', timeStr = '—';
+  if (stop.t1) {
+    var d = new Date(stop.t1);
+    if (!isNaN(d)) {
+      dateStr = d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+      timeStr = d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+    }
+  }
+
+  // Parse location into parts
+  var loc = stop.location || '—';
+  var parts = loc.split(',').map(function(s){ return s.trim(); });
+  var shipperName = parts[0] || loc;
+  var cityName = parts.length >= 3 ? parts[parts.length - 2] : (parts[1] || '—');
+
+  var wt        = stop.wt  || '—';
+  var st        = stop.st  || '—';
+  var ref       = stop.ref || '—';
+  var truckType = (trip && trip.truckType) || '—';
+  var cargo     = (trip && trip.cargo)     || 'Dry';
+
+  var statusBadge = stop.badgeText
+    ? '<span class="badge ' + (stop.badgeCls || 'badge-pending') + '" style="margin-left:auto">' + stop.badgeText + '</span>'
+    : '';
+
+  return [
+    '<div class="qm-stop">',
+      '<div class="qm-stop-head">',
+        '<div class="qm-stop-badge ' + badgeCls + '"><span>' + num + '</span> ' + typeLbl + '</div>',
+        '<span style="font-size:12px;color:#374151;font-weight:500;margin-left:4px;">' + shipperName + '</span>',
+        statusBadge,
+      '</div>',
+      '<div class="qm-stop-body">',
+        '<div class="qm-stop-left">',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>' + fieldLbl + '</label><div class="qm-val">' + shipperName + '</div></div>',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>Address</label><div class="qm-val">' + loc + '</div></div>',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>City</label><div class="qm-val">' + cityName + '</div></div>',
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">',
+            '<div class="qm-f"><label>Phone</label><div class="qm-val placeholder">—</div></div>',
+            '<div class="qm-f"><label>Appt Date</label><div class="qm-val">' + dateStr + '</div></div>',
+          '</div>',
+          '<div class="qm-f"><label>Appt Time</label><div class="qm-val">' + timeStr + '</div></div>',
+        '</div>',
+        '<div class="qm-stop-right">',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>Load Type</label><div class="qm-val">' + cargo + '</div></div>',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>Equipment Type</label><div class="qm-val">' + truckType + '</div></div>',
+          '<div class="qm-wq-row" style="margin-bottom:8px;">',
+            '<div class="qm-f"><label>Weight</label><div class="qm-val">' + wt + '</div></div>',
+            '<div class="qm-f"><label>Quantity</label><div class="qm-val placeholder">—</div></div>',
+          '</div>',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>Reference #</label><div class="qm-val">' + ref + '</div></div>',
+          '<div class="qm-f" style="margin-bottom:8px;"><label>Load Status</label><div class="qm-val">' + st + '</div></div>',
+          '<div class="qm-f"><label>Special Instructions</label><div class="qm-val placeholder">—</div></div>',
+        '</div>',
+      '</div>',
+    '</div>'
+  ].join('');
+}
+
+function renderOverviewQM(trip) {
+  function ovSet(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = val || '—';
+  }
+
+  // Booked For
+  ovSet('ov-booked-for', trip.customer);
+
+  // Bill To / Remit / Shipment Type
+  ovSet('ov-bill-to',       trip.billTo       || 'Nolan Transportation Group');
+  ovSet('ov-remit',         trip.remit        || 'RTS');
+  ovSet('ov-shipment-type', trip.shipmentType || 'Full Truckload');
+
+  // Representative / Booked By
+  ovSet('ov-rep',       trip.rep       || 'Terry Wilson');
+  ovSet('ov-booked-by', trip.createdBy || '—');
+
+  // References
+  ovSet('ov-ref',   trip.ref   || '—');
+  ovSet('ov-po',    trip.po    || '—');
+  var otherVal = trip.other || '';
+  var otherEl = document.getElementById('ov-other');
+  if (otherEl) {
+    otherEl.textContent = otherVal || '—';
+    otherEl.style.color = otherVal ? '' : '#9ca3af';
+  }
+
+  // Payments / Totals
+  var rate = trip.hauling || trip.rate || 0;
+  var rateStr = rate ? '$' + Number(rate).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) : '—';
+  ovSet('ov-rate',       rateStr);
+  ovSet('ov-inv-total',  rateStr);
+  ovSet('ov-asgn-total', rateStr);
+
+  // Trip Type Bar — reset all, then apply selected
+  var allOpts = ['ov-opt-one-way', 'ov-opt-round-trip', 'ov-opt-solo', 'ov-opt-team', 'ov-opt-lot-back'];
+  allOpts.forEach(function(id) { var el = document.getElementById(id); if (el) el.classList.remove('qm-sel'); });
+
+  var dir = trip.tripDir || 'one-way';
+  var drv = trip.tripDrv || 'solo';
+  var dirMap = {'one-way':'ov-opt-one-way', 'round-trip':'ov-opt-round-trip', 'lot-back':'ov-opt-lot-back'};
+  var drvMap = {'solo':'ov-opt-solo', 'team':'ov-opt-team'};
+  var dirEl = document.getElementById(dirMap[dir] || 'ov-opt-one-way');
+  if (dirEl) dirEl.classList.add('qm-sel');
+  var drvEl = document.getElementById(drvMap[drv] || 'ov-opt-solo');
+  if (drvEl) drvEl.classList.add('qm-sel');
+
+  // Stops
+  var list = document.getElementById('ov-stops-list');
+  if (list && trip.stops && trip.stops.length) {
+    list.innerHTML = '';
+    trip.stops.forEach(function(stop, i) {
+      list.innerHTML += qmBuildStopView(stop, i + 1, trip);
+    });
+  }
+}
+
+function handleFormAction() {
+  if (currentMode === MODES.CREATE) {
+    var nextId = parseInt(localStorage.getItem('nova_next_trip_id') || '2844');
+    var stops = document.querySelectorAll('#qm-stops-list .qm-stop');
+    var shipper = stops.length ? (stops[0].querySelector('.qm-stop-left input') || {}).value || '—' : '—';
+    var consignee = stops.length > 1 ? (stops[stops.length-1].querySelector('.qm-stop-left input') || {}).value || '—' : '—';
+    var rate = (document.getElementById('qm-rate') || {}).value || '';
+    var trip = {
+      id: 'TRP-' + nextId, customer: (document.getElementById('qm-booked-for') || {}).value || '—',
+      carrier: '—', origin: shipper, destination: consignee,
+      rate: rate, truck: 'Dry Van', boardType: 'book-now', isTender: false,
+      createdAt: new Date().toISOString()
+    };
+    var saved = JSON.parse(localStorage.getItem('nova_created_trips') || '[]');
+    saved.unshift(trip);
+    localStorage.setItem('nova_created_trips', JSON.stringify(saved));
+    localStorage.setItem('nova_next_trip_id', nextId + 1);
+    setTimeout(function(){ window.location.href='trips.html'; }, 1000);
+  } else {
+    setTimeout(function(){ enterViewMode(); }, 900);
+  }
+}
+
+function saveDraft() {
+  var btn = document.getElementById('btn-save-draft');
+  if (!btn) return;
+  var orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Saved';
+  btn.disabled = true;
+  setTimeout(function(){ btn.innerHTML = orig; btn.disabled = false; }, 1600);
+}
+
+/* ═══════════════════════════════════════════════
+   FORM DATA — RESET & POPULATE (legacy, kept for map)
+═══════════════════════════════════════════════ */
+function resetForm() {
+  // QM form uses qm-stops-list — nothing to reset here for old IDs
+}
+
+function populateFormWithTripData() {
+  // Legacy — QM form is now populated via qmRenderDefaultStops() in enterFormMode
+}
+
+/* ═══════════════════════════════════════════════
+   VIEW TABS
+═══════════════════════════════════════════════ */
+let trackingMapInited = false;
+
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-pane').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  if (id === 'tracking' && !trackingMapInited) {
+    trackingMapInited = true;
+    if (window.mapsReady) initTrackingMap();
+  }
+}
+
+function switchTabById(id) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+id+"'")) switchTab(b, id);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   GOOGLE MAPS INIT CALLBACK
+═══════════════════════════════════════════════ */
+window.initMap = function() {
+  window.mapsReady = true;
+  if (trackingMapInited) initTrackingMap();
+  if (window._pendingFormMap) { window._pendingFormMap = false; window.formMapInited = true; initFormMap(); }
+};
+
+/* ═══════════════════════════════════════════════
+   TRACKING MAP
+═══════════════════════════════════════════════ */
+function initTrackingMap() {
+  var mapEl = document.getElementById('tracking-map');
+  if (!mapEl || !window.google) return;
+  mapEl.innerHTML = '';
+
+  var MAP_STYLES = [
+    { featureType:'poi', elementType:'labels', stylers:[{visibility:'off'}] },
+    { featureType:'transit', stylers:[{visibility:'off'}] },
+    { featureType:'road', elementType:'geometry', stylers:[{color:'#f5f5f5'}] },
+    { featureType:'road.highway', elementType:'geometry', stylers:[{color:'#dadada'}] },
+    { featureType:'water', elementType:'geometry', stylers:[{color:'#c9e8f5'}] },
+    { featureType:'landscape', elementType:'geometry', stylers:[{color:'#f5f5f0'}] }
+  ];
+
+  var map = new google.maps.Map(mapEl, { center:{lat:37.0,lng:-92.5}, zoom:6, mapTypeControl:false, streetViewControl:false, fullscreenControl:true, gestureHandling:'cooperative', styles:MAP_STYLES });
+
+  var STOPS = [
+    { num:1, type:'pickup',   pos:{lat:41.8827,lng:-87.6233}, color:'#16a34a', statusColor:'#16a34a', title:'Pickup Stop — Chicago, IL', address:'742 Industrial Dr, Chicago, IL 60601', status:'Picked Up', statusBg:'#d1fae5', timeLabel:'Departed', time:'May 2, 2026 · 6:45 AM', weight:'42,000 lbs', ref:'PU-001' },
+    { num:2, type:'delivery', pos:{lat:32.7767,lng:-96.7970}, color:'#dc2626', statusColor:'#b45309', title:'Delivery Stop — Dallas, TX',  address:'1500 Mockingbird Ln, Dallas, TX 75235', status:'Pending',   statusBg:'#fef3c7', timeLabel:'Expected', time:'May 4, 2026 · 2:00 PM', weight:'—', ref:'DL-001' }
+  ];
+  var TRUCK = { pos:{lat:34.7465,lng:-92.2896}, driver:'Robert Chen', carrier:'Swift Transport', address:'I-30 W, near Little Rock, AR', vehicle:"Dry Van 53' · Plate IL-4821", status:'On Track', statusBg:'#d1fae5', statusColor:'#16a34a', speed:'62 mph', lastUpdate:'May 3, 2026 · 8:00 AM', eta:'May 4, 2026 · 2:00 PM', distLeft:'~620 mi remaining' };
+
+  var activeIW = null;
+  function openIW(iw, anchor) { if (activeIW) activeIW.close(); activeIW = iw; iw.open({map:map,anchor:anchor}); }
+  map.addListener('click', function(){ if(activeIW){ activeIW.close(); activeIW=null; } });
+
+  var ds = new google.maps.DirectionsService();
+  ds.route({ origin:STOPS[0].pos, destination:STOPS[1].pos, travelMode:google.maps.TravelMode.DRIVING }, function(res,st){ if(st==='OK') new google.maps.DirectionsRenderer({ map:map, suppressMarkers:true, polylineOptions:{strokeColor:'#93c5fd',strokeOpacity:.7,strokeWeight:6} }).setDirections(res); });
+  ds.route({ origin:STOPS[0].pos, destination:TRUCK.pos,    travelMode:google.maps.TravelMode.DRIVING }, function(res,st){ if(st==='OK') new google.maps.DirectionsRenderer({ map:map, suppressMarkers:true, polylineOptions:{strokeColor:'#16a34a',strokeOpacity:.95,strokeWeight:6} }).setDirections(res); });
+
+  STOPS.forEach(function(stop){
+    var marker = new google.maps.Marker({ position:stop.pos, map:map, zIndex:10, label:{text:String(stop.num),color:'#fff',fontSize:'12px',fontWeight:'700'}, icon:{path:google.maps.SymbolPath.CIRCLE,scale:15,fillColor:stop.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:3} });
+    var iw = new google.maps.InfoWindow({ content:'<div class="iw-body"><div class="iw-header"><div class="iw-badge" style="background:'+stop.color+'">'+stop.num+'</div><div class="iw-title">'+stop.title+'</div></div><div class="iw-row"><i class="fa-solid fa-location-dot" style="color:'+stop.color+'"></i><span>'+stop.address+'</span></div><div class="iw-row"><i class="fa-solid fa-box" style="color:#9ca3af"></i><span>Weight: <strong>'+stop.weight+'</strong></span></div><div class="iw-row"><i class="fa-solid fa-hashtag" style="color:#9ca3af"></i><span>Ref: <strong>'+stop.ref+'</strong></span></div><div class="iw-row"><i class="fa-solid fa-clock" style="color:#9ca3af"></i><span>'+stop.timeLabel+': <strong>'+stop.time+'</strong></span></div><div><span class="iw-status" style="background:'+stop.statusBg+';color:'+stop.statusColor+'">'+stop.status+'</span></div></div>' });
+    marker.addListener('click', function(){ openIW(iw, marker); });
+  });
+
+  var truckSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#1d4ed8" stroke="white" stroke-width="3"/><text x="23" y="31" text-anchor="middle" font-size="20" fill="white" font-family="Apple Color Emoji,Arial">🚛</text></svg>';
+  var truckMarker = new google.maps.Marker({ position:TRUCK.pos, map:map, zIndex:30, icon:{ url:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(truckSvg), scaledSize:new google.maps.Size(46,46), anchor:new google.maps.Point(23,23) } });
+  var truckIw = new google.maps.InfoWindow({ content:'<div class="iw-body"><div class="iw-header"><div class="iw-badge" style="background:#1d4ed8;font-size:14px">🚛</div><div class="iw-title">Current Truck Position</div></div><div class="iw-row"><i class="fa-solid fa-user" style="color:#9ca3af"></i><span>Driver: <strong>'+TRUCK.driver+'</strong></span></div><div class="iw-row"><i class="fa-solid fa-building" style="color:#9ca3af"></i><span>Carrier: <strong>'+TRUCK.carrier+'</strong></span></div><div class="iw-row"><i class="fa-solid fa-location-dot" style="color:#1d4ed8"></i><span>'+TRUCK.address+'</span></div><div class="iw-row"><i class="fa-solid fa-gauge-high" style="color:#9ca3af"></i><span>Speed: <strong>'+TRUCK.speed+'</strong></span></div><div class="iw-row"><i class="fa-solid fa-clock" style="color:#9ca3af"></i><span>Updated: <strong>'+TRUCK.lastUpdate+'</strong></span></div><div class="iw-row"><i class="fa-solid fa-route" style="color:#9ca3af"></i><span>'+TRUCK.distLeft+'</span></div><div class="iw-eta">ETA Dallas: '+TRUCK.eta+'</div></div>' });
+  truckMarker.addListener('click', function(){ openIW(truckIw, truckMarker); });
+
+  var legend = document.createElement('div');
+  legend.style.cssText = 'background:rgba(255,255,255,.96);border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-family:system-ui,sans-serif;font-size:12px;margin:0 0 32px 10px;box-shadow:0 2px 10px rgba(0,0,0,.14);min-width:150px;pointer-events:none';
+  legend.innerHTML = '<div style="font-weight:700;font-size:10.5px;color:#6b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px">Legend</div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><span style="width:22px;height:22px;background:#16a34a;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">1</span><span>Pickup Stop</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><span style="width:22px;height:22px;background:#dc2626;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">2</span><span>Delivery Stop</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:22px;height:22px;background:#1d4ed8;border-radius:50%;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">🚛</span><span>Truck (live)</span></div><div style="height:1px;background:#e5e7eb;margin-bottom:9px"></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:22px;height:4px;background:#16a34a;border-radius:3px;display:inline-block;flex-shrink:0"></span><span>Completed</span></div><div style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:4px;background:#93c5fd;border-radius:3px;display:inline-block;flex-shrink:0"></span><span>Remaining</span></div>';
+  map.controls[google.maps.ControlPosition.LEFT_BOTTOM].push(legend);
+}
+
+/* ═══════════════════════════════════════════════
+   FORM MAP
+═══════════════════════════════════════════════ */
+var gFormMap = null, formDirSvc = null, formDirRend = null, formMarkers = [];
+var formStopCounter = 2;
+
+function initFormMap() {
+  var mapEl = document.getElementById('form-map');
+  if (!mapEl || !window.google) return;
+  mapEl.innerHTML = '';
+  mapEl.style.display = '';
+
+  gFormMap = new google.maps.Map(mapEl, { center:{lat:40.8,lng:-95.0}, zoom:5, mapTypeControl:false, streetViewControl:false, fullscreenControl:false, zoomControl:false, gestureHandling:'cooperative',
+    styles:[{ featureType:'poi', elementType:'labels', stylers:[{visibility:'off'}] },{ featureType:'transit', stylers:[{visibility:'off'}] }]
+  });
+  formDirSvc  = new google.maps.DirectionsService();
+  formDirRend = new google.maps.DirectionsRenderer({ map:gFormMap, suppressMarkers:true, polylineOptions:{ strokeColor:'#16a34a', strokeOpacity:0, icons:[{ icon:{path:'M 0,-1 0,1',strokeOpacity:1,scale:4.5,strokeColor:'#16a34a',strokeWeight:2.5}, offset:'0', repeat:'16px' }] } });
+
+  document.querySelectorAll('#stops-list .stop-location').forEach(function(inp){ setupFormAutocomplete(inp); });
+  updateFormRoute();
+}
+
+function setupFormAutocomplete(input) {
+  if (!window.google?.maps?.places) return;
+  var ac = new google.maps.places.Autocomplete(input, { fields:['geometry','formatted_address','name'] });
+  ac.addListener('place_changed', updateFormRoute);
+  input.addEventListener('change', debounce(updateFormRoute, 600));
+}
+
+function debounce(fn, ms) { var t; return function(){ clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+function updateFormRoute() {
+  if (!gFormMap || !formDirSvc) return;
+  var locs = Array.from(document.querySelectorAll('#stops-list .stop-location')).map(function(i){ return i.value.trim(); }).filter(Boolean);
+  if (locs.length < 2) { document.getElementById('form-stat-dist').textContent = '—'; document.getElementById('form-stat-eta').textContent = '—'; return; }
+
+  var origin = locs[0], destination = locs[locs.length-1];
+  var waypoints = locs.slice(1,-1).map(function(loc){ return {location:loc,stopover:true}; });
+
+  formDirSvc.route({ origin:origin, destination:destination, waypoints:waypoints, travelMode:google.maps.TravelMode.DRIVING }, function(result, status) {
+    if (status !== 'OK') { document.getElementById('form-stat-dist').textContent='—'; document.getElementById('form-stat-eta').textContent='—'; return; }
+    formDirRend.setDirections(result);
+
+    var totalM = 0;
+    result.routes[0].legs.forEach(function(leg){ totalM += leg.distance.value; });
+    var km = totalM / 1000;
+    document.getElementById('form-stat-dist').textContent = km >= 1 ? Math.round(km)+' km' : totalM+' m';
+
+    var h = Math.floor(km / TRUCK_AVG_SPEED_KMH), m = Math.round((km/TRUCK_AVG_SPEED_KMH - h)*60);
+    document.getElementById('form-stat-eta').textContent = h > 0 ? h+'h '+m+'m' : m+'m';
+
+    formMarkers.forEach(function(mk){ mk.setMap(null); }); formMarkers = [];
+    var legs = result.routes[0].legs;
+    addFormMarker(legs[0].start_location, 1);
+    legs.forEach(function(leg,i){ addFormMarker(leg.end_location, i+2); });
+
+    var path = result.routes[0].overview_path;
+    if (path.length > 1) addFormTruckMarker(path[Math.floor(path.length/2)]);
+  });
+}
+
+function addFormMarker(pos, num) {
+  var m = new google.maps.Marker({ position:pos, map:gFormMap, zIndex:10, label:{text:String(num),color:'#fff',fontSize:'11px',fontWeight:'700'}, icon:{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:'#16a34a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2} });
+  formMarkers.push(m);
+}
+
+function addFormTruckMarker(pos) {
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="#15803d" stroke="white" stroke-width="2.5"/><text x="19" y="25" text-anchor="middle" font-size="17" fill="white" font-family="Arial">🚛</text></svg>';
+  var m = new google.maps.Marker({ position:pos, map:gFormMap, zIndex:5, icon:{url:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg), scaledSize:new google.maps.Size(38,38), anchor:new google.maps.Point(19,19)} });
+  formMarkers.push(m);
+}
+
+/* ═══════════════════════════════════════════════
+   STOP MANAGEMENT
+═══════════════════════════════════════════════ */
+function buildStopCard(type) {
+  formStopCounter++;
+  var isPU = type === 'pickup';
+  var ref  = isPU ? 'PU-00'+formStopCounter : 'DL-00'+formStopCounter;
+  var card = document.createElement('div');
+  card.className = 'stop-card';
+  card.setAttribute('data-type', type);
+  card.innerHTML = '<div class="stop-grip"><div class="drag-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="lock-label">LOCK</div></div>'
+    + '<div class="stop-body">'
+    + '<div class="stop-head"><i class="fa-solid '+(isPU?'fa-location-dot stop-icon-pu':'fa-flag stop-icon-dl')+' stop-icon"></i><span class="stop-name">'+(isPU?'Pickup stop':'Delivery stop')+'</span><span class="stop-badge"></span><button class="btn-stop-remove" onclick="removeStop(this)">×</button></div>'
+    + '<div class="stop-fields"><div class="f fw-loc"><label>Location</label><div class="input-btn-wrap"><input type="text" class="stop-location" placeholder="City, address…" /><button class="btn-pin"><i class="fa-solid fa-location-dot"></i></button></div></div>'
+    + '<div class="f fw-dt"><label>'+(isPU?'Pickup time':'Delivery time')+'</label><input type="datetime-local" /></div>'
+    + '<div class="f fw-dt"><label>Departure time</label><input type="datetime-local" /></div>'
+    + '<div class="f fw-wt"><label>'+(isPU?'Weight loaded':'Weight at stop')+'</label><input type="number" placeholder="tons" min="0" step="0.1" /></div>'
+    + '<div class="f fw-st"><label>Load status</label><select>'+LOAD_STATUS_OPTIONS+'</select></div></div>'
+    + '<div class="stop-refs"><div class="f fw-ref"><label>Reference #</label><input type="text" placeholder="'+ref+'" /></div></div>'
+    + '</div>';
+  return card;
+}
+
+function addStop(type) {
+  var card = buildStopCard(type);
+  var list = document.getElementById('stops-list');
+  var all  = list.querySelectorAll('.stop-card');
+  if (all.length >= 2) list.insertBefore(card, all[all.length-1]);
+  else list.appendChild(card);
+  setupFormAutocomplete(card.querySelector('.stop-location'));
+  rebadgeStops(); updateFormRoute();
+}
+
+function addStopPair() {
+  var list = document.getElementById('stops-list');
+  var all  = list.querySelectorAll('.stop-card');
+  var anchor = all.length >= 2 ? all[all.length-1] : null;
+  var pu = buildStopCard('pickup'), dl = buildStopCard('delivery');
+  if (anchor) { list.insertBefore(pu, anchor); list.insertBefore(dl, anchor); }
+  else { list.appendChild(pu); list.appendChild(dl); }
+  setupFormAutocomplete(pu.querySelector('.stop-location'));
+  setupFormAutocomplete(dl.querySelector('.stop-location'));
+  rebadgeStops(); updateFormRoute();
+}
+
+function removeStop(btn) { btn.closest('.stop-card').remove(); rebadgeStops(); updateFormRoute(); }
+
+function rebadgeStops() {
+  var cards = document.querySelectorAll('#stops-list .stop-card');
+  document.getElementById('form-stat-stops').textContent = cards.length;
+  cards.forEach(function(c,i){ var b=c.querySelector('.stop-badge'); if(b) b.textContent=i+1; });
+}
+
+/* ═══════════════════════════════════════════════
+   CARRIER AUTOCOMPLETE
+═══════════════════════════════════════════════ */
+var selectedCarrier = null, hideDropdownTimer = null;
+
+function onCarrierInput() {
+  clearTimeout(hideDropdownTimer);
+  var q = document.getElementById('carrier-input').value.toLowerCase().trim();
+  var dd = document.getElementById('carrier-dropdown');
+  if (!q) { dd.style.display='none'; return; }
+  var results = CARRIER_LIST.filter(function(c){ return c.name.toLowerCase().includes(q) || c.mc.toLowerCase().includes(q); });
+  if (!results.length) { dd.style.display='none'; return; }
+  dd.innerHTML = results.map(function(c){ return '<div class="carrier-item" onmousedown="event.preventDefault();selectCarrier('+c.id+')">'
+    + '<div class="cdr-av" style="background:'+c.color+'">'+c.initials+'</div>'
+    + '<div class="cdr-info"><div class="cdr-name">'+c.name+'</div><div class="cdr-meta">'+c.mc+'</div></div>'
+    + '<span class="cdr-tag '+(c.type==='carrier'?'tag-carrier':'tag-driver')+'">'+(c.type==='carrier'?'Carrier':'Owner Driver')+'</span>'
+    + '</div>'; }).join('');
+  dd.style.display = 'block';
+}
+
+function scheduleHideDropdown() {
+  hideDropdownTimer = setTimeout(function(){
+    document.getElementById('carrier-dropdown').style.display = 'none';
+    if (!document.getElementById('carrier-input').value.trim() && selectedCarrier) clearCarrier();
+  }, 180);
+}
+
+function selectCarrier(id) {
+  var c = CARRIER_LIST.find(function(x){ return x.id===id; });
+  if (!c) return;
+  selectedCarrier = c;
+  document.getElementById('carrier-input').value = c.name;
+  document.getElementById('carrier-dropdown').style.display = 'none';
+  document.getElementById('carrier-badge-text').textContent = c.name+' · '+(c.type==='carrier'?'Carrier':'Owner Driver');
+  document.getElementById('carrier-badge').classList.add('visible');
+  if (currentMode === MODES.CREATE) setAssignMode(true);
+}
+
+function clearCarrier() {
+  selectedCarrier = null;
+  document.getElementById('carrier-input').value = '';
+  document.getElementById('carrier-badge').classList.remove('visible');
+  if (currentMode === MODES.CREATE) setAssignMode(false);
+}
+
+function setAssignMode(on) {
+  var topBtn    = document.getElementById('btn-publish');
+  var footerBtn = document.getElementById('footer-action-btn');
+  if (on) {
+    if (topBtn)    { topBtn.innerHTML='<i class="fa-solid fa-user-check"></i> Assign Trip'; topBtn.className='btn-action btn-action-blue'; }
+    if (footerBtn) { footerBtn.innerHTML='<i class="fa-solid fa-user-check"></i> Assign Trip'; footerBtn.className='btn-action btn-action-blue'; }
+  } else {
+    if (topBtn)    { topBtn.innerHTML='<i class="fa-solid fa-plus"></i> Publish Trip'; topBtn.className='btn-action btn-action-green'; }
+    if (footerBtn) { footerBtn.innerHTML='<i class="fa-solid fa-plus"></i> Publish Trip'; footerBtn.className='btn-action btn-action-green'; }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   BOARD TYPE & MISC
+═══════════════════════════════════════════════ */
+function onBoardTypeChange(sel) {
+  var sub = document.getElementById('bidding-sub');
+  if (sel.value === 'bidding') {
+    sub.classList.add('visible');
+  } else {
+    sub.classList.remove('visible');
+    document.getElementById('bidding-type-select').value = '';
+    document.getElementById('bid-tender-section').style.display = 'none';
+    document.getElementById('lane-section').style.display = 'none';
+  }
+}
+
+function onBiddingTypeChange(sel) {
+  var isBid  = sel.value === 'bid';
+  var isLane = sel.value === 'lane';
+  document.getElementById('bid-tender-section').style.display = (isBid || isLane) ? '' : 'none';
+  document.getElementById('lane-section').style.display = isLane ? '' : 'none';
+}
+
+function showFileName(input, displayId) {
+  if (input.files && input.files[0]) document.getElementById(displayId).value = input.files[0].name;
+}
+
+/* ═══════════════════════════════════════════════
+   TENDER / BIDDING
+═══════════════════════════════════════════════ */
+var IS_TENDER = TRIP_DATA.boardType === 'bidding' && TRIP_DATA.biddingType === 'bid';
+
+function initTenderUI() {
+  if (!IS_TENDER) return;
+  document.getElementById('tender-status-banner').style.display = 'flex';
+  renderBidsTable();
+  startTenderCountdown();
+  applyTenderVisibility();
+}
+
+function applyTenderVisibility() {
+  var isAwarded = TRIP_DATA.tender.status === 'awarded';
+  var locked = IS_TENDER && !isAwarded;
+
+  var LOCKED_BLOCK  = '<div class="locked-placeholder"><i class="fa-solid fa-lock"></i><span>Available after the tender is awarded</span></div>';
+  var LOCKED_INLINE = '<span style="color:#d1d5db;font-size:12px"><i class="fa-solid fa-lock" style="margin-right:4px"></i>Hidden</span>';
+  var LOCKED_TAB    = '<div style="padding:40px 0;text-align:center"><div class="locked-placeholder" style="max-width:320px;margin:0 auto"><i class="fa-solid fa-lock"></i><span style="font-size:13.5px">Documents are not available<br>until the tender is awarded.</span></div></div>';
+
+  function toggle(el, html) {
+    if (!el) return;
+    if (locked) {
+      if (el.dataset.orig === undefined) el.dataset.orig = el.innerHTML;
+      el.innerHTML = html;
+    } else if (el.dataset.orig !== undefined) {
+      el.innerHTML = el.dataset.orig;
+      delete el.dataset.orig;
+    }
+  }
+
+  // Reference #'s column
+  var refsEl = document.getElementById('tcv-refs');
+  if (refsEl) toggle(refsEl, '<div class="tcv-title">Reference #\'s</div>' + LOCKED_BLOCK);
+
+  // Documents column in three-view
+  var docsEl = document.getElementById('tcv-docs-overview');
+  if (docsEl) toggle(docsEl, '<div class="tcv-title">Documents</div>' + LOCKED_BLOCK);
+
+}
+
+function advanceTimeline() {
+  var now = new Date();
+  var timeStr = now.toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' · ' + now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+
+  // Bidding Open → completed (green check)
+  var circle = document.getElementById('tl-bidding-circle');
+  if (circle) { circle.style.background = 'var(--success)'; circle.innerHTML = '<i class="fa-solid fa-check" style="font-size:14px"></i>'; }
+  var label = document.getElementById('tl-bidding-label');
+  if (label) { label.style.color = '#111827'; }
+
+  // Connector Bidding → Awarded: turn green
+  var conn = document.getElementById('tl-conn-ba');
+  if (conn) conn.style.background = 'var(--success)';
+
+  // Awarded step → active
+  var aCircle = document.getElementById('tl-awarded-circle');
+  if (aCircle) { aCircle.style.background = 'var(--primary)'; aCircle.style.color = '#fff'; }
+  var aLabel = document.getElementById('tl-awarded-label');
+  if (aLabel) { aLabel.style.color = 'var(--primary)'; }
+  var aTime = document.getElementById('tl-awarded-time');
+  if (aTime) aTime.textContent = timeStr;
+}
+
+function startTenderCountdown() {
+  var td = TRIP_DATA.tender;
+  if (td.status !== 'open') return;
+  var closesAt = new Date(td.closesAt);
+  function tick() {
+    var el = document.getElementById('tender-countdown');
+    if (!el) return;
+    var diff = closesAt - new Date();
+    if (diff <= 0) { el.textContent = 'Closed'; return; }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    el.textContent = h + 'h ' + (m < 10 ? '0' : '') + m + 'm ' + (s < 10 ? '0' : '') + s + 's';
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+
+function renderBidsTable() {
+  var td = TRIP_DATA.tender;
+  var bids = td.bids;
+  var pendingAmounts = bids.filter(function(b){ return b.status === 'pending'; }).map(function(b){ return b.amount; });
+  var minAmt = pendingAmounts.length ? Math.min.apply(null, pendingAmounts) : -1;
+
+  var html = '<div class="bids-table-wrap"><table style="width:100%"><thead><tr>';
+  html += '<th>Carrier</th><th>Driver</th><th>Bid Amount</th><th>Est. Pickup</th><th>Equipment</th><th>Rating</th><th>Completed Loads</th><th>Submitted</th><th>Status</th><th>Actions</th>';
+  html += '</tr></thead><tbody>';
+
+  bids.forEach(function(b) {
+    var rowCls = b.status === 'awarded' ? 'bid-row-awarded' : b.status === 'rejected' ? 'bid-row-rejected' : '';
+    var isLowest = b.status === 'pending' && b.amount === minAmt;
+    var amtCls = 'bid-amount' + (isLowest ? ' lowest' : '');
+    var lowestTag = isLowest ? '<span style="font-size:10px;background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:10px;font-weight:600;margin-left:5px">Lowest</span>' : '';
+    var stars = '';
+    for (var i = 1; i <= 5; i++) stars += i <= Math.round(b.rating) ? '<span style="color:#f59e0b">★</span>' : '<span style="color:#d1d5db">★</span>';
+    var pDate = new Date(b.estPickup);
+    var pickupFmt = pDate.toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' · ' + pDate.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    var sDate = new Date(b.submittedAt);
+    var subFmt = 'Today · ' + sDate.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    var statusBadge = b.status === 'awarded' ? '<span class="badge badge-active">Awarded</span>' :
+                      b.status === 'rejected' ? '<span class="badge badge-cancelled">Rejected</span>' :
+                      '<span class="badge badge-pending">Pending</span>';
+    var awardBtn = (b.status === 'pending' && (td.status === 'open' || td.status === 'closed'))
+      ? '<button class="btn btn-secondary btn-xs" onclick="awardTender(' + b.id + ')" style="white-space:nowrap"><i class="fa-solid fa-trophy"></i> Award</button>'
+      : '';
+    var noteBtn = b.note ? '<button class="btn btn-secondary btn-xs" onclick="alert(\'' + b.note.replace(/\'/g, "\\'") + '\')" title="View note"><i class="fa-solid fa-note-sticky"></i></button>' : '';
+    html += '<tr' + (rowCls ? ' class="' + rowCls + '"' : '') + '>';
+    html += '<td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:' + b.color + ';color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + b.initials + '</div><span style="font-size:13px;font-weight:600">' + b.carrier + '</span></div></td>';
+    html += '<td>' + b.driver + '</td>';
+    html += '<td><span class="' + amtCls + '">$' + b.amount.toLocaleString() + '</span>' + lowestTag + '</td>';
+    html += '<td>' + pickupFmt + '</td>';
+    html += '<td>' + b.truck + '<br><span style="font-size:11px;color:#6b7280">' + b.trailer + '</span></td>';
+    html += '<td>' + stars + ' <span style="font-size:12px;vertical-align:middle">' + b.rating + '</span></td>';
+    html += '<td style="font-weight:600">' + b.completedLoads.toLocaleString() + '</td>';
+    html += '<td style="font-size:12px;color:#6b7280">' + subFmt + '</td>';
+    html += '<td>' + statusBadge + '</td>';
+    html += '<td><div class="actions-col">' + awardBtn + noteBtn + '</div></td>';
+    html += '</tr>';
+  });
+
+  html += '</tbody></table></div>';
+  document.getElementById('bids-container').innerHTML = html;
+
+  var count = bids.length;
+  var countEl = document.getElementById('total-bids-count');
+  if (countEl) countEl.textContent = count;
+  var badgeEl = document.getElementById('bids-tab-badge');
+  if (badgeEl) badgeEl.textContent = count;
+  var btnBadge = document.getElementById('bids-count-btn');
+  if (btnBadge) btnBadge.textContent = count;
+}
+
+function awardTender(bidId) {
+  var td = TRIP_DATA.tender;
+  var bid = td.bids.find(function(b){ return b.id === bidId; });
+  if (!bid) return;
+  if (!confirm('Award this tender to ' + bid.carrier + ' for $' + bid.amount.toLocaleString() + '?\n\nThe trip will be marked as Booked and assigned to this carrier.')) return;
+  td.bids.forEach(function(b){ b.status = b.id === bidId ? 'awarded' : (b.status === 'pending' ? 'rejected' : b.status); });
+  td.status = 'awarded';
+  td.awardedCarrier = bid.carrier;
+  renderBidsTable();
+  updateTenderBanner();
+  advanceTimeline();
+  applyTenderVisibility();
+  var mainBadge = document.getElementById('trip-main-badge');
+  if (mainBadge) { mainBadge.className = 'badge badge-active'; mainBadge.textContent = 'Awarded'; }
+  var statusBadge = document.getElementById('bids-status-badge');
+  if (statusBadge) { statusBadge.className = 'badge badge-tender-awarded'; statusBadge.textContent = 'Awarded'; }
+  var awarBanner = document.getElementById('bids-award-banner');
+  if (awarBanner) awarBanner.innerHTML = '<div class="award-confirm"><div style="width:40px;height:40px;background:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🏆</div><div><div style="font-weight:700;font-size:14px;color:#111827">Tender Awarded!</div><div style="font-size:13px;color:#374151;margin-top:3px">Awarded to <strong>' + bid.carrier + '</strong> · Driver: ' + bid.driver + ' · <strong>$' + bid.amount.toLocaleString() + '</strong> · Trip status → <span style="color:#16a34a;font-weight:600">Booked</span></div></div></div>';
+  // Persist status globally
+  var tripId = currentTripId || 'TRP-2841';
+  localStorage.setItem('nova_trip_status_' + tripId, 'booked');
+}
+
+function autoAwardTender() {
+  var td = TRIP_DATA.tender;
+  var pending = td.bids.filter(function(b){ return b.status === 'pending'; });
+  if (!pending.length) { alert('No pending bids to award.'); return; }
+  var rule = td.autoAwardRules[0];
+  var winner;
+  if (rule === 'lowest-bid') winner = pending.reduce(function(a,b){ return b.amount < a.amount ? b : a; });
+  else if (rule === 'best-rated') winner = pending.reduce(function(a,b){ return b.rating > a.rating ? b : a; });
+  else winner = pending.reduce(function(a,b){ return b.completedLoads > a.completedLoads ? b : a; });
+  awardTender(winner.id);
+}
+
+function updateTenderBanner() {
+  var td = TRIP_DATA.tender;
+  var banner = document.getElementById('tender-status-banner');
+  if (!banner) return;
+  banner.className = 'tender-banner tb-' + td.status;
+  var icon = banner.querySelector('.tb-icon i');
+  var titles = { scheduled:'Tender Scheduled', open:'Bidding is Open', closed:'Bidding Closed', awarded:'Tender Awarded', expired:'Tender Expired' };
+  banner.querySelector('.tb-title').textContent = titles[td.status] || td.status;
+  if (td.status === 'awarded') {
+    var bid = td.bids.find(function(b){ return b.status === 'awarded'; });
+    document.getElementById('tb-desc-text').textContent = 'Awarded to ' + td.awardedCarrier + (bid ? ' · ' + bid.driver + ' · $' + bid.amount.toLocaleString() : '') + ' · Trip status → Booked';
+    var timer = document.getElementById('tender-countdown');
+    if (timer) timer.textContent = '✓';
+    var timerLbl = timer ? timer.nextElementSibling : null;
+    if (timerLbl) timerLbl.textContent = 'Awarded';
+    if (icon) icon.className = 'fa-solid fa-trophy';
+  }
+}
+
+function openSubmitBidModal() {
+  // Populate truck select from COMPANY_TRUCKS
+  var truckSel = document.getElementById('sbid-truck');
+  truckSel.innerHTML = '<option value="" disabled selected>Select truck…</option>';
+  COMPANY_TRUCKS.forEach(function(t) {
+    var opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = t.label;
+    truckSel.appendChild(opt);
+  });
+  // Populate driver select from CARRIER_LIST (drivers only)
+  var driverSel = document.getElementById('sbid-driver');
+  driverSel.innerHTML = '<option value="" disabled selected>Select driver…</option>';
+  CARRIER_LIST.filter(function(c){ return c.type === 'driver'; }).forEach(function(d) {
+    var opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = d.name + ' — ' + d.mc;
+    driverSel.appendChild(opt);
+  });
+  document.getElementById('submit-bid-modal').classList.add('open');
+}
+
+function closeSubmitBidModal() {
+  document.getElementById('submit-bid-modal').classList.remove('open');
+}
+
+function submitBid() {
+  var amount = parseFloat(document.getElementById('sbid-amount').value);
+  var truckId = document.getElementById('sbid-truck').value;
+  var driverId = parseInt(document.getElementById('sbid-driver').value);
+  var note = document.getElementById('sbid-note').value.trim();
+  if (!amount || !truckId || !driverId) { alert('Please fill in all required fields.'); return; }
+  var truck = COMPANY_TRUCKS.find(function(t){ return t.id === truckId; });
+  var driver = CARRIER_LIST.find(function(d){ return d.id === driverId; });
+  TRIP_DATA.tender.bids.push({
+    id: TRIP_DATA.tender.bids.length + 1,
+    carrier: 'Your Company', carrierId: 99, initials: 'YC', color: '#16a34a',
+    driver: driver ? driver.name : '—',
+    truck: truck ? truck.type : truckId,
+    trailer: truck ? truck.plate : '—',
+    amount: amount, estPickup: '',
+    rating: 4.7, completedLoads: 185,
+    note: note, submittedAt: new Date().toISOString(), status: 'pending'
+  });
+  closeSubmitBidModal();
+  renderBidsTable();
+  document.getElementById('sbid-amount').value = '';
+  document.getElementById('sbid-note').value = '';
+  document.getElementById('sbid-truck').selectedIndex = 0;
+  document.getElementById('sbid-driver').selectedIndex = 0;
+}
+
+/* ═══════════════════════════════════════════════
+   BOOT
+═══════════════════════════════════════════════ */
+initMode();
+// If in view mode, load the trip matching the URL ?id= param
+if (currentMode === MODES.VIEW) {
+  loadCurrentTrip();
+  // Re-init tender UI after trip data is loaded (TRIP_DATA.tender may have been overwritten)
+  initTenderUI();
+} else {
+  initTenderUI();
+}
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBmObBDKybFJ8kIiwyyA7mWYgAUHFS5bKk&libraries=places&callback=initMap" async defer></script>
+</body>
+</html>

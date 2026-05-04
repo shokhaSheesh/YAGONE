@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaCORE – Equipment</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html"><div class="logo-icon">N</div><div><div class="logo-text">NovaCORE</div><div class="logo-sub">Load Management</div></div></a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item" href="index.html"><i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-item" href="trips.html"><i class="nav-icon fa-solid fa-truck-fast"></i> Trips</a>
+      <a class="nav-item" href="drivers.html"><i class="nav-icon fa-solid fa-id-badge"></i> Drivers</a>
+      <a class="nav-item active" href="equipment.html"><i class="nav-icon fa-solid fa-trailer"></i> Equipment</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <a class="nav-item" href="users.html"><i class="nav-icon fa-solid fa-users"></i> Users</a>
+      <a class="nav-item" href="companies.html"><i class="nav-icon fa-solid fa-building"></i> Companies</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Operations</div>
+      <a class="nav-item" href="documents.html"><i class="nav-icon fa-solid fa-file-lines"></i> Documents</a>
+      <a class="nav-item" href="transactions.html"><i class="nav-icon fa-solid fa-money-bill-transfer"></i> Transactions</a>
+      <a class="nav-item" href="ratings.html"><i class="nav-icon fa-solid fa-star"></i> Ratings & Reviews</a>
+      <a class="nav-item" href="disputes.html"><i class="nav-icon fa-solid fa-scale-balanced"></i> Disputes <span class="nav-badge">4</span></a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Communication</div>
+      <a class="nav-item" href="chat.html"><i class="nav-icon fa-solid fa-comments"></i> Chat <span class="nav-badge">7</span></a>
+      <a class="nav-item" href="notifications.html"><i class="nav-icon fa-solid fa-bell"></i> Notifications <span class="nav-badge">12</span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">Equipment</div>
+      <div class="topbar-search"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" placeholder="Search equipment…" /></div>
+      <div class="topbar-actions">
+        <button class="btn-icon"><i class="fa-solid fa-bell"></i><span class="notif-dot"></span></button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-left"><h1>Equipment</h1><p>Manage trailers and tractors across all carriers</p></div>
+        <div class="page-header-right">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+          <a href="equipment-detail.html?mode=create" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Equipment</a>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-trailer"></i></div><div class="stat-info"><div class="stat-value">2,841</div><div class="stat-label">Total Units</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-truck"></i></div><div class="stat-info"><div class="stat-value">1,124</div><div class="stat-label">Tractors</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-trailer"></i></div><div class="stat-info"><div class="stat-value">1,717</div><div class="stat-label">Trailers</div></div></div>
+        <div class="stat-card"><div class="stat-icon cyan"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="stat-value">2,204</div><div class="stat-label">In Service</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-wrench"></i></div><div class="stat-info"><div class="stat-value">84</div><div class="stat-label">In Maintenance</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="padding-bottom:0;border-bottom:none">
+          <div class="tabs" style="width:100%;margin-bottom:0">
+            <button class="tab-btn active" onclick="switchTab(this,'all')">All Equipment</button>
+            <button class="tab-btn" onclick="switchTab(this,'trailers')">Trailers</button>
+            <button class="tab-btn" onclick="switchTab(this,'tractors')">Tractors</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" placeholder="Unit #, VIN, carrier…" style="flex:1;max-width:280px" />
+          <select><option>All Types</option><option>Dry Van</option><option>Reefer</option><option>Flatbed</option><option>Step Deck</option><option>Lowboy</option><option>Tanker</option></select>
+          <select><option>All Status</option><option>In Service</option><option>Available</option><option>Maintenance</option><option>Out of Service</option></select>
+          <select><option>All Carriers</option><option>Swift Transport</option><option>JB Hunt</option><option>Werner Enterprises</option><option>Knight-Swift</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Unit #</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Year / Make / Model</th>
+                <th>VIN</th>
+                <th>Carrier</th>
+                <th>Assigned Driver</th>
+                <th>Last Inspection</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td class="fw-600"><a href="equipment-detail.html?id=TRK-0421" style="color:var(--primary)">TRK-0421</a></td>
+                <td><span class="badge badge-primary">Tractor</span></td>
+                <td>Day Cab</td>
+                <td>2022 Freightliner Cascadia</td>
+                <td style="font-size:12px;color:var(--text-sm)">1FUJGEDV5CLBP8421</td>
+                <td>Swift Transport</td>
+                <td>Robert Chen</td>
+                <td>Apr 10, 2026</td>
+                <td><span class="badge badge-in-transit">In Service</span></td>
+                <td><div class="actions-col"><a href="equipment-detail.html?id=TRK-0421" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="equipment-detail.html?id=TRK-0421&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td class="fw-600"><a href="equipment-detail.html?id=TRL-1082" style="color:var(--primary)">TRL-1082</a></td>
+                <td><span class="badge badge-success">Trailer</span></td>
+                <td>Dry Van 53'</td>
+                <td>2021 Great Dane 53'</td>
+                <td style="font-size:12px;color:var(--text-sm)">1GRAA0629KB106742</td>
+                <td>Swift Transport</td>
+                <td>Robert Chen</td>
+                <td>Mar 22, 2026</td>
+                <td><span class="badge badge-in-transit">In Service</span></td>
+                <td><div class="actions-col"><a href="equipment-detail.html?id=TRL-1082" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="equipment-detail.html?id=TRL-1082&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td class="fw-600"><a href="equipment-detail.html?id=TRK-0398" style="color:var(--primary)">TRK-0398</a></td>
+                <td><span class="badge badge-primary">Tractor</span></td>
+                <td>Sleeper</td>
+                <td>2020 Kenworth T680</td>
+                <td style="font-size:12px;color:var(--text-sm)">2NKHHM0X7LM398012</td>
+                <td>Swift Transport</td>
+                <td>—</td>
+                <td>Jan 15, 2026</td>
+                <td><span class="badge badge-warning">Maintenance</span></td>
+                <td><div class="actions-col"><a href="equipment-detail.html?id=TRK-0398" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="equipment-detail.html?id=TRK-0398&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td class="fw-600"><a href="equipment-detail.html?id=TRL-0874" style="color:var(--primary)">TRL-0874</a></td>
+                <td><span class="badge badge-success">Trailer</span></td>
+                <td>Reefer 48'</td>
+                <td>2023 Utility 3000R 48'</td>
+                <td style="font-size:12px;color:var(--text-sm)">1UYVS2530PU048741</td>
+                <td>Werner Enterprises</td>
+                <td>Maria Garcia</td>
+                <td>Apr 28, 2026</td>
+                <td><span class="badge badge-delivered">Available</span></td>
+                <td><div class="actions-col"><a href="equipment-detail.html?id=TRL-0874" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="equipment-detail.html?id=TRL-0874&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td class="fw-600"><a href="equipment-detail.html?id=TRK-1201" style="color:var(--primary)">TRK-1201</a></td>
+                <td><span class="badge badge-primary">Tractor</span></td>
+                <td>Sleeper</td>
+                <td>2023 Peterbilt 389</td>
+                <td style="font-size:12px;color:var(--text-sm)">1XPWDP9X3ND120148</td>
+                <td>JB Hunt</td>
+                <td>Alex Kim</td>
+                <td>Apr 5, 2026</td>
+                <td><span class="badge badge-in-transit">In Service</span></td>
+                <td><div class="actions-col"><a href="equipment-detail.html?id=TRK-1201" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="equipment-detail.html?id=TRK-1201&mode=edit" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td class="fw-600"><a href="equipment-detail.html?mode=create" style="color:var(--primary)">TRL-2210</a></td>
+                <td><span class="badge badge-success">Trailer</span></td>
+                <td>Flatbed 48'</td>
+                <td>2022 Fontaine Revolution</td>
+                <td style="font-size:12px;color:var(--text-sm)">4FPF48T3XNE221004</td>
+                <td>JB Hunt</td>
+                <td>Tom Rivera</td>
+                <td>Feb 18, 2026</td>
+                <td><span class="badge badge-inactive">Out of Service</span></td>
+                <td><div class="actions-col"><a href="equipment-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-eye"></i></a><a href="equipment-detail.html?mode=create" class="btn btn-secondary btn-xs"><i class="fa-solid fa-pen"></i></a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="page-info">Showing 1–6 of 2,841 units</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="padding:0 4px;color:var(--text-sm)">…</span>
+            <button class="page-btn">474</button>
+            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
